@@ -631,6 +631,221 @@
           "source": "https://www.fedlex.admin.ch/eli/cc/24/719_735_717/fr"
         }
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "slug": "pilier-3a-conditions-plafonds-deduction-versement-rachat-2026",
+      "backlogId": "pilier-3a-deduction-plafond-delai",
+      "forced": false,
+      "researchProvider": "openai:gpt-4.1",
+      "demand": {
+        "pilier-3a-deduction-plafond-delai": 20,
+        "engager-nounou-domicile-geneve-contrat": 16,
+        "verifier-gerant-fortune-independant-autorisation-finma": 26
+      },
+      "trend": {
+        "available": true,
+        "checked": 20,
+        "matches": []
+      },
+      "keywords": {
+        "fr": {
+          "primary": "pilier 3a",
+          "secondary": [
+            "pilier 3a déduction fiscale",
+            "pilier 3a deduction",
+            "pilier 3a maximum 2026",
+            "pilier 3a et 3b différence",
+            "plafond 3a 2026"
+          ],
+          "questions": [
+            "pilier 3a comment ca marche",
+            "pilier 3a pourquoi ce nom",
+            "pilier 3a comment faire",
+            "pilier 3a suisse c'est quoi"
+          ],
+          "markets": [
+            "fr-CH",
+            "fr-FR"
+          ],
+          "stats": {
+            "queries": 30,
+            "suggestions": 140,
+            "uniqueCandidates": 36,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 30,
+                "suggestions": 140,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "en": {
+          "primary": "pillar 3a switzerland",
+          "secondary": [
+            "pillar 3a comparison",
+            "pillar 3a switzerland 2026",
+            "pillar 3a withdrawal leaving switzerland",
+            "third pillar switzerland tax deductible",
+            "swiss pillar 3a maximum contribution 2026"
+          ],
+          "questions": [
+            "what is pillar 3a switzerland",
+            "what is pillar 3a",
+            "what is pillar 3",
+            "pillar 3a switzerland how to apply",
+            "pillar 3a switzerland when did it start",
+            "pillar 3a switzerland why is it important",
+            "pillar 3a switzerland when to file",
+            "pillar 3a switzerland why not"
+          ],
+          "markets": [
+            "en-GB",
+            "en-US"
+          ],
+          "stats": {
+            "queries": 26,
+            "suggestions": 120,
+            "uniqueCandidates": 34,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 26,
+                "suggestions": 120,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "de": {
+          "primary": "säule 3a",
+          "secondary": [
+            "säule 3a maximalbetrag 2026",
+            "säule 3a abzug steuern",
+            "säule 3a 2027",
+            "säule 3a einkauf rückwirkend",
+            "bezug säule 3a einkauf pensionskasse"
+          ],
+          "questions": [
+            "was ist säule 3a und 3b",
+            "säule 3a wie viel steuern sparen",
+            "säule 3a wann beziehen",
+            "säule 3a wie viele konten",
+            "säule 3a welche ist die beste",
+            "säule 3a wie lange einzahlen",
+            "wann muss säule 3a spätestens bezogen werden",
+            "wie viele säule 3a konten darf man haben"
+          ],
+          "markets": [
+            "de-CH",
+            "de-DE"
+          ],
+          "stats": {
+            "queries": 30,
+            "suggestions": 223,
+            "uniqueCandidates": 70,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 30,
+                "suggestions": 223,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "es": {
+          "primary": "pilar 3a suiza",
+          "secondary": [
+            "pilas 3a suiza",
+            "deducción fiscal 3a categoria",
+            "deducción fiscal 3ac",
+            "aportación máxima 3a",
+            "pilar 3a suiza cómo llegar"
+          ],
+          "questions": [
+            "pilar 3a suiza cómo llegar",
+            "pilar 3a suiza cuándo se fundó",
+            "pilar 3a suiza por qué es importante"
+          ],
+          "markets": [
+            "es-ES"
+          ],
+          "stats": {
+            "queries": 13,
+            "suggestions": 12,
+            "uniqueCandidates": 8,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 13,
+                "suggestions": 12,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "pt": {
+          "primary": "pilar 3a suíça",
+          "secondary": [
+            "terceiro pilar suica",
+            "terceiro pilar suíça portugal",
+            "dedução fiscal 3a",
+            "contribuição máxima 3a",
+            "pilar 3a suíça como funciona"
+          ],
+          "questions": [
+            "pilar 3a suíça como funciona",
+            "pilar 3a suíça o que é isso",
+            "pilar 3a suíça porque esse nome",
+            "pilar 3a suíça quando foi criada",
+            "pilar 3a suíça quando surgiu"
+          ],
+          "markets": [
+            "pt-PT",
+            "pt-BR"
+          ],
+          "stats": {
+            "queries": 26,
+            "suggestions": 25,
+            "uniqueCandidates": 15,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 26,
+                "suggestions": 25,
+                "failed": 0
+              }
+            ]
+          }
+        }
+      },
+      "recentDevelopments": [
+        {
+          "date": "2026-01-01",
+          "status": "en vigueur",
+          "summary": "Entrée en vigueur de la possibilité de racheter les années manquantes dans le pilier 3a, selon les nouvelles dispositions légales.",
+          "source": "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/fr"
+        },
+        {
+          "date": "2025-12-15",
+          "status": "adopté",
+          "summary": "Publication officielle des plafonds de déduction fiscale pour le pilier 3a applicables à l’année 2026.",
+          "source": "https://www.estv.admin.ch/estv/fr/home/privatpersonen/erwerbstaetige/abzug-der-einlagen-in-die-saeule-3a.html"
+        }
+      ]
     }
   ]
 }
