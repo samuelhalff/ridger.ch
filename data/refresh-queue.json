@@ -1,6 +1,5 @@
 {
   "queue": [
-    "multi-family-office-vs-banque-privee-differences",
     "choisir-banques-depositaires-suisse-criteres",
     "family-offices-suisse-panorama-liste-comment-choisir"
   ],
@@ -15,9 +14,11 @@
       "slug": "quand-famille-besoin-family-office-suisse",
       "date": "2026-11-18",
       "reason": "Refresh next article: failure - refresh exited with code 1"
+    },
+    {
+      "slug": "multi-family-office-vs-banque-privee-differences",
+      "date": "2026-12-04",
+      "reason": "Refresh next article: failure - refresh exited with code 1"
     }
-  ],
-  "attempts": {
-    "multi-family-office-vs-banque-privee-differences": 1
-  }
+  ]
 }
