@@ -16,5 +16,8 @@
       "date": "2026-11-18",
       "reason": "Refresh next article: failure - refresh exited with code 1"
     }
-  ]
+  ],
+  "attempts": {
+    "multi-family-office-vs-banque-privee-differences": 1
+  }
 }
