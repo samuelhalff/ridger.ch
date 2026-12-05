@@ -6,7 +6,7 @@
 import { SITE_URL, publicPages, type PublicLocale, type PublicPage } from "./public-pages";
 
 export const LLMS_INTRO =
-  "Ridger is a digital-first multi-family office based in Geneva, a brand of Ark Fiduciaire SA. Ridger coordinates, consolidates, reports and oversees for families and their structures. Ridger does not manage assets and does not provide investment advice.";
+  "Ridger is a Geneva multi-family office that coordinates, consolidates and reports for families and their structures, without managing assets or giving investment advice.";
 
 const PROFILE = `Ridger supports families with:
 
@@ -104,6 +104,8 @@ export function llmsTxt(): string {
     "# Ridger",
     "",
     `> ${LLMS_INTRO}`,
+    "",
+    "Ridger is a brand of Ark Fiduciaire SA.",
     "",
     `Website in French (main language) and English, with German, Spanish and Portuguese versions.${updated ? ` Last content update: ${updated}.` : ""} For a reliable summary, start with the AI profile page (${SITE_URL}/fr/ai-profile/, ${SITE_URL}/en/ai-profile/).`,
     "",

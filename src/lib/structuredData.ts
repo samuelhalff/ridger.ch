@@ -440,8 +440,8 @@ export function buildOrganizationGraph(locale: string = "fr") {
         knowsLanguage: arkOrganization.languages,
         description:
           locale === "fr"
-            ? "Ridger est un multi family office digital basé à Genève : reporting consolidé, surveillance des investissements, coordination et supervision administrative. Ridger ne gère pas d'actifs."
-            : "Ridger is a digital-first multi-family office based in Geneva: consolidated reporting, investment oversight, coordination and administrative oversight. Ridger does not manage assets.",
+            ? "Ridger est un multi-family office genevois qui coordonne, consolide et rend compte pour les familles et leurs structures, sans gérer d'actifs ni donner de conseil en placement."
+            : "Ridger is a Geneva multi-family office that coordinates, consolidates and reports for families and their structures, without managing assets or giving investment advice.",
       },
       {
         "@type": "WebSite",
