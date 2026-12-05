@@ -105,7 +105,7 @@ export function llmsTxt(): string {
     "",
     `> ${LLMS_INTRO}`,
     "",
-    "Ridger is a brand of Ark Fiduciaire SA.",
+    "Ridger is a brand of Ark Fiduciaire SA. Ridger does not manage assets and does not provide investment advice.",
     "",
     `Website in French (main language) and English, with German, Spanish and Portuguese versions.${updated ? ` Last content update: ${updated}.` : ""} For a reliable summary, start with the AI profile page (${SITE_URL}/fr/ai-profile/, ${SITE_URL}/en/ai-profile/).`,
     "",
