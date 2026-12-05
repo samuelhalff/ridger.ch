@@ -846,6 +846,231 @@
           "source": "https://www.estv.admin.ch/estv/fr/home/privatpersonen/erwerbstaetige/abzug-der-einlagen-in-die-saeule-3a.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "slug": "verifier-gerant-de-fortune-independant-finma-autorisation",
+      "backlogId": "verifier-gerant-fortune-independant-autorisation-finma",
+      "forced": false,
+      "researchProvider": "openai:gpt-4.1",
+      "demand": {
+        "creer-single-family-office-suisse-etapes": 6,
+        "verifier-gerant-fortune-independant-autorisation-finma": 26.5,
+        "permis-personnel-maison-ue-pays-tiers": 15
+      },
+      "trend": {
+        "available": true,
+        "checked": 20,
+        "matches": []
+      },
+      "keywords": {
+        "fr": {
+          "primary": "gérant de fortune indépendant",
+          "secondary": [
+            "gérant de fortune indépendant genève",
+            "gestionnaires de fortune indépendants",
+            "gestionnaire de fortune finma",
+            "finma liste gérant de fortune",
+            "gestionnaire de fortune collective finma",
+            "gestionnaire de fortune indépendant suisse",
+            "liste gérant de fortune indépendant suisse",
+            "gestion de fortune indépendant",
+            "autorisation finma gérant de fortuneo"
+          ],
+          "questions": [
+            "gérant de fortune indépendant c'est quoi en français",
+            "gérant de fortune indépendant pourquoi pas",
+            "gérant de fortune indépendant comment faire",
+            "gérant de fortune indépendant comment ca marche"
+          ],
+          "markets": [
+            "fr-CH",
+            "fr-FR"
+          ],
+          "stats": {
+            "queries": 30,
+            "suggestions": 122,
+            "uniqueCandidates": 33,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 30,
+                "suggestions": 122,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "en": {
+          "primary": "independent asset manager switzerland",
+          "secondary": [
+            "independent asset managers switzerland",
+            "independent asset manager switzerland salary",
+            "top 50 independent asset managers switzerland",
+            "finma licensed asset managers",
+            "independent asset manager finmark",
+            "independent asset manager switzerland private equity",
+            "finma register search",
+            "independent asset manager finma circular",
+            "finma licensed asset manager list"
+          ],
+          "questions": [
+            "independent asset manager switzerland what is it",
+            "independent asset manager switzerland how to apply",
+            "independent asset manager switzerland how many employees",
+            "what is a register check",
+            "independent asset manager switzerland how does it work",
+            "can you buy check registers at walmart",
+            "independent asset manager switzerland when did it start",
+            "independent asset manager switzerland why is it important"
+          ],
+          "markets": [
+            "en-GB",
+            "en-US"
+          ],
+          "stats": {
+            "queries": 30,
+            "suggestions": 92,
+            "uniqueCandidates": 38,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 30,
+                "suggestions": 92,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "de": {
+          "primary": "unabhängiger vermögensverwalter",
+          "secondary": [
+            "finma vermögensverwalter bewilligung",
+            "unabhängiger vermögensverwalter zürich",
+            "verband unabhängiger vermögensverwalter deutschland ev",
+            "verein unabhängiger vermögensverwalter liechtenstein",
+            "aufsichtsorganisation aoos",
+            "aufsichtsorganisation englisch",
+            "finma bewilligung vermögensverwalter formular",
+            "aufsichtsorganisation finma",
+            "aufsichtsorganisationen vermögensverwalter"
+          ],
+          "questions": [
+            "unabhängiger vermögensverwalter wann deutschland",
+            "was ist ein unabhängiger vermögensverwalter",
+            "unabhängiger vermögensverwalter warum so teuer",
+            "unabhängiger vermögensverwalter wie lange"
+          ],
+          "markets": [
+            "de-CH",
+            "de-DE"
+          ],
+          "stats": {
+            "queries": 30,
+            "suggestions": 76,
+            "uniqueCandidates": 26,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 30,
+                "suggestions": 76,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "es": {
+          "primary": "registro finma",
+          "secondary": [
+            "gestor patrimonial independiente finma colombia",
+            "gestor patrimonial independiente finmatica",
+            "registro finma intermediari",
+            "finma register",
+            "licencia finmaster",
+            "finma registro dei consulenti",
+            "licencia finmatica",
+            "registro intermediari assicurativi finma",
+            "registro finmatica"
+          ],
+          "questions": [],
+          "markets": [
+            "es-ES"
+          ],
+          "stats": {
+            "queries": 15,
+            "suggestions": 19,
+            "uniqueCandidates": 15,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 15,
+                "suggestions": 19,
+                "failed": 0
+              }
+            ]
+          }
+        },
+        "pt": {
+          "primary": "gestor de fortunas independente suíça",
+          "secondary": [
+            "licença finmaster",
+            "gestor de fortunas independente suíça contactos",
+            "gestor de fortunas independente finmart",
+            "registo finma online",
+            "registo finmat",
+            "licença finmasket",
+            "registo finmar",
+            "licença finmasen",
+            "registo finmatic"
+          ],
+          "questions": [
+            "gestor de fortunas independente suíça como funciona",
+            "gestor de fortunas independente suíça quando é",
+            "gestor de fortunas independente suíça quando foi criada"
+          ],
+          "markets": [
+            "pt-PT",
+            "pt-BR"
+          ],
+          "stats": {
+            "queries": 30,
+            "suggestions": 42,
+            "uniqueCandidates": 25,
+            "source": "autocomplete:google",
+            "provider": "google",
+            "attempts": [
+              {
+                "provider": "google",
+                "requests": 30,
+                "suggestions": 42,
+                "failed": 0
+              }
+            ]
+          }
+        }
+      },
+      "recentDevelopments": [
+        {
+          "date": "2026-06-15",
+          "status": "en vigueur",
+          "summary": "La FINMA a mis à jour sa liste des gestionnaires de fortune indépendants autorisés, incluant les nouveaux entrants et les radiations récentes.",
+          "source": "https://www.finma.ch/fr/finma-public/etablissements-personnes-et-produits-autorises/"
+        },
+        {
+          "date": "2026-03-01",
+          "status": "en vigueur",
+          "summary": "Les organismes de surveillance reconnus ont publié de nouvelles recommandations sur les contrôles périodiques à effectuer par les clients fortunés.",
+          "source": "https://www.finma.ch/fr/autorisation/organismes-de-surveillance/"
+        }
+      ]
     }
   ]
 }
