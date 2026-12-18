@@ -20,5 +20,8 @@
       "date": "2026-12-04",
       "reason": "Refresh next article: failure - refresh exited with code 1"
     }
-  ]
+  ],
+  "attempts": {
+    "choisir-banques-depositaires-suisse-criteres": 1
+  }
 }
