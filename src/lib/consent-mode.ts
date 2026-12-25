@@ -110,7 +110,10 @@ export function rememberConsentChoice(value: unknown) {
 }
 
 export function readConsentChoice(): ConsentChoice | null {
-  return normaliseStoredConsent(pageChoice ?? readStoredConsentValue());
+  // Safe side: an unstored refusal always holds; an unstored acceptance only
+  // fills in when nothing is stored (a refusal stored by another tab wins).
+  if (normaliseStoredConsent(pageChoice) === "refused") return "refused";
+  return normaliseStoredConsent(readStoredConsentValue() ?? pageChoice);
 }
 
 /** Sends a Consent Mode update for all four v2 keys. Never throws. */

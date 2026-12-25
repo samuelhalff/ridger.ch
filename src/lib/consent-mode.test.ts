@@ -285,3 +285,22 @@ test("a stored choice clears the memory, so another tab's later choice is read",
     delete g.navigator;
   }
 });
+
+test("an unstored acceptance gives way to a refusal stored later by another tab", async () => {
+  const g = globalThis as Record<string, unknown>;
+  const doc = { cookie: "" };
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = doc;
+  g.navigator = { cookieEnabled: true };
+  try {
+    const m = await import("./consent-mode.ts");
+    m.rememberConsentChoice("accepted"); // nothing stored: kept in memory
+    assert.equal(m.readConsentChoice(), "accepted");
+    doc.cookie = "cookieConsent=declined";
+    assert.equal(m.readConsentChoice(), "refused");
+  } finally {
+    delete g.window;
+    delete g.document;
+    delete g.navigator;
+  }
+});
