@@ -148,9 +148,15 @@ await pool(urls, async (path) => {
   if (/^\/[a-z]{2}\/(platform|plataforma|plattform|plateforme)\/$/.test(path) && !/data-platform-cta=""/.test(html)) {
     fail(`${path}: no next step after the platform illustration`);
   }
+  if (/\/family-office\/[a-z-]+\/$/.test(path) && !/data-closing-cta=""/.test(html)) {
+    fail(`${path}: no contact action under the closing paragraph`);
+  }
   if (/^\/[a-z]{2}\/(contact|kontakt|contacto|contato)\/$/.test(path)) {
     const ch = html.indexOf("data-contact-channels"), form = html.indexOf('id="contact-form"');
     if (ch < 0 || form < 0 || ch > form) fail(`${path}: direct channels must come before the form`);
+    if (!/data-contact-address=""/.test(html)) fail(`${path}: address missing from the server HTML`);
+    const facts = html.indexOf("data-decision-facts");
+    if (facts < 0 || facts > form) fail(`${path}: fees, suitability and first meeting must come before the form`);
   }
   if (/^\/[a-z]{2}\/$/.test(path)) {
     if (!/id="contact-form"[^>]*method="post"|method="post"[^>]*id="contact-form"/.test(body)) {

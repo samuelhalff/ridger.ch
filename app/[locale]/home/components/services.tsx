@@ -101,7 +101,7 @@ const Services = async ({
               {tItems(service.titleKey)}
             </CardHeading>
             <p
-              className={`mt-4 line-clamp-3 max-w-[42ch] text-sm leading-6 transition-colors duration-200 ${
+              className={`mt-4 max-w-[42ch] text-sm leading-6 transition-colors duration-200 ${
                 isHero
                   ? "text-muted-inverse dark:text-muted-foreground"
                   : "text-muted-foreground"

@@ -202,7 +202,7 @@ export default async function LocationPage(props: {
                   <span className="block text-sm font-semibold text-foreground">
                     {tItems(service.titleKey) as string}
                   </span>
-                  <span className="mt-1 line-clamp-2 block text-sm leading-6 text-muted-foreground">
+                  <span className="mt-1 block text-sm leading-6 text-muted-foreground">
                     {tItems(service.descriptionKey) as string}
                   </span>
                 </Link>
@@ -216,6 +216,16 @@ export default async function LocationPage(props: {
             </h2>
             <p className="text-base leading-8 text-muted-foreground sm:text-lg">
               {c("Closing.Body") as string}
+            </p>
+            {/* The closing invites a conversation: the action sits right under it. */}
+            <p data-closing-cta="">
+              <Link
+                href={buildInternalUrl("/contact", locale)}
+                prefetch={false}
+                className="btn-main-cta inline-flex min-h-11 items-center rounded-full bg-foreground px-6 text-base font-medium text-background transition-colors hover:text-white focus-visible:text-white"
+              >
+                {t("Common.CTA") as string}
+              </Link>
             </p>
           </div>
 

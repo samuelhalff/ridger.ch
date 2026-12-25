@@ -27,7 +27,7 @@
     "netWorthValue": "CHF 31'842'506",
     "netWorthDelta": "+2.4% YTD",
     "periods": ["1M", "6M", "YTD", "1A", "Tout"],
-    "chartTitle": "Évolution sur 12 mois",
+    "chartTitle": "Évolution depuis le début de l'année",
     "chartAria": "Courbe de l'évolution de la fortune nette sur douze mois",
     "allocationTitle": "Allocation",
     "allocationAria": "Répartition de l'allocation par classe d'actifs",

@@ -224,3 +224,28 @@ describe("main CTA focus", () => {
     assert.deepEqual(bad, []);
   });
 });
+
+describe("localised article metadata", () => {
+  it("no hard-coded English 'words' count in article templates", () => {
+    const bad = TSX.filter((f) => /\bwords\)/.test(read(f)));
+    assert.deepEqual(bad, []);
+  });
+});
+
+describe("service descriptions shown in full", () => {
+  it("service cards and city service lists do not clip descriptions", () => {
+    for (const f of ["app/[locale]/home/components/services.tsx", "app/[locale]/family-office/[city]/page.tsx"]) {
+      assert.ok(!/line-clamp-/.test(read(f)), `${f} clips text`);
+    }
+  });
+});
+
+describe("platform illustration coherence", () => {
+  it("the chart title matches the selected default period (YTD)", () => {
+    assert.match(read("src/components/platform/dashboard-mockup.tsx"), /useState\("YTD"\)/);
+    for (const l of ["fr", "en", "de", "es", "pt"]) {
+      const p = JSON.parse(read(`src/translations/${l}/platform.json`));
+      assert.ok(!/12/.test(p.overview.chartTitle), `${l}: ${p.overview.chartTitle}`);
+    }
+  });
+});

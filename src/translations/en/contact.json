@@ -17,9 +17,9 @@
     "CompanyName": "Company name (optional)",
     "Phone": "Phone number (optional)",
     "Message": "Message",
-    "AumBand": "Wealth under oversight",
-    "Horizon": "Horizon",
-    "ServiceInterest": "Service of interest",
+    "AumBand": "Wealth under oversight (optional)",
+    "Horizon": "Horizon (optional)",
+    "ServiceInterest": "Service of interest (optional)",
     "AumBands": [
       {
         "label": "Under CHF 5M",

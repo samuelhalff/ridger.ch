@@ -17,9 +17,9 @@
     "CompanyName": "Firmenname (optional)",
     "Phone": "Telefonnummer (optional)",
     "Message": "Nachricht",
-    "AumBand": "Überwachtes Vermögen",
-    "Horizon": "Zeithorizont",
-    "ServiceInterest": "Leistung von Interesse",
+    "AumBand": "Überwachtes Vermögen (optional)",
+    "Horizon": "Zeithorizont (optional)",
+    "ServiceInterest": "Leistung von Interesse (optional)",
     "AumBands": [
       {
         "label": "Unter 5 Mio. CHF",

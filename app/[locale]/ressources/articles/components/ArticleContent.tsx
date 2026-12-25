@@ -59,8 +59,7 @@ export default function ArticleContent({ slug, locale }: ArticleContentProps) {
           <p>
             {((t("ReadingTime") as string) || "Reading time") + ": "}
             {readingStats.minutes}
-            {" " + ((t("Minutes") as string) || "min") + " "}
-            ({readingStats.words} words)
+            {" " + ((t("Minutes") as string) || "min")}
           </p>
         )}
       </div>

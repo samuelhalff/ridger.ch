@@ -2,7 +2,7 @@ import PageFaq from "@/src/components/site/page-faq";
 import { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { generateMetadataForPage } from "@/src/lib/metadata";
-import GoogleMap from "@/src/components/ui/GoogleMap";
+import GoogleMap, { RIDGER_MAP_ADDRESS } from "@/src/components/ui/GoogleMap";
 import Defer from "@/src/components/Defer";
 import { CalendarIcon } from "@/src/components/icons/CalendarIcon";
 import { PhoneIcon } from "@/src/components/icons/PhoneIcon";
@@ -68,6 +68,13 @@ export default async function ContactPage(
   const locale = (params?.locale as Locale) || ("fr" as Locale);
   const t = await getTranslations(locale, "contact");
   const tNav = await getTranslations(locale, "navbar");
+  const tFaq = await getTranslations(locale, "faq");
+  // Decision facts before the form, taken verbatim from the published FAQ:
+  // remuneration, suitability, first meeting.
+  const decisionFacts = (["6", "4", "8"] as const).map((n) => ({
+    q: tFaq(`Question${n}`) as string,
+    a: tFaq(`Answer${n}`) as string,
+  }));
   const tServices = await getTranslations(locale, "servicesItems");
   const nonce = (await headers()).get("x-nonce") || undefined;
   const baseUrl = "https://ridger.ch";
@@ -235,6 +242,14 @@ export default async function ContactPage(
           </p>
         ) : null}
       </Reveal>
+      <dl data-decision-facts="" className="mb-8 grid gap-4 sm:mb-10 md:grid-cols-3">
+        {decisionFacts.map((f) => (
+          <div key={f.q} className="rounded-[20px] bg-surface-warm p-5">
+            <dt className="text-base font-semibold text-foreground">{f.q}</dt>
+            <dd className="mt-2 text-sm leading-6 text-muted-foreground">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
       {/* Mobile: direct channels (booking, WhatsApp, phone) come before the form; desktop: right column. */}
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
         <Reveal className="lg:col-start-2 lg:row-start-1" delay={0.1}>
@@ -293,7 +308,22 @@ export default async function ContactPage(
           />
         </div>
 
-        <div className="lg:col-start-2 lg:row-start-2">
+        <div className="space-y-3 lg:col-start-2 lg:row-start-2">
+          {/* Address and directions in the server HTML, whether or not the map loads. */}
+          <address data-contact-address="" className="rounded-[22px] bg-surface-warm p-5 text-sm not-italic leading-6 text-foreground">
+            <span className="font-semibold">Ridger</span>
+            <br />
+            {RIDGER_MAP_ADDRESS}
+            <br />
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(RIDGER_MAP_ADDRESS)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-brand-hover"
+            >
+              {t("MapOpenExternal") as string}
+            </a>
+          </address>
           <Defer
             rootMargin="200px"
             idle={200}

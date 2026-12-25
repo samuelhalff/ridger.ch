@@ -17,9 +17,9 @@
     "CompanyName": "Nome da empresa (opcional)",
     "Phone": "Número de telefone (opcional)",
     "Message": "Mensagem",
-    "AumBand": "Património sob supervisão",
-    "Horizon": "Horizonte",
-    "ServiceInterest": "Serviço de interesse",
+    "AumBand": "Património sob supervisão (opcional)",
+    "Horizon": "Horizonte (opcional)",
+    "ServiceInterest": "Serviço de interesse (opcional)",
     "AumBands": [
       {
         "label": "Menos de 5 M CHF",

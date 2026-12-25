@@ -28,7 +28,7 @@ export const PAGE_CONTENT_DATES: Record<string, string> = {
   "/services/household-staff": "2026-12-25",
   "/services/relocation-residence": "2026-12-25",
   "/services/domiciliation-mail": "2026-12-25",
-  "/family-office": "2026-12-22", // family-office, locations (every city page)
+  "/family-office": "2026-12-25", // family-office, locations (every city page)
 };
 
 /** Content date of a static, service or location path (locations share "/family-office"). */

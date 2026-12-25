@@ -27,7 +27,7 @@
     "netWorthValue": "CHF 31'842'506",
     "netWorthDelta": "+2.4% YTD",
     "periods": ["1M", "6M", "YTD", "1A", "Tudo"],
-    "chartTitle": "Evolução ao longo de 12 meses",
+    "chartTitle": "Evolução desde o início do ano",
     "chartAria": "Curva da evolução do património líquido ao longo de doze meses",
     "allocationTitle": "Alocação",
     "allocationAria": "Repartição da alocação por classe de ativos",

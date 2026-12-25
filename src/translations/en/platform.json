@@ -27,7 +27,7 @@
     "netWorthValue": "CHF 31'842'506",
     "netWorthDelta": "+2.4% YTD",
     "periods": ["1M", "6M", "YTD", "1Y", "All"],
-    "chartTitle": "12-month evolution",
+    "chartTitle": "Year-to-date evolution",
     "chartAria": "Line chart of net worth evolution over twelve months",
     "allocationTitle": "Allocation",
     "allocationAria": "Allocation breakdown by asset class",

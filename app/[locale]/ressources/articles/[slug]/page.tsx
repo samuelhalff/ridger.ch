@@ -402,7 +402,7 @@ export default async function ArticlePage(props: Params) {
         {reading && (
           <p>
             {ressources.ReadingTime}: {reading.minutes}
-            {ressources.Minutes} ({reading.words} words)
+            {ressources.Minutes}
           </p>
         )}
         {Array.isArray(article.tags) && article.tags.length > 0 && (
