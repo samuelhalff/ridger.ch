@@ -164,7 +164,7 @@ describe("unprovable claims (5 locales)", () => {
   // professional-secrecy promise outside the legal pages (its scope is an owner question).
   const BANNED = [
     /248.?900/,
-    /fraction (du|of the) co[uû]t|Bruchteil der Kosten|fracci[oó]n del coste|fra[cç][aã]o do custo/i,
+    /fraction (du co[uû]t|of the cost)|Bruchteil der Kosten|fracci[oó]n del coste|fra[cç][aã]o do custo/i,
     /Guide officiel|Offizieller Leitfaden|Gu[ií]a oficial|Guia oficial|official guide/i,
     /secret professionnel|professional secrecy|Berufsgeheimnis|secreto profesional|sigilo profissional/i,
   ];
@@ -184,5 +184,29 @@ describe("unprovable claims (5 locales)", () => {
     for (const f of ["src/lib/llms.ts", "src/lib/llms-full.ts", "src/lib/structuredData.ts"]) {
       for (const re of BANNED) assert.ok(!re.test(read(f)), `${f}: ${re}`);
     }
+  });
+});
+
+describe("inverse muted text", () => {
+  // --muted-inverse is for surfaces that stay dark in light mode and turn light in dark
+  // mode (bg-primary). Surfaces that stay dark in dark mode need dark:text-muted-foreground.
+  it("every text-muted-inverse outside a bg-primary panel carries dark:text-muted-foreground", () => {
+    const bad = [];
+    for (const f of TSX) {
+      const src = read(f);
+      for (const m of src.matchAll(/"[^"]*\btext-muted-inverse\b[^"]*"/g)) {
+        if (m[0].includes("dark:text-muted-foreground")) continue;
+        // nearest surface colour above it must be bg-primary (light in dark mode)
+        const before = src.slice(Math.max(0, m.index - 2000), m.index);
+        const surfaces = [...before.matchAll(/(?<![:\w-])bg-(primary|foreground|card|surface-warm|background|\[#[0-9a-fA-F]+\])(?![\w/-])/g)];
+        if (surfaces.length && surfaces[surfaces.length - 1][1] === "primary") continue;
+        bad.push(`${f}: ${m[0]}`);
+      }
+    }
+    assert.deepEqual(bad, []);
+  });
+  it("the main CTA hover fill keeps white text at 4.5:1 (L <= 0.47)", () => {
+    const m = /\.btn-main-cta \{[^}]*--btn-wave-fill: oklch\(([\d.]+) /.exec(read("app/globals.css"));
+    assert.ok(m && Number(m[1]) <= 0.47, "wave fill too light");
   });
 });

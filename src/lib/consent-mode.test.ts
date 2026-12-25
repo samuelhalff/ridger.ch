@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 
@@ -227,4 +228,26 @@ test("bootstrap follows the same storage rule", () => {
   const noCookies = runBootstrap({ stored: "accepted", cookiesEnabled: false });
   const local = noCookies.calls.find((c) => c[0] === "consent" && c[1] === "update");
   assert.equal((local?.[2] as Record<string, unknown>).analytics_storage, "granted");
+});
+
+test("cookies and storage blocked: a refusal made on this page still reads as refused", async () => {
+  const g = globalThis as Record<string, unknown>;
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = { get cookie() { throw new Error("blocked"); } };
+  try {
+    const m = await import("./consent-mode.ts");
+    assert.equal(m.readConsentChoice(), null);
+    m.rememberConsentChoice("declined");
+    assert.equal(m.readConsentChoice(), "refused");
+    m.rememberConsentChoice("accepted");
+    assert.equal(m.readConsentChoice(), "accepted");
+  } finally {
+    delete g.window;
+    delete g.document;
+  }
+});
+
+test("the banner records the choice in memory before writing storage", () => {
+  const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
+  assert.match(src, /function setConsent\(value: ConsentValue\) \{\s*rememberConsentChoice\(value\);/);
 });

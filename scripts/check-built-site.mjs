@@ -75,8 +75,21 @@ const links = new Set();
 await pool(urls, async (path) => {
   const { status, body } = await get(path);
   if (status !== 200) return fail(`${path}: HTTP ${status}`);
-  for (const m of body.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/g)) {
-    if (!m[1].startsWith("/_next/") && !m[1].startsWith("/api/")) links.add(decode(m[1]));
+  // Relative and absolute same-site links are both followed.
+  for (const m of body.matchAll(/<a\b[^>]*\shref="((?:https:\/\/ridger\.ch)?\/[^"#?]*)/g)) {
+    const href = m[1].replace(PROD, "") || "/";
+    if (!href.startsWith("/_next/") && !href.startsWith("/api/")) links.add(decode(href));
+  }
+  // Framework JS starts after the first paint: no Next chunk in the HTML except the
+  // noModule polyfill, and the loader is present.
+  for (const m of body.matchAll(/<script\b[^>]*\ssrc="\/_next\/[^"]*"[^>]*>/g)) {
+    if (!/\snoModule=""/i.test(m[0])) fail(`${path}: eager framework script ${m[0].slice(0, 90)}`);
+  }
+  if (body.includes("/_next/static/") && !body.includes("ark-defer-js")) fail(`${path}: deferred-script loader missing`);
+  // Before hydration the form cannot be sent (no lost submission, no replay).
+  if (body.includes('id="contact-form"')) {
+    const submit = /<form\b[^>]*id="contact-form"[\s\S]*?<button\b[^>]*type="submit"[^>]*>/.exec(body)?.[0] || "";
+    if (!/<button\b[^>]*type="submit"[^>]*\sdisabled=""/.test(submit)) fail(`${path}: submit not disabled in the server HTML`);
   }
   const blocks = [...body.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const faqs = [];

@@ -300,7 +300,8 @@
   }
 
   .btn-main-cta {
-    --btn-wave-fill: oklch(var(--brand));
+    /* Hover/focus fill under white text: darker than --brand for 4.5:1 (light and dark). */
+    --btn-wave-fill: oklch(0.45 0.07 75);
     position: relative;
     isolation: isolate;
     overflow: hidden;

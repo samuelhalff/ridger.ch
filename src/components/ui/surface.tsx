@@ -28,7 +28,7 @@ const actionIconClasses: Record<ActionCardVariant, string> = {
 };
 
 const actionDescriptionClasses: Record<ActionCardVariant, string> = {
-  contrast: "text-muted-inverse",
+  contrast: "text-muted-inverse dark:text-muted-foreground",
   warm: "text-muted-foreground",
   plain: "text-muted-foreground",
   whatsapp: "text-[#315c44] dark:text-[#bde7cc]",

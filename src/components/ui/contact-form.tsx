@@ -275,6 +275,8 @@ const ContactForm: FC<ContactFormProps> = ({
       const attribution = getAttributionPayload(consented);
       const res = await fetch("/api/contact/", {
         method: "POST",
+        // After "Refuser" the Referer header would carry the campaign URL: none is sent.
+        referrerPolicy: consented ? "strict-origin-when-cross-origin" : "no-referrer",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",

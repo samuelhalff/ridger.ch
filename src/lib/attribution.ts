@@ -141,6 +141,9 @@ export function parseStoredAttribution(raw: unknown): Attribution | null {
 // ---------------------------------------------------------------------------
 
 let current: Attribution | null = null;
+// Set by forgetAttribution(): the landing URL and referrer seen before the
+// refusal must not come back if the visitor accepts later on the same page.
+let forgotten = false;
 
 function persist(consented: boolean) {
   try {
@@ -169,7 +172,11 @@ export function recordAttributionPage(pathname: string, consented: boolean) {
           stored = null;
         }
       }
-      current = stored || createAttribution(window.location.href, document.referrer);
+      current =
+        stored ||
+        (forgotten
+          ? createAttribution(window.location.origin + window.location.pathname, "")
+          : createAttribution(window.location.href, document.referrer));
     }
     current = addAttributionPage(current, pathname);
     persist(consented);
@@ -191,6 +198,7 @@ export function getAttribution(): Attribution | null {
 /** After "Refuser": drop the in-memory history and the session copy, so a later acceptance starts fresh. */
 export function forgetAttribution() {
   current = null;
+  forgotten = true;
   if (typeof window === "undefined") return;
   persist(false);
 }
@@ -240,4 +248,5 @@ export function currentPageUrl(): string {
 /** Test hook. */
 export function resetAttributionForTests() {
   current = null;
+  forgotten = false;
 }

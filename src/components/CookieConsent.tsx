@@ -9,6 +9,7 @@ import {
   CONSENT_KEY,
   normaliseStoredConsent,
   readStoredConsentValue,
+  rememberConsentChoice,
   updateConsentMode,
   type StoredConsent,
 } from "@/src/lib/consent-mode";
@@ -35,6 +36,7 @@ function getStoredConsent(): ConsentValue | null {
 }
 
 function setConsent(value: ConsentValue) {
+  rememberConsentChoice(value);
   // Set cookie first (always works)
   const maxAge = 60 * 60 * 24 * 365; // 365 days
   try {
@@ -99,6 +101,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       if (e.key !== CONSENT_KEY) return;
       const value = getStoredConsent();
       if (!value) return;
+      rememberConsentChoice(value);
       setConsentState(value);
       updateConsentMode(normaliseStoredConsent(value) ?? "refused");
       try {

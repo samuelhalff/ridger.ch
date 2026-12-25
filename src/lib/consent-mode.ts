@@ -98,8 +98,17 @@ export function readStoredConsentValue(): StoredConsent | null {
   return pickStoredConsent(localValue, cookieValue, cookiesEnabled);
 }
 
+// Choice made in this page view, kept in memory: where cookies and storage are
+// both blocked, a refusal must still win until the page is left.
+let pageChoice: StoredConsent | null = null;
+
+/** Records the choice just made (called by the banner before it notifies listeners). */
+export function rememberConsentChoice(value: unknown) {
+  if (isStoredConsent(value)) pageChoice = value;
+}
+
 export function readConsentChoice(): ConsentChoice | null {
-  return normaliseStoredConsent(readStoredConsentValue());
+  return normaliseStoredConsent(pageChoice ?? readStoredConsentValue());
 }
 
 /** Sends a Consent Mode update for all four v2 keys. Never throws. */

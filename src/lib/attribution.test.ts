@@ -116,11 +116,17 @@ test("after Refuser the in-memory history is dropped, and a later acceptance sta
     forgetAttribution();
     assert.equal(getAttribution(), null);
     assert.equal(store.size, 0);
-    (g.window as { location: { href: string } }).location.href = "https://ridger.ch/fr/contact/";
-    g.document = { referrer: "" };
-    recordAttributionPage("/fr/contact/", true);
-    assert.deepEqual(getAttribution()?.pages, ["/fr/contact/"]);
+    // Accepting again on the same page: the old campaign URL and referrer do not come back.
+    (g.window as { location: Record<string, string> }).location = {
+      href: "https://ridger.ch/fr/?utm_source=news&gclid=abc",
+      origin: "https://ridger.ch",
+      pathname: "/fr/",
+    };
+    recordAttributionPage("/fr/", true);
     assert.equal(getAttribution()?.gclid, "");
+    assert.equal(getAttribution()?.referrer, "");
+    assert.equal(getAttribution()?.utm.source ?? "", "");
+    assert.deepEqual(getAttribution()?.pages, ["/fr/"]);
   } finally {
     resetAttributionForTests();
     delete g.window;
@@ -131,4 +137,12 @@ test("after Refuser the in-memory history is dropped, and a later acceptance sta
 test("the tracker forgets attribution when the choice is Refuser", () => {
   const src = readFileSync(new URL("../components/AttributionTracker.tsx", import.meta.url), "utf8");
   assert.equal((src.match(/=== "refused"\) return forgetAttribution\(\)/g) || []).length, 2);
+});
+
+test("after Refuser the contact POST carries no Referer, and success needs ok === true", () => {
+  const src = readFileSync(new URL("../components/ui/contact-form.tsx", import.meta.url), "utf8");
+  assert.match(src, /referrerPolicy: consented \? "strict-origin-when-cross-origin" : "no-referrer"/);
+  assert.match(src, /if \(!body \|\| body\.ok !== true\) \{\s*errorType = "unconfirmed";\s*throw/);
+  // the confirmation is only set after that check
+  assert.ok(src.indexOf("body.ok !== true") < src.indexOf("setSent(true)"));
 });
