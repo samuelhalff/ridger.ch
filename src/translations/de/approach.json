@@ -21,7 +21,7 @@
     {
       "Title": "Diskretion und Sicherheit",
       "Body": [
-        "Vertraulichkeit steht im Zentrum unserer Tätigkeit. Ihre Daten werden ausschliesslich mit den von Ihnen benannten Personen geteilt.",
+        "Vertraulichkeit steht im Zentrum unserer Tätigkeit. Ihre Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt.",
         "Unsere digitalen Arbeitsabläufe wahren die Nachvollziehbarkeit und die Zugriffskontrolle in jedem Schritt."
       ]
     },
@@ -29,7 +29,7 @@
       "Title": "Ein einziger Ansprechpartner",
       "Body": [
         "Sie verfügen über eine zentrale Anlaufstelle, die Ihre Dossiers kennt und die richtigen Kompetenzen zum richtigen Zeitpunkt mobilisiert.",
-        "Wir antworten Ihnen persönlich und bewahren das Gedächtnis Ihrer Entscheidungen über die Zeit."
+        "Wir antworten innerhalb eines Werktags und bewahren das Gedächtnis Ihrer Entscheidungen über die Zeit."
       ]
     }
   ],
@@ -51,8 +51,8 @@
         "Answer": "Ja. Ihre Verwalter behalten die Verwaltung Ihrer Vermögenswerte, und Ridger beaufsichtigt und koordiniert ihre Tätigkeit und nimmt sie in die Verantwortung, ohne jemals an ihrer Stelle zu verwalten."
       },
       {
-        "Question": "Wer antwortet uns bei Ridger?",
-        "Answer": "Ihr einziger Ansprechpartner, der Ihre Dossiers kennt und das Gedächtnis Ihrer Entscheidungen über die Zeit bewahrt."
+        "Question": "Innerhalb welcher Frist antwortet Ridger?",
+        "Answer": "Wir antworten innerhalb eines Werktags. Ihr einziger Ansprechpartner kennt Ihre Dossiers und bewahrt das Gedächtnis Ihrer Entscheidungen über die Zeit."
       }
     ]
   }

@@ -27,7 +27,7 @@
       "Solutions": {
         "Label": "// Diskretion",
         "Value": "Schweiz",
-        "Sub": "Daten nach Schweizer Standards geschützt, strikte Vertraulichkeit."
+        "Sub": "Daten in der Schweiz gehostet, Berufsgeheimnis, Antwort innerhalb eines Werktags."
       }
     }
   },
@@ -40,16 +40,16 @@
   "Trust": {
     "Eyebrow": "Unsere Verpflichtungen",
     "DataResidency": {
-      "Title": "Geschützte Daten",
-      "Description": "Ihre Dokumente und Daten sind nach Schweizer Datenschutzstandards geschützt und werden ausschliesslich mit den von Ihnen benannten Personen geteilt."
+      "Title": "Daten in der Schweiz",
+      "Description": "Ihre Dokumente und Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
     },
     "Secrecy": {
-      "Title": "Strikte Vertraulichkeit",
+      "Title": "Berufsgeheimnis",
       "Description": "Vertraulichkeit steht im Zentrum unserer Tätigkeit, bei jedem Austausch und in jedem Schritt."
     },
     "Response": {
-      "Title": "Ein Ansprechpartner",
-      "Description": "Ein einziger Ansprechpartner, der Ihre Dossiers kennt und Ihnen persönlich antwortet."
+      "Title": "Antwort innerhalb eines Werktags",
+      "Description": "Ein einziger Ansprechpartner, der Ihre Dossiers kennt und Ihnen innerhalb eines Werktags antwortet."
     }
   },
   "How": {
@@ -74,10 +74,10 @@
     "Eyebrow": "Warum Ridger",
     "Title": "Ein unabhängiger Blick auf Ihr Vermögen",
     "Content": [
-      "Ridger ist ein Genfer Multi Family Office, das für Familien und ihre Strukturen koordiniert, konsolidiert und berichtet, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen.",
+      "Ridger ist ein Genfer Multi Family Office, das für Familien und ihre Strukturen koordiniert, konsolidiert und berichtet, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen. Als digitales Multi Family Office überwachen wir Ihr Vermögen, ohne die Aufgaben Ihrer Banken und Vermögensverwalter zu übernehmen.",
       "Unsere Unabhängigkeit ist die Voraussetzung für einen objektiven Blick. Wir haben kein Produkt zu platzieren und keine Transaktion herbeizuführen; unsere einzige Aufgabe ist es, Ihnen eine klare Übersicht zu verschaffen und Ihre Berater zu koordinieren.",
       "Wir beginnen mit einer Bestandsaufnahme Ihrer bestehenden Organisation und richten anschliessend ein konsolidiertes Reporting sowie einen auf Ihre Prioritäten abgestimmten Überwachungsrhythmus ein. Sie behalten die Kontrolle über die Entscheidungen; wir sorgen für deren Vorbereitung und Nachverfolgung.",
-      "Vertraulichkeit und Diskretion leiten jede unserer Handlungen. Ihre Daten werden ausschliesslich mit den von Ihnen benannten Personen geteilt."
+      "Vertraulichkeit und Diskretion leiten jede unserer Handlungen. Ihre Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
     ],
     "Quality": {
       "Title": "Transparenz bei den Kosten",
@@ -98,7 +98,7 @@
   "Platform": {
     "Eyebrow": "Die Plattform",
     "Title": "Alle Ihre Angelegenheiten in einem einzigen Raum",
-    "Body": "Konsolidiertes Vermögen, Positionen nach Bank, Immobilien, Dokumente und Berichte: Ihre Familie verfolgt das Ganze über einen sicheren, laufend aktualisierten Bereich.",
+    "Body": "Konsolidiertes Vermögen, Positionen nach Bank, Immobilien, Dokumente und Berichte: Ihre Familie verfolgt das Ganze über einen sicheren, in der Schweiz gehosteten und laufend aktualisierten Bereich.",
     "CTA": "Die Plattform entdecken"
   }
 }

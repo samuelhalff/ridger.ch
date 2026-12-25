@@ -26,7 +26,7 @@
     },
     "/contact": {
       "title": "Private consultation | Ridger",
-      "description": "Request a private consultation with Ridger, a family office in Geneva. Personal reply, strict confidentiality.",
+      "description": "Request a private consultation with Ridger, a family office in Geneva. Reply within one business day, strict confidentiality.",
       "keywords": "family office geneva contact, private consultation, multi-family office switzerland"
     },
     "/advisers": {
@@ -76,8 +76,8 @@
     },
     "/services/digital-vault": {
       "title": "Swiss digital vault | Ridger",
-      "description": "Encrypted digital vault for your family documents, protected to Swiss standards, with controlled sharing and digital-first workflows.",
-      "keywords": "digital vault, encrypted vault, secure sharing, family records"
+      "description": "Encrypted digital vault for your family documents, hosted in Switzerland, with controlled sharing and digital-first workflows.",
+      "keywords": "digital vault, swiss data residency, secure sharing, family records"
     },
     "/services/real-estate-transactions": {
       "title": "Real estate and transactions | Ridger",

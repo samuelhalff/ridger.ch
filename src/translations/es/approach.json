@@ -21,7 +21,7 @@
     {
       "Title": "Discreción y seguridad",
       "Body": [
-        "La confidencialidad es el núcleo de nuestro oficio. Sus datos se comparten únicamente con las personas que usted designe.",
+        "La confidencialidad es el núcleo de nuestro oficio. Sus datos se alojan en Suiza y se comparten únicamente con las personas que usted designe.",
         "Nuestros flujos de trabajo digitales preservan la trazabilidad y el control de los accesos, en cada etapa."
       ]
     },
@@ -29,7 +29,7 @@
       "Title": "Un interlocutor único",
       "Body": [
         "Dispone de un punto de contacto que conoce sus expedientes y moviliza las competencias adecuadas en el momento oportuno.",
-        "Le respondemos personalmente y conservamos la memoria de sus decisiones a lo largo del tiempo."
+        "Respondemos en un plazo de un día hábil y conservamos la memoria de sus decisiones a lo largo del tiempo."
       ]
     }
   ],
@@ -51,8 +51,8 @@
         "Answer": "Sí. Sus gestores conservan la gestión de sus activos, y Ridger supervisa y coordina su actividad y les pide cuentas, sin gestionar nunca en su lugar."
       },
       {
-        "Question": "¿Quién nos responde en Ridger?",
-        "Answer": "Su interlocutor único, que conoce sus expedientes y conserva la memoria de sus decisiones a lo largo del tiempo."
+        "Question": "¿En qué plazo responde Ridger?",
+        "Answer": "Respondemos en un plazo de un día hábil. Su interlocutor único conoce sus expedientes y conserva la memoria de sus decisiones a lo largo del tiempo."
       }
     ]
   }

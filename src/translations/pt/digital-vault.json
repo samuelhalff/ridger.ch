@@ -1,12 +1,12 @@
 {
   "Hero": {
     "Title": "Cofre digital",
-    "Description": "Os seus documentos familiares, cifrados e estruturados. Um espaço seguro para conservar, organizar e partilhar os documentos essenciais com os seus consultores, segundo direitos que controla.",
+    "Description": "Os seus documentos familiares, cifrados e estruturados, alojados na Suíça. Um espaço seguro para conservar, organizar e partilhar os documentos essenciais com os seus consultores, segundo direitos que controla.",
     "CTA": "Solicitar uma entrevista confidencial"
   },
   "Intro": [
     "Os documentos de uma família — escrituras, contratos, extratos, decisões — dispersam-se com o tempo entre e-mails, pastas e intervenientes. Encontrá-los no momento pretendido torna-se um exercício fastidioso.",
-    "O cofre digital reúne estes documentos num espaço único e cifrado. Decide quem vê o quê e mantém o registo de cada acesso."
+    "O cofre digital reúne estes documentos num espaço único, cifrado e alojado na Suíça. Decide quem vê o quê e mantém o registo de cada acesso."
   ],
   "Pillars": [
     {
@@ -18,8 +18,8 @@
       "Body": "Uma organização clara dos dossiês familiares, fácil de percorrer e de manter atualizada."
     },
     {
-      "Title": "Proteção de dados",
-      "Body": "Dados protegidos segundo os padrões suíços, incluindo numa eventual transferência para o estrangeiro, com garantias adequadas."
+      "Title": "Dados na Suíça",
+      "Body": "Alojamento dos dados na Suíça, alinhado com as suas exigências de residência e de confidencialidade."
     },
     {
       "Title": "Partilha controlada",
@@ -39,8 +39,8 @@
         "Answer": "É um espaço documental cifrado que reúne os documentos da família, como escrituras, contratos, extratos e decisões, em dossiês estruturados. Encontra cada documento no momento certo, em vez de o procurar entre e-mails, pastas e intervenientes."
       },
       {
-        "Question": "Como são protegidos os nossos documentos?",
-        "Answer": "O cofre está cifrado e os seus documentos só são partilhados com as pessoas que designar. Qualquer transferência de dados pessoais para fora da Suíça é feita com garantias adequadas, nos termos da nossa política de privacidade, para que continuem protegidos segundo os padrões suíços."
+        "Question": "Onde estão alojados os nossos documentos?",
+        "Answer": "Na Suíça. O cofre está cifrado e alojado na Suíça, em conformidade com as suas exigências de residência dos dados e de confidencialidade."
       },
       {
         "Question": "Podemos partilhar documentos com os nossos consultores?",

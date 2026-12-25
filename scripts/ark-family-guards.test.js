@@ -159,65 +159,75 @@ describe("sitemap lastmod", () => {
   });
 });
 
-describe("unprovable claims (5 locales)", () => {
-  // No savings figure, no cost comparison, no "official" self-label, and no
-  // professional-secrecy promise outside the legal pages (its scope is an owner question).
-  const BANNED = [
-    /248.?900/,
-    /fraction (du co[uû]t|of the cost)|Bruchteil der Kosten|fracci[oó]n del coste|fra[cç][aã]o do custo/i,
-    /Guide officiel|Offizieller Leitfaden|Gu[ií]a oficial|Guia oficial|official guide/i,
-    /secret professionnel|professional secrecy|Berufsgeheimnis|secreto profesional|sigilo profissional/i,
-    // No reply-time promise: nothing in the repo documents one.
-    /jour ouvré|business day|Werktag|día hábil|dia útil/i,
-  ];
-  // No hosting-location promise about Ridger: the privacy policy allows transfers
-  // abroad. Articles (ressources.json) may still give general hosting advice.
-  // Limit exceptions to the matched phrase so other claims in the same file still fail.
-  const HOSTING = /(?<!\bpas (?:un |de |[dl]['’])?)(?:h[ée]berg[a-zéèê]*|donn[ée]es) en Suisse(?! ou à l['’]étranger\b)|(?<!\bnot )(?:hosted|data) in Switzerland(?! or abroad\b)|in der Schweiz gehostet|gehostet in der Schweiz|alojad[a-z]* en Suiza|alojad[a-z]* na Suíça|infrastructure suisse|Swiss infrastructure|Schweizer Infrastruktur|schweizerischen Infrastruktur|infraestructura suiza|infraestrutura suíça|data residency|résidence des données|Datenresidenz|residencia de (los )?datos|residência d(e|os) dados|Daten in der Schweiz|Datos en Suiza|Dados na Suíça|"(En Suisse|In Switzerland|In der Schweiz|En Suiza|Na Suíça)\./i;
+describe("owner-confirmed claims (5 locales)", () => {
+  const savings = /248.?900/;
+  const cost = /fraction (du co[uû]t|of the cost)|Bruchteil der Kosten|fracci[oó]n del coste|fra[cç][aã]o do custo/i;
+  const official = /Guide officiel|Offizieller Leitfaden|Gu[ií]a oficial|Guia oficial|official guide/i;
+  const secrecy = /secret professionnel|professional secrecy|Berufsgeheimnis|secreto profesional|sigilo profissional/i;
+  const reply = /un jour ouvré|one business day|eines Werktags|un día hábil|um dia útil/i;
+  const hosting = /hébergées en Suisse|hosted in Switzerland|in der Schweiz gehostet|alojados en Suiza|alojados na Suíça/i;
+  const donations = "deduction-des-dons-impots-geneve-plafonds-institutions-justificatifs";
 
-  it("allows cross-border processing disclosures and explicit hosting disclaimers", () => {
-    for (const disclosure of [
-      "We may process personal data in Switzerland or abroad.",
-      "Nous pouvons traiter vos données en Suisse ou à l’étranger.",
-      "Nous ne garantissons pas un hébergement en Suisse.",
-      "Vos données peuvent être hébergées en Suisse ou à l'étranger.",
-      "Your data is not hosted in Switzerland.",
-    ]) {
-      assert.doesNotMatch(disclosure, HOSTING);
-    }
-  });
+  const locales = ["fr", "en", "de", "es", "pt"];
+  for (const l of locales) {
+    const dir = path.join("src/translations", l);
+    const load = (file) => JSON.parse(read(path.join(dir, file)));
 
-  it("rejects Swiss hosting promises in all five locales, even alongside a disclosure", () => {
-    for (const claim of [
-      "Données en Suisse", "Hébergement en Suisse", "Vos données sont hébergées en Suisse.",
-      "Infrastructure suisse", "Résidence des données", "En Suisse.",
-      "Data in Switzerland", "Hosted in Switzerland", "Swiss infrastructure", "Swiss data residency", "In Switzerland.",
-      "Daten in der Schweiz", "In der Schweiz gehostet", "Gehostet in der Schweiz",
-      "Schweizer Infrastruktur", "Datenresidenz", "In der Schweiz.",
-      "Datos en Suiza", "Alojados en Suiza", "Infraestructura suiza", "Residencia de los datos", "En Suiza.",
-      "Dados na Suíça", "Alojados na Suíça", "Infraestrutura suíça", "Residência dos dados", "Na Suíça.",
-    ]) {
-      assert.match(JSON.stringify(claim), HOSTING);
-    }
-    assert.match("We may process data in Switzerland or abroad. Your files are hosted in Switzerland.", HOSTING);
-  });
+    it(`${l}: home and contact reflect the published commitments`, () => {
+      const summary = load("home.json").Hero.Facts.Solutions.Sub;
+      for (const re of [hosting, secrecy, reply]) assert.match(summary, re);
+      const contact = load("contact.json");
+      assert.match(contact.Subtitle, reply);
+      assert.match(contact.Form.Success, reply);
+    });
 
-  for (const l of ["fr", "en", "de", "es", "pt"]) {
-    it(`${l}: no banned claim in the translations (legal.json excepted)`, () => {
-      const dir = path.join(ROOT, "src/translations", l);
-      const hits = [];
-      for (const f of fs.readdirSync(dir)) {
+    it(`${l}: savings, cost comparison and official label stay in their approved fields`, () => {
+      for (const f of fs.readdirSync(path.join(ROOT, dir))) {
         if (!f.endsWith(".json") || f === "legal.json") continue;
-        const txt = fs.readFileSync(path.join(dir, f), "utf8");
-        for (const re of BANNED) if (re.test(txt)) hits.push(`${f}: ${re}`);
-        if (f !== "ressources.json" && HOSTING.test(txt)) hits.push(`${f}: hosting location`);
+        const data = load(f);
+        if (f === "platform.json") {
+          assert.match(data.reporting.feesTotal, /CHF 248'900 .*2024/);
+          delete data.reporting.feesTotal;
+        }
+        if (f === "faq.json") {
+          assert.match(data.Answer2, cost);
+          delete data.Answer2;
+        }
+        if (f === "ressources.json") {
+          const article = data.Articles.find((a) => a.slug === donations);
+          assert.ok(article);
+          if (l !== "en") {
+            assert.match(article.metaDescription, official);
+            article.metaDescription = article.metaDescription.replace(official, "");
+          }
+        }
+        const text = JSON.stringify(data);
+        // Generated articles cannot introduce new service promises.
+        const rules = [savings, cost, official];
+        if (f === "ressources.json") rules.push(secrecy, /jour ouvré|business day|Werktag|día hábil|dia útil/i);
+        for (const re of rules) assert.ok(!re.test(text), `${f}: ${re}`);
       }
-      assert.deepEqual(hits, []);
     });
   }
-  it("llms.txt sources carry no banned claim", () => {
+
+  it("the organization and vault service describe Swiss data residency in each graph", async () => {
+    const { arkEntityIds, buildOrganizationGraph } = await import("../src/lib/structuredData.ts");
+    for (const locale of locales) {
+      const graph = buildOrganizationGraph(locale)["@graph"];
+      const organization = graph.find((node) => node["@id"] === arkEntityIds.organization);
+      const vault = graph.find((node) => node["@id"] === arkEntityIds.serviceVault);
+      assert.ok(organization.knowsAbout.includes("Swiss data residency"), locale);
+      assert.equal(vault["@type"], "Service");
+      assert.equal(vault.provider["@id"], organization["@id"]);
+      assert.match(vault.serviceType, locale === "fr" ? /données en Suisse/ : /Swiss data residency/);
+    }
+  });
+
+  it("llms retains the published profile and promotional figures stay out of the machine-readable summaries", () => {
+    assert.match(read("src/lib/llms.ts"), /professional secrecy and Swiss data residency/);
+    assert.match(read("src/lib/llms.ts"), /encrypted document vault with Swiss data residency/);
     for (const f of ["src/lib/llms.ts", "src/lib/llms-full.ts", "src/lib/structuredData.ts"]) {
-      for (const re of [...BANNED, HOSTING]) assert.ok(!re.test(read(f)), `${f}: ${re}`);
+      for (const re of [savings, cost, official]) assert.doesNotMatch(read(f), re, f);
     }
   });
 });

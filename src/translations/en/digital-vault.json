@@ -1,12 +1,12 @@
 {
   "Hero": {
     "Title": "Digital vault",
-    "Description": "Your family documents, encrypted and structured. A secure space to keep, organise and share essential records with your advisors, under access rights you control.",
+    "Description": "Your family documents, encrypted and structured, hosted in Switzerland. A secure space to keep, organise and share essential records with your advisors, under access rights you control.",
     "CTA": "Request a confidential consultation"
   },
   "Intro": [
     "A family's documents — deeds, contracts, statements, decisions — scatter over time across emails, folders and people. Finding them when they are needed becomes a tedious exercise.",
-    "The digital vault brings these records into a single, encrypted space. You decide who sees what, and you keep a record of every access."
+    "The digital vault brings these records into a single, encrypted space hosted in Switzerland. You decide who sees what, and you keep a record of every access."
   ],
   "Pillars": [
     {
@@ -18,8 +18,8 @@
       "Body": "A clear organisation of family records, easy to navigate and keep current."
     },
     {
-      "Title": "Data protection",
-      "Body": "Data protected to Swiss standards, including in any transfer abroad, with appropriate safeguards."
+      "Title": "Swiss data residency",
+      "Body": "Data hosted in Switzerland, aligned with your residency and confidentiality requirements."
     },
     {
       "Title": "Controlled sharing",
@@ -39,8 +39,8 @@
         "Answer": "It is an encrypted document space that brings together the family's documents, such as deeds, contracts, statements and decisions, in structured folders. You can find each document when you need it instead of searching through emails, folders and advisers."
       },
       {
-        "Question": "How are our documents protected?",
-        "Answer": "The vault is encrypted and your documents are shared only with the people you designate. Any transfer of personal data outside Switzerland takes place with appropriate safeguards, as set out in our privacy policy, so that it remains protected to Swiss standards."
+        "Question": "Where are our documents hosted?",
+        "Answer": "In Switzerland. The vault is encrypted and hosted in Switzerland, in line with your data residency and confidentiality requirements."
       },
       {
         "Question": "Can we share documents with our advisers?",

@@ -1,12 +1,12 @@
 {
   "Hero": {
     "Title": "Digitaler Tresor",
-    "Description": "Ihre Familiendokumente, verschlüsselt und strukturiert. Ein sicherer Raum, um die wesentlichen Unterlagen aufzubewahren, zu ordnen und mit Ihren Beratern zu teilen, nach Rechten, die Sie kontrollieren.",
+    "Description": "Ihre Familiendokumente, verschlüsselt und strukturiert, in der Schweiz gehostet. Ein sicherer Raum, um die wesentlichen Unterlagen aufzubewahren, zu ordnen und mit Ihren Beratern zu teilen, nach Rechten, die Sie kontrollieren.",
     "CTA": "Vertrauliches Gespräch anfragen"
   },
   "Intro": [
     "Die Dokumente einer Familie — Urkunden, Verträge, Auszüge, Beschlüsse — verstreuen sich mit der Zeit über E-Mails, Ordner und Beteiligte. Sie im richtigen Moment wiederzufinden, wird zu einer mühsamen Übung.",
-    "Der digitale Tresor vereint diese Unterlagen in einem einzigen, verschlüsselten Raum. Sie entscheiden, wer was sieht, und behalten die Spur jedes Zugriffs."
+    "Der digitale Tresor vereint diese Unterlagen in einem einzigen, verschlüsselten und in der Schweiz gehosteten Raum. Sie entscheiden, wer was sieht, und behalten die Spur jedes Zugriffs."
   ],
   "Pillars": [
     {
@@ -18,8 +18,8 @@
       "Body": "Eine klare Organisation der Familiendossiers, leicht zu durchsuchen und aktuell zu halten."
     },
     {
-      "Title": "Datenschutz",
-      "Body": "Daten nach Schweizer Standards geschützt, auch bei einer allfälligen Übermittlung ins Ausland, mit geeigneten Garantien."
+      "Title": "Daten in der Schweiz",
+      "Body": "Datenhosting in der Schweiz, im Einklang mit Ihren Anforderungen an Standort und Vertraulichkeit."
     },
     {
       "Title": "Kontrollierte Freigabe",
@@ -39,8 +39,8 @@
         "Answer": "Es ist ein verschlüsselter Dokumentenraum, der die Familiendokumente wie Urkunden, Verträge, Auszüge und Beschlüsse in strukturierten Dossiers vereint. Sie finden jedes Dokument, wenn Sie es brauchen, statt es zwischen E-Mails, Ordnern und Beteiligten zu suchen."
       },
       {
-        "Question": "Wie werden unsere Dokumente geschützt?",
-        "Answer": "Der Tresor ist verschlüsselt, und Ihre Dokumente werden nur mit den von Ihnen benannten Personen geteilt. Jede Übermittlung von Personendaten ins Ausland erfolgt gemäss unserer Datenschutzerklärung mit geeigneten Garantien, damit sie nach Schweizer Standards geschützt bleiben."
+        "Question": "Wo werden unsere Dokumente gehostet?",
+        "Answer": "In der Schweiz. Der Tresor ist verschlüsselt und in der Schweiz gehostet, in Übereinstimmung mit Ihren Anforderungen an Datenstandort und Vertraulichkeit."
       },
       {
         "Question": "Können wir Dokumente mit unseren Beratern teilen?",

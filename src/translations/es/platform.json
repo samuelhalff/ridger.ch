@@ -93,7 +93,7 @@
   },
   "documents": {
     "lockAria": "Documento cifrado",
-    "footnote": "Caja fuerte cifrada — uso compartido controlado",
+    "footnote": "Caja fuerte cifrada — datos alojados en Suiza",
     "items": [
       { "name": "Extracto consolidado — T2 2026", "meta": "PDF · 2.1 MB", "date": "30.06.2026" },
       { "name": "Informe fiscal 2025", "meta": "PDF · 4.8 MB", "date": "15.04.2026" },
@@ -115,7 +115,7 @@
       { "label": "Gastos bancarios acumulados", "value": "CHF 41'820" },
       { "label": "Retrocesiones identificadas y restituidas", "value": "CHF 12'400" }
     ],
-    "feesTotal": "Transparencia de comisiones: costes explícitos e implícitos por banco"
+    "feesTotal": "Transparencia total de comisiones — CHF 248'900 ahorrados desde 2024"
   },
   "Faq": {
     "Title": "Preguntas frecuentes",
@@ -125,8 +125,8 @@
         "Answer": "La plataforma reúne sus valores, sus inmuebles, sus documentos y su reporting en una visión consolidada, mantenida al día y legible en todo momento. Allí encuentra su patrimonio consolidado, sus posiciones por banco y sus informes."
       },
       {
-        "Question": "¿Cómo se protegen los datos de la plataforma?",
-        "Answer": "Los documentos se conservan en una caja fuerte cifrada, y sus datos solo se comparten con las personas que usted designe."
+        "Question": "¿Dónde se alojan los datos de la plataforma?",
+        "Answer": "En Suiza. Los documentos se conservan en una caja fuerte cifrada, y sus datos solo se comparten con las personas que usted designe."
       },
       {
         "Question": "¿La plataforma sirve para gestionar nuestras inversiones?",

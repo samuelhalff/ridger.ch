@@ -27,7 +27,7 @@
       "Solutions": {
         "Label": "// Discrição",
         "Value": "Suíça",
-        "Sub": "Dados protegidos segundo os padrões suíços, estrita confidencialidade."
+        "Sub": "Dados alojados na Suíça, sigilo profissional, resposta no prazo de um dia útil."
       }
     }
   },
@@ -40,16 +40,16 @@
   "Trust": {
     "Eyebrow": "Os nossos compromissos",
     "DataResidency": {
-      "Title": "Dados protegidos",
-      "Description": "Os seus documentos e os seus dados são protegidos segundo os padrões suíços de proteção de dados e partilhados apenas com as pessoas que designar."
+      "Title": "Dados na Suíça",
+      "Description": "Os seus documentos e os seus dados são alojados na Suíça, partilhados apenas com as pessoas que designar."
     },
     "Secrecy": {
-      "Title": "Estrita confidencialidade",
+      "Title": "Sigilo profissional",
       "Description": "A confidencialidade está no centro do nosso ofício, em cada conversa e em cada etapa."
     },
     "Response": {
-      "Title": "Interlocutor único",
-      "Description": "Um interlocutor único que conhece os seus dossiês e lhe responde pessoalmente."
+      "Title": "Resposta em um dia útil",
+      "Description": "Um interlocutor único que conhece os seus dossiês e lhe responde no prazo de um dia útil."
     }
   },
   "How": {
@@ -74,10 +74,10 @@
     "Eyebrow": "Porquê a Ridger",
     "Title": "Um olhar independente sobre o seu património",
     "Content": [
-      "A Ridger é um multi-family office genebrino que coordena, consolida e presta contas às famílias e às suas estruturas, sem gerir ativos nem prestar aconselhamento em investimentos.",
+      "A Ridger é um multi-family office genebrino que coordena, consolida e presta contas às famílias e às suas estruturas, sem gerir ativos nem prestar aconselhamento em investimentos. Como multi family office digital, acompanhamos o seu património sem substituir os seus bancos nem os seus gestores.",
       "A nossa independência é a condição de um olhar objetivo. Não temos qualquer produto para colocar, nem qualquer transação para provocar; a nossa única missão é dar-lhe uma visão clara e coordenar os seus consultores.",
       "Começamos por uma auditoria da sua organização existente e, depois, implementamos um reporting consolidado e um ritmo de supervisão adaptado às suas prioridades. Mantém o controlo sobre as decisões; nós asseguramos a sua preparação e acompanhamento.",
-      "A confidencialidade e a discrição orientam cada um dos nossos gestos. Os seus dados apenas são partilhados com as pessoas que designar."
+      "A confidencialidade e a discrição orientam cada um dos nossos gestos. Os seus dados são alojados na Suíça e apenas são partilhados com as pessoas que designar."
     ],
     "Quality": {
       "Title": "Transparência sobre os custos",
@@ -98,7 +98,7 @@
   "Platform": {
     "Eyebrow": "A plataforma",
     "Title": "Todos os seus assuntos, num espaço único",
-    "Body": "Património consolidado, posições por banco, imobiliário, documentos e relatórios: a sua família acompanha o conjunto a partir de um espaço seguro, atualizado em contínuo.",
+    "Body": "Património consolidado, posições por banco, imobiliário, documentos e relatórios: a sua família acompanha o conjunto a partir de um espaço seguro, alojado na Suíça, atualizado em contínuo.",
     "CTA": "Descobrir a plataforma"
   }
 }

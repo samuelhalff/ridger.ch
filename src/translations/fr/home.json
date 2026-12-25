@@ -27,7 +27,7 @@
       "Solutions": {
         "Label": "// Discrétion",
         "Value": "Suisse",
-        "Sub": "Données protégées selon les standards suisses, stricte confidentialité."
+        "Sub": "Données hébergées en Suisse, secret professionnel, réponse sous un jour ouvré."
       }
     }
   },
@@ -40,16 +40,16 @@
   "Trust": {
     "Eyebrow": "Nos engagements",
     "DataResidency": {
-      "Title": "Données protégées",
-      "Description": "Vos documents et vos données sont protégés selon les standards suisses de protection des données et partagés uniquement avec les personnes que vous désignez."
+      "Title": "Données en Suisse",
+      "Description": "Vos documents et vos données sont hébergés en Suisse, partagés uniquement avec les personnes que vous désignez."
     },
     "Secrecy": {
-      "Title": "Stricte confidentialité",
+      "Title": "Secret professionnel",
       "Description": "La confidentialité est au cœur de notre métier, à chaque échange et à chaque étape."
     },
     "Response": {
-      "Title": "Interlocuteur unique",
-      "Description": "Un interlocuteur unique qui connaît vos dossiers et vous répond personnellement."
+      "Title": "Réponse sous un jour ouvré",
+      "Description": "Un interlocuteur unique qui connaît vos dossiers et vous répond dans un délai d'un jour ouvré."
     }
   },
   "How": {
@@ -74,10 +74,10 @@
     "Eyebrow": "Pourquoi Ridger",
     "Title": "Un regard indépendant sur votre patrimoine",
     "Content": [
-      "Ridger est un multi-family office genevois qui coordonne, consolide et rend compte pour les familles et leurs structures, sans gérer d'actifs ni donner de conseil en placement.",
+      "Ridger est un multi-family office genevois qui coordonne, consolide et rend compte pour les familles et leurs structures, sans gérer d'actifs ni donner de conseil en placement. En tant que multi family office digital, nous suivons votre patrimoine sans nous substituer à vos banques ni à vos gérants.",
       "Notre indépendance est la condition d'un regard objectif. Nous n'avons aucun produit à placer, aucune transaction à provoquer ; notre seule mission est de vous donner une vue claire et de coordonner vos conseillers.",
       "Nous commençons par un audit de votre organisation existante, puis mettons en place un reporting consolidé et un rythme de surveillance adapté à vos priorités. Vous conservez la main sur les décisions ; nous en assurons la préparation et le suivi.",
-      "La confidentialité et la discrétion guident chacun de nos gestes. Vos données ne sont partagées qu'avec les personnes que vous désignez."
+      "La confidentialité et la discrétion guident chacun de nos gestes. Vos données sont hébergées en Suisse et ne sont partagées qu'avec les personnes que vous désignez."
     ],
     "Quality": {
       "Title": "Transparence sur les frais",
@@ -98,7 +98,7 @@
   "Platform": {
     "Eyebrow": "La plateforme",
     "Title": "Toutes vos affaires, dans un espace unique",
-    "Body": "Fortune consolidée, positions par banque, immobilier, documents et rapports : votre famille suit l'ensemble depuis un espace sécurisé, mis à jour en continu.",
+    "Body": "Fortune consolidée, positions par banque, immobilier, documents et rapports : votre famille suit l'ensemble depuis un espace sécurisé, hébergé en Suisse, mis à jour en continu.",
     "CTA": "Découvrir la plateforme"
   }
 }

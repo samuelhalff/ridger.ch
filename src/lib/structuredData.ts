@@ -144,7 +144,7 @@ export const arkOrganization = {
     "Succession planning",
     "Swiss tax compliance coordination",
     "Administrative oversight",
-    "Swiss data protection",
+    "Swiss data residency",
     "Time-weighted return reporting",
     "Fee transparency",
   ],
@@ -259,8 +259,8 @@ function buildArkServiceNodes(locale: string) {
       "@id": arkEntityIds.serviceVault,
       name: fr ? "Coffre-fort numérique" : "Digital vault",
       serviceType: fr
-        ? "Coffre-fort documentaire chiffré, partage contrôlé"
-        : "Encrypted document vault with controlled sharing",
+        ? "Coffre-fort documentaire chiffré, données en Suisse"
+        : "Encrypted document vault with Swiss data residency",
       areaServed,
       provider: { "@id": arkEntityIds.organization },
       url: `${baseLocaleUrl}${localizePath("/services/digital-vault", locale as Locale)}/`,

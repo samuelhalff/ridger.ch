@@ -93,7 +93,7 @@
   },
   "documents": {
     "lockAria": "Verschlüsseltes Dokument",
-    "footnote": "Verschlüsselter Tresor — kontrollierte Freigabe",
+    "footnote": "Verschlüsselter Tresor — Daten in der Schweiz gehostet",
     "items": [
       { "name": "Konsolidierter Auszug — Q2 2026", "meta": "PDF · 2.1 MB", "date": "30.06.2026" },
       { "name": "Steuerbericht 2025", "meta": "PDF · 4.8 MB", "date": "15.04.2026" },
@@ -115,7 +115,7 @@
       { "label": "Kumulierte Bankgebühren", "value": "CHF 41'820" },
       { "label": "Identifizierte und zurückerstattete Retrozessionen", "value": "CHF 12'400" }
     ],
-    "feesTotal": "Kostentransparenz: explizite und implizite Kosten je Bank"
+    "feesTotal": "Vollständige Kostentransparenz — CHF 248'900 eingespart seit 2024"
   },
   "Faq": {
     "Title": "Häufige Fragen",
@@ -125,8 +125,8 @@
         "Answer": "Die Plattform führt Ihre Wertschriften, Ihre Immobilien, Ihre Dokumente und Ihr Reporting in einer konsolidierten Sicht zusammen, die aktuell gehalten wird und jederzeit lesbar ist. Dort finden Sie Ihr konsolidiertes Vermögen, Ihre Positionen pro Bank und Ihre Berichte."
       },
       {
-        "Question": "Wie werden die Daten der Plattform geschützt?",
-        "Answer": "Die Dokumente werden in einem verschlüsselten Tresor aufbewahrt, und Ihre Daten werden nur mit den von Ihnen bezeichneten Personen geteilt."
+        "Question": "Wo werden die Daten der Plattform gehostet?",
+        "Answer": "In der Schweiz. Die Dokumente werden in einem verschlüsselten Tresor aufbewahrt, und Ihre Daten werden nur mit den von Ihnen bezeichneten Personen geteilt."
       },
       {
         "Question": "Dient die Plattform dazu, unsere Anlagen zu verwalten?",

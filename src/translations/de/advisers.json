@@ -71,7 +71,7 @@
   "Discretion": {
     "Title": "Diskretion auf beiden Seiten",
     "Body": [
-      "Vertraulichkeit steht im Zentrum unserer Arbeit. Die Dokumente der Familie liegen in einem digitalen Tresor, und Informationen werden nur mit den Personen geteilt, die sie brauchen.",
+      "Vertraulichkeit steht im Zentrum unserer Arbeit. Die Dokumente der Familie liegen in einem digitalen Tresor mit Hosting in der Schweiz, und Informationen werden nur mit den Personen geteilt, die sie brauchen.",
       "Die Familie entscheidet, was zwischen ihren Beratern ausgetauscht wird. Wir respektieren die Geheimhaltungspflichten Ihres Berufs: Ein erstes Gespräch ist ohne Namen möglich, und ohne Zustimmung der Familie wird nichts weitergegeben."
     ]
   },
@@ -96,8 +96,8 @@
         "Answer": "Ja, in Abstimmung mit dem Anwalt, der die rechtliche Strukturierung übernimmt. Ridger führt aktuelle Vermögensinformationen zusammen, verfolgt die mit der Familie getroffenen Entscheidungen und koordiniert die Umsetzung mit den anderen Beratern."
       },
       {
-        "Question": "Wie wird die Vertraulichkeit gewahrt?",
-        "Answer": "Ein erstes Gespräch kann ganz ohne Namen stattfinden, und ohne Zustimmung der Familie wird nichts weitergegeben. Die Dokumente liegen in einem digitalen Tresor und werden nur mit den Personen geteilt, die sie brauchen."
+        "Question": "Wie wird das Berufsgeheimnis gewahrt?",
+        "Answer": "Ein erstes Gespräch kann ganz ohne Namen stattfinden, und ohne Zustimmung der Familie wird nichts weitergegeben. Die Dokumente liegen in einem in der Schweiz gehosteten digitalen Tresor und werden nur mit den Personen geteilt, die sie brauchen."
       }
     ]
   }
