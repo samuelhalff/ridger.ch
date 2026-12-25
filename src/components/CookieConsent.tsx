@@ -10,6 +10,7 @@ import {
   normaliseStoredConsent,
   readStoredConsentValue,
   rememberConsentChoice,
+  syncConsentOnMount,
   updateConsentMode,
   type StoredConsent,
 } from "@/src/lib/consent-mode";
@@ -97,7 +98,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   };
 
   useEffect(() => {
-    const stored = getStoredConsent();
+    const stored = syncConsentOnMount();
     if (stored === "declined") {
       setConsent("minimal");
       setConsentState("minimal");
@@ -105,8 +106,8 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       setConsentState(stored);
     }
     const handler = () => setConsentState(null);
-    // Choice made in another tab: apply it here too (Consent Mode, banner,
-    // and listeners such as GTM loading and attribution storage).
+    // The bootstrap already updates Google. Sync the banner, GTM loader
+    // and attribution storage without sending a second consent update.
     const onStorage = (e: StorageEvent) => {
       if (e.key !== CONSENT_KEY) return;
       // The other tab may have stored it in localStorage only (cookie write
@@ -116,7 +117,6 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       if (!value) return;
       rememberConsentChoice(value);
       setConsentState(value);
-      updateConsentMode(normaliseStoredConsent(value) ?? "refused");
       try {
         window.dispatchEvent(
           new CustomEvent("cookie-consent-changed", { detail: value }),
@@ -176,13 +176,13 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   };
   const enableMinimal = () => {
     setConsent("minimal");
+    updateConsentMode("refused");
     setConsentState("minimal");
     try {
       window.dispatchEvent(
         new CustomEvent("cookie-consent-changed", { detail: "minimal" }),
       );
     } catch {}
-    updateConsentMode("refused");
     setTimeout(() => focusWithoutScroll(manageBtnRef.current), 0);
   };
 
@@ -215,10 +215,6 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
           <span className="sr-only">{labels.Manage}</span>
         </button>
       )}
-
-      {/* GA4 itself is loaded for every visitor by the consent bootstrap in
-          app/layout.tsx (Consent Mode v2 with regional defaults). This
-          component only stores the choice and sends consent updates. */}
 
       {/* Banner */}
       {consent === null && (

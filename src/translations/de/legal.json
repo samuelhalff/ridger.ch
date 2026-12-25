@@ -285,12 +285,12 @@
         "Measurement": {
             "Title": "Wie wir Besuche messen",
             "Content": [
-                "Wir verwenden Google Analytics 4 (Google Ireland Limited und Google LLC) mit dem Google-Einwilligungsmodus (Consent Mode). Das Google-Tag wird bei jedem Besuch geladen. Was es speichern darf, hängt von Ihrem Standort ab, den Google anhand Ihrer IP-Adresse schätzt, und von Ihrer Wahl im Cookie-Banner. Wie bei jeder Google-Analytics-Einrichtung enthält jede Messung die Adresse der aufgerufenen Seite, mit Kampagnenparametern wie utm_source oder gclid, wenn diese im aufgerufenen Link stehen.",
+                "Wir verwenden Google Analytics 4 (Google Ireland Limited und Google LLC) mit dem Google-Einwilligungsmodus (Consent Mode). Solange Ihre Ablehnung gespeichert ist, laden wir das Google-Tag nicht. Was es speichern darf, hängt von Ihrem Standort ab, den Google anhand Ihrer IP-Adresse schätzt, und von Ihrer Wahl im Cookie-Banner. Wie bei jeder Google-Analytics-Einrichtung enthält jede Messung die Adresse der aufgerufenen Seite, mit Kampagnenparametern wie utm_source oder gclid, wenn diese im aufgerufenen Link stehen.",
                 "Schweiz: Analyse-Cookies (_ga, _ga_*) werden verwendet, solange Sie nicht auf „Ablehnen“ klicken. Werbesignale (Werbe-Cookies, Nutzerdaten für Werbung und personalisierte Werbung) bleiben ausgeschaltet, bis Sie auf „Akzeptieren“ klicken.",
-                "Europäische Union, EWR und Vereinigtes Königreich: Analyse- oder Werbe-Cookies werden erst gesetzt, wenn Sie auf „Akzeptieren“ klicken. Bis dahin sendet das Tag nur cookielose Messsignale (zum Beispiel einen Seitenaufruf oder ein gesendetes Formular), ohne Kennung, die Sie von einem Besuch zum nächsten wiedererkennt. Google erhält die technischen Daten, die jede Webanfrage enthält, etwa Ihre IP-Adresse und den Browsertyp, und nutzt diese Signale für aggregierte Statistiken.",
+                "Europäische Union, EWR und Vereinigtes Königreich: Analyse- oder Werbe-Cookies werden erst gesetzt, wenn Sie auf „Akzeptieren“ klicken. Vor Ihrer Entscheidung sendet das Tag nur cookielose Messsignale (zum Beispiel einen Seitenaufruf oder ein gesendetes Formular), ohne Kennung, die Sie von einem Besuch zum nächsten wiedererkennt. Google erhält die technischen Daten, die jede Webanfrage enthält, etwa Ihre IP-Adresse und den Browsertyp, und nutzt diese Signale für aggregierte Statistiken.",
                 "Andere Länder: Analyse und Werbesignale sind standardmäßig aktiv. Sie können sie mit „Ablehnen“ ausschalten.",
                 "Wir verwenden keine anderen Analyse- oder Werbetools.",
-                "Ihre Wahl wird in Ihrem Browser gespeichert (Cookie und lokaler Speichereintrag „cookieConsent“, 12 Monate). „Ablehnen“ schaltet Analyse- und Werbe-Cookies und -Signale aus; das Tag sendet dann nur noch die oben beschriebenen cookielosen Signale. Sie können Ihre Wahl jederzeit über die Cookie-Schaltfläche unten auf der Seite ändern."
+                "Ihre Wahl wird in Ihrem Browser gespeichert (Cookie und lokaler Speichereintrag „cookieConsent“, 12 Monate). Wenn Sie auf „Ablehnen“ klicken, deaktivieren wir Google Analytics und blockieren neue Messanfragen, auch solche ohne Cookies. Bereits laufende Anfragen können noch abgeschlossen werden. Sie können Ihre Wahl jederzeit über die Cookie-Schaltfläche unten auf der Seite ändern."
             ]
         },
         "WhatAreCookies": {
@@ -395,7 +395,7 @@
                 "Description": "Das Cookie-Banner bietet zwei Optionen:",
                 "Options": [
                     "„Akzeptieren“: Analyse- und Werbe-Cookies und -Signale sind erlaubt.",
-                    "„Ablehnen“: Analyse- und Werbe-Cookies und -Signale sind ausgeschaltet. Google Analytics sendet dann nur cookielose Signale."
+                    "„Ablehnen“: Analyse- und Werbe-Cookies und -Signale sind ausgeschaltet."
                 ],
                 "ChangePreferences": "Sie können Ihre Präferenzen jederzeit über die Schaltfläche für die Cookie-Einstellungen ändern, die auf der Website erscheint."
             },

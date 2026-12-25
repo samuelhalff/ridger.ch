@@ -3,7 +3,7 @@
 /**
  * ConsentAnalytics Component
  *
- * GA4 is loaded for every visitor by the Consent Mode bootstrap in
+ * GA4 is handled by the Consent Mode bootstrap in
  * app/layout.tsx; CookieConsent sends the consent updates. This component
  * only loads Google Tag Manager, and only after the visitor accepted (after
  * the load event, in idle time).
@@ -16,6 +16,7 @@
 import { useEffect, useState } from "react";
 import {
   CONSENT_KEY,
+  readGoogleConsentChoice,
   readStoredConsentValue,
   type StoredConsent,
 } from "@/src/lib/consent-mode";
@@ -69,7 +70,7 @@ export default function ConsentAnalytics({
     if (hasGtm) return;
     let cancelled = false;
     const inject = () => {
-      if (cancelled) return;
+      if (cancelled || readGoogleConsentChoice() !== "accepted") return;
       if (Array.from(document.scripts).some((s) => s.src.includes("googletagmanager.com/gtm.js"))) return;
       const layer = (window[GTM_DATA_LAYER] = window[GTM_DATA_LAYER] || []);
       layer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });

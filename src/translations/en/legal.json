@@ -285,12 +285,12 @@
         "Measurement": {
             "Title": "How we measure visits",
             "Content": [
-                "We use Google Analytics 4 (Google Ireland Limited and Google LLC) with Google Consent Mode. The Google tag loads on every visit. What it may store depends on where you are, as estimated by Google from your IP address, and on your choice in the cookie banner. Like any Google Analytics setup, each measurement includes the address of the page viewed, with campaign parameters such as utm_source or gclid when they are in the link you followed.",
+                "We use Google Analytics 4 (Google Ireland Limited and Google LLC) with Google Consent Mode. The Google tag does not load if you previously refused and that choice is still saved. What it may store depends on where you are, as estimated by Google from your IP address, and on your choice in the cookie banner. Like any Google Analytics setup, each measurement includes the address of the page viewed, with campaign parameters such as utm_source or gclid when they are in the link you followed.",
                 "Switzerland: analytics cookies (_ga, _ga_*) are used unless you click \"Refuse\". Advertising signals (advertising cookies, ad user data and ad personalisation) stay off until you click \"Accept\".",
-                "European Union, EEA and United Kingdom: no analytics or advertising cookies are set until you click \"Accept\". Until then the tag only sends cookieless measurement pings (for example a page view or a form sent), without an identifier that recognises you from one visit to the next. Google receives the technical data contained in any web request, such as your IP address and browser type, and uses these pings for aggregated statistics.",
+                "European Union, EEA and United Kingdom: no analytics or advertising cookies are set until you click \"Accept\". Before you make a choice, the tag only sends cookieless measurement pings (for example a page view or a form sent), without an identifier that recognises you from one visit to the next. Google receives the technical data contained in any web request, such as your IP address and browser type, and uses these pings for aggregated statistics.",
                 "Other countries: analytics and advertising signals are on by default. You can turn them off with \"Refuse\".",
                 "We do not use other analytics or advertising tools.",
-                "Your choice is saved in your browser (cookie and local storage entry \"cookieConsent\", 12 months). \"Refuse\" turns off analytics and advertising cookies and signals; the tag then only sends the cookieless pings described above. You can change your choice at any time with the cookie button at the bottom of the page."
+                "Your choice is saved in your browser (cookie and local storage entry \"cookieConsent\", 12 months). If you click \"Refuse\", we disable Google Analytics and block new measurement requests, including cookieless pings. Requests already in progress may still complete. You can change your choice at any time with the cookie button at the bottom of the page."
             ]
         },
         "WhatAreCookies": {
@@ -395,7 +395,7 @@
                 "Description": "The cookie banner offers two choices:",
                 "Options": [
                     "\"Accept\": analytics and advertising cookies and signals are allowed.",
-                    "\"Refuse\": analytics and advertising cookies and signals are turned off. Google Analytics then only sends cookieless pings."
+                    "\"Refuse\": analytics and advertising cookies and signals are turned off."
                 ],
                 "ChangePreferences": "You can change your preferences at any time using the cookie settings button that appears on the website."
             },

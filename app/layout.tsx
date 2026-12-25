@@ -76,7 +76,7 @@ export default async function RootLayout({
   const nonce = (await headers()).get("x-nonce") || undefined;
   const configuredGaId =
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || process.env.NEXT_PUBLIC_GA_ID;
-  // No measurement id configured (local dev): no Google tag at all.
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "";
   const gaId = isValidMeasurementId(configuredGaId) ? configuredGaId : null;
   const currentLocale = await getCurrentLocale();
 
@@ -104,9 +104,8 @@ export default async function RootLayout({
       lang={currentLocale}
     >
       <head>
-        {/* Consent Mode v2 bootstrap: regional defaults + stored choice, then
-            gtag.js. Must run before any other gtag call. */}
-        {gaId ? (
+        {/* Apply refusals before either Google tag can load. */}
+        {gaId || gtmId ? (
           <script
             nonce={nonce}
             dangerouslySetInnerHTML={{ __html: buildConsentBootstrap(gaId) }}
@@ -175,10 +174,7 @@ export default async function RootLayout({
               {/* No <Defer> here: it only mounted GTM once the bottom of the page
                   was reached, so short visits were not measured. ConsentAnalytics
                   already waits for the load event, then idle time. */}
-              <ConsentAnalytics
-                gtmId={process.env.NEXT_PUBLIC_GTM_ID || ""}
-                nonce={nonce}
-              />
+              <ConsentAnalytics gtmId={gtmId} nonce={nonce} />
             </div>
           </ErrorBoundary>
         </Providers>
