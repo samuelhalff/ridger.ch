@@ -69,7 +69,7 @@ export default function LangSwitch(): React.ReactElement {
                 href={href}
                 hrefLang={opt.code}
                 rel="alternate"
-                aria-label={`Switch language to ${opt.label}`}
+                lang={opt.code}
                 className="cursor-pointer block py-3 px-4 text-left w-full"
               >
                 {opt.label}

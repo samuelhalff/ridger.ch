@@ -1,6 +1,6 @@
 {
   "Title": "Private consultation",
-  "Subtitle": "Write to us in confidence. We reply within one business day, with the strictest discretion.",
+  "Subtitle": "Briefly describe your priority. No documents are needed. We reply in confidence within one business day to arrange a first conversation.",
   "BookingButton": "Book a call",
   "BookingDescription": "Best for a planned discussion with our team.",
   "OrContactUs": "Write to us",
@@ -17,9 +17,9 @@
     "CompanyName": "Company name (optional)",
     "Phone": "Phone number (optional)",
     "Message": "Message",
-    "AumBand": "Wealth under oversight",
-    "Horizon": "Horizon",
-    "ServiceInterest": "Service of interest",
+    "AumBand": "Wealth under oversight (optional)",
+    "Horizon": "Horizon (optional)",
+    "ServiceInterest": "Service of interest (optional)",
     "AumBands": [
       {
         "label": "Under CHF 5M",
@@ -69,7 +69,9 @@
     "Sending": "Sending",
     "Success": "Message sent. We will reply within one business day.",
     "Error": "Failed to send message. Please try again.",
-    "AttributionNotice": "With your message we also send how you found our site (referring site, campaign, pages viewed during this visit). Details in our privacy policy."
+    "AttributionNotice": "With your message we also send how you found our site (referring site, campaign, pages viewed during this visit).",
+    "PrivacyLink": "Details in our privacy policy",
+    "Optional": "Additional details (optional)"
   },
   "Contact": {
     "CompanyName": "Ridger",

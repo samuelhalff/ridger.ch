@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { buildInternalUrl } from "@/src/lib/paths";
+import type { Locale } from "@/src/lib/i18n-locales";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import Image from "next/image";
 import Defer from "@/src/components/Defer";
@@ -21,6 +23,8 @@ export default function NavbarClient({
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const localePrefix = locale ? `/${locale}` : "/fr";
+  // Localized slug (/fr/approche/), the canonical URL: never the English route directory.
+  const approachHref = buildInternalUrl("/approach", (locale || "fr") as Locale);
 
   useEffect(() => {
     const updateScrolled = () => setScrolled(window.scrollY > 4);
@@ -84,7 +88,7 @@ export default function NavbarClient({
 
           {/* Desktop primary navigation (server-rendered) */}
           <div className="relative hidden min-w-0 flex-1 md:block">
-            <nav aria-label="Primary">
+            <nav aria-label={navData.labels.primary}>
               <ul className="flex min-w-0 items-center justify-end gap-1">
                 <li>
                   <Link
@@ -109,14 +113,14 @@ export default function NavbarClient({
                 />
                 <li>
                   <Link
-                    href={`${localePrefix}/approach/`}
+                    href={approachHref}
                     prefetch={false}
                     locale={locale}
                     aria-current={
-                      isSection(`${localePrefix}/approach`) ? "page" : undefined
+                      isSection(approachHref.replace(/\/$/, "")) ? "page" : undefined
                     }
                     className={`${linkBase} ${
-                      isSection(`${localePrefix}/approach`) ? activeClasses : ""
+                      isSection(approachHref.replace(/\/$/, "")) ? activeClasses : ""
                     }`}
                   >
                     {navData.labels.approach}
@@ -172,7 +176,7 @@ export default function NavbarClient({
                   </TrackedLink>
                 </li>
                 <li className="site-header-controls ml-1">
-              <HeaderControls />
+              <HeaderControls labels={navData.labels} />
                 </li>
               </ul>
             </nav>

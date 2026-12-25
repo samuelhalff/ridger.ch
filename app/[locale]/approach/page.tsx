@@ -48,14 +48,16 @@ export default async function ApproachPage(props: {
       ? "Demander un entretien confidentiel"
       : "Request a confidential consultation");
 
+  // Same trail as the visible breadcrumb: Home > Approach.
   const breadcrumbJsonLd = buildBreadcrumbList([
+    { name: (tNav("Home") as string) || "Home", item: `https://ridger.ch/${locale}/` },
     { name: title, item: canonicalUrl },
   ]);
 
   return (
     <div className="mx-auto w-full max-w-[1240px] px-5 py-8 sm:px-8 sm:py-10">
       <StructuredData nonce={nonce} data={breadcrumbJsonLd} />
-      <nav aria-label="Breadcrumb" className="mb-3">
+      <nav aria-label={tNav("Breadcrumb")} className="mb-3">
         <ol className="flex items-center gap-1 text-sm text-muted-foreground">
           <li>
             <Link href={`${localePrefix}/`} className="hover:underline">
@@ -63,7 +65,7 @@ export default async function ApproachPage(props: {
             </Link>
           </li>
           <li className="flex items-center gap-1">
-            <span className="text-muted-foreground/60">/</span>
+            <span className="text-muted-foreground">/</span>
             <span aria-current="page" className="font-medium text-foreground">
               {(tNav("Approach") as string) || title}
             </span>
@@ -104,7 +106,7 @@ export default async function ApproachPage(props: {
       </div>
 
       {arkNote ? (
-        <p className="mt-16 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground/80">
+        <p className="mt-16 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground">
           {arkNote}{" "}
           <a
             href="https://ark-fid.ch"
@@ -119,14 +121,14 @@ export default async function ApproachPage(props: {
       ) : null}
 
       <div className="mt-12">
-        <Link href={`${localePrefix}/contact/`} prefetch={false}>
-          <Button
+        <Button asChild
             size="lg"
             className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
           >
+          <Link href={`${localePrefix}/contact/`} prefetch={false}>
             <span>{cta}</span>
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
       <PageFaq locale={locale} ns="approach" nonce={nonce} />
     </div>

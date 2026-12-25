@@ -5,8 +5,9 @@
   },
   "Hero": {
     "Title": "Un family office nouvelle génération",
-    "Description": "Ridger réunit votre patrimoine dans une vue unique, coordonne vos conseillers et supervise votre administration, avec la discrétion et la rigueur suisses. Nous ne gérons pas vos actifs ; nous veillons sur l'ensemble.",
+    "Description": "Ridger est un multi-family office genevois qui coordonne, consolide et rend compte pour les familles et leurs structures, sans gérer d'actifs ni donner de conseil en placement.",
     "CTA": "Demander un entretien confidentiel",
+    "NextStep": "Premier entretien confidentiel et sans engagement à Genève ou à distance. Seule la famille nous rémunère, sans commission ni rétrocession des banques ou des gérants.",
     "SecondaryCTA": "Demander un entretien confidentiel",
     "Badge": "Genève",
     "BadgeTwo": "Digital d'abord",
@@ -53,19 +54,19 @@
   },
   "How": {
     "Eyebrow": "Notre façon de travailler",
-    "Title": "Digital d'abord, humain avant tout.",
+    "Title": "Du premier échange au premier rapport",
     "Steps": [
       {
-        "Title": "Digital d'abord",
-        "Body": "Une consolidation continue et des flux de travail numériques, pour une information toujours à jour et sécurisée."
+        "Title": "Vos priorités",
+        "Body": "Vous indiquez les décisions à préparer et les échéances qui vous préoccupent."
       },
       {
-        "Title": "Un interlocuteur unique",
-        "Body": "Une seule adresse pour vos demandes, qui mobilise les bonnes compétences au bon moment."
+        "Title": "L’état des lieux",
+        "Body": "Nous examinons avec vous les mandats, les comptes et le rôle de chaque conseiller."
       },
       {
-        "Title": "Discrétion suisse",
-        "Body": "La confidentialité et la rigueur d'un métier ancré dans la tradition genevoise."
+        "Title": "Le suivi",
+        "Body": "Vous recevez une vue consolidée. Ensemble, nous fixons le rythme des rapports et suivons les décisions prises."
       }
     ]
   },
@@ -73,9 +74,9 @@
     "Eyebrow": "Pourquoi Ridger",
     "Title": "Un regard indépendant sur votre patrimoine",
     "Content": [
-      "Ridger est un multi family office digital basé à Genève. Nous accompagnons les familles dans la consolidation, la surveillance et la coordination de leur patrimoine, sans jamais gérer leurs actifs à la place de leurs banques et de leurs gérants.",
+      "En tant que multi family office digital, nous suivons votre patrimoine sans nous substituer à vos banques ni à vos gérants.",
       "Notre indépendance est la condition d'un regard objectif. Nous n'avons aucun produit à placer, aucune transaction à provoquer ; notre seule mission est de vous donner une vue claire et de coordonner vos conseillers.",
-      "Nous commençons par un audit de votre organisation existante, puis mettons en place un reporting consolidé et un rythme de surveillance adapté à vos priorités. Vous conservez la main sur les décisions ; nous en assurons la préparation et le suivi.",
+      "Nous préparons les décisions et en assurons le suivi. Vous gardez la main sur chaque choix.",
       "La confidentialité et la discrétion guident chacun de nos gestes. Vos données sont hébergées en Suisse et ne sont partagées qu'avec les personnes que vous désignez."
     ],
     "Quality": {

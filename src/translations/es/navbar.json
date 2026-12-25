@@ -22,5 +22,10 @@
     "Light": "Claro",
     "Dark": "Oscuro",
     "System": "Sistema"
-  }
+  },
+  "Primary": "Navegación principal",
+  "OpenMenu": "Abrir menú",
+  "Skip": "Saltar al contenido",
+  "Profile": "Perfil de Ridger",
+  "Breadcrumb": "Ruta de navegación"
 }

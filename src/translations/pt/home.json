@@ -5,8 +5,9 @@
   },
   "Hero": {
     "Title": "Um family office de nova geração",
-    "Description": "A Ridger reúne o seu património numa visão única, coordena os seus consultores e supervisiona a sua administração, com a discrição e o rigor suíços. Não gerimos os seus ativos; velamos pelo conjunto.",
+    "Description": "A Ridger é um multi-family office genebrino que coordena, consolida e presta contas às famílias e às suas estruturas, sem gerir ativos nem prestar aconselhamento em investimentos.",
     "CTA": "Solicitar uma entrevista confidencial",
+    "NextStep": "Primeira reunião confidencial e sem compromisso em Genebra ou à distância. Só a família paga os nossos honorários. Não recebemos comissões nem retrocessões de bancos ou gestores.",
     "SecondaryCTA": "Solicitar uma entrevista confidencial",
     "Badge": "Genebra",
     "BadgeTwo": "Digital em primeiro lugar",
@@ -53,19 +54,19 @@
   },
   "How": {
     "Eyebrow": "A nossa forma de trabalhar",
-    "Title": "Digital em primeiro lugar, humano acima de tudo.",
+    "Title": "Da primeira conversa ao primeiro relatório",
     "Steps": [
       {
-        "Title": "Digital em primeiro lugar",
-        "Body": "Uma consolidação contínua e fluxos de trabalho digitais, para uma informação sempre atualizada e segura."
+        "Title": "As suas prioridades",
+        "Body": "Indique as decisões a preparar e os prazos importantes."
       },
       {
-        "Title": "Um interlocutor único",
-        "Body": "Um único endereço para os seus pedidos, que mobiliza as competências certas no momento certo."
+        "Title": "Análise inicial",
+        "Body": "Analisamos em conjunto as contas, os mandatos e a função de cada consultor."
       },
       {
-        "Title": "Discrição suíça",
-        "Body": "A confidencialidade e o rigor de um ofício ancorado na tradição genebrina."
+        "Title": "Acompanhamento",
+        "Body": "Recebe uma visão consolidada. Acordamos a frequência dos relatórios e acompanhamos as suas decisões."
       }
     ]
   },
@@ -73,9 +74,9 @@
     "Eyebrow": "Porquê a Ridger",
     "Title": "Um olhar independente sobre o seu património",
     "Content": [
-      "A Ridger é um multi family office digital com sede em Genebra. Acompanhamos as famílias na consolidação, na supervisão e na coordenação do seu património, sem nunca gerir os seus ativos em substituição dos seus bancos e dos seus gestores.",
+      "Como multi family office digital, acompanhamos o seu património sem substituir os seus bancos nem os seus gestores.",
       "A nossa independência é a condição de um olhar objetivo. Não temos qualquer produto para colocar, nem qualquer transação para provocar; a nossa única missão é dar-lhe uma visão clara e coordenar os seus consultores.",
-      "Começamos por uma auditoria da sua organização existente e, depois, implementamos um reporting consolidado e um ritmo de supervisão adaptado às suas prioridades. Mantém o controlo sobre as decisões; nós asseguramos a sua preparação e acompanhamento.",
+      "Preparamos as decisões e acompanhamos a sua execução. A família mantém o controlo de cada escolha.",
       "A confidencialidade e a discrição orientam cada um dos nossos gestos. Os seus dados são alojados na Suíça e apenas são partilhados com as pessoas que designar."
     ],
     "Quality": {

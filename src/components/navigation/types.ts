@@ -7,6 +7,13 @@ export type NavData = {
     platform: string;
     ressources: string;
     contact: string;
+    primary: string;
+    openMenu: string;
+    closeMenu: string;
+    theme: string;
+    light: string;
+    dark: string;
+    system: string;
     mobileNavigation: string;
   };
   services: Array<{

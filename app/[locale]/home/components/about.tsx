@@ -28,7 +28,7 @@ export default async function About() {
           </Reveal>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2">
-            <Reveal className="space-y-4 rounded-2xl bg-surface-warm p-6 text-center shadow-sm sm:p-7">
+            <Reveal className="space-y-4 border-t border-border pt-5">
               <h3 className="text-2xl font-semibold leading-tight tracking-tight">
                 {tidyTitle(t("About.Quality.Title") as string)}
               </h3>
@@ -40,7 +40,7 @@ export default async function About() {
             </Reveal>
 
             <Reveal
-              className="space-y-4 rounded-2xl bg-surface-warm p-6 text-center shadow-sm sm:p-7"
+              className="space-y-4 border-t border-border pt-5"
               delay={0.08}
             >
               <h3 className="text-2xl font-semibold leading-tight tracking-tight">

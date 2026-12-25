@@ -16,6 +16,8 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
+import { buildInternalUrl } from "@/src/lib/paths";
+import type { Locale } from "@/src/lib/i18n-locales";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import { cn } from "@/src/lib/utils";
 import { trackEvent } from "@/src/lib/analytics";
@@ -37,7 +39,7 @@ const MobileMenuToggleIcon = ({
 );
 
 const rowClass =
-  "flex min-h-11 items-center border-b px-2 py-3 text-md font-bold transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-accent";
+  "flex min-h-11 items-center border-b px-2 py-3 text-md font-bold transition-colors hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-brand-hover";
 
 const MobileMenu = ({
   locale,
@@ -52,6 +54,8 @@ const MobileMenu = ({
     setOpen(false);
   };
   const localePrefix = locale ? `/${locale}` : "/fr";
+  // Localized slug (/fr/approche/), the canonical URL: never the English route directory.
+  const approachHref = buildInternalUrl("/approach", (locale || "fr") as Locale);
   const pathname = normalizePath(usePathname() || "");
   const isCurrent = (href: string) => normalizePath(href) === pathname;
 
@@ -68,7 +72,7 @@ const MobileMenu = ({
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="mobile-menu-panel"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? navData.labels.closeMenu : navData.labels.openMenu}
         >
           <MobileMenuToggleIcon open={open} />
         </Button>
@@ -78,7 +82,7 @@ const MobileMenu = ({
         className="w-full max-w-[100vw] h-[100svh] sm:h-full overflow-hidden p-0 data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right"
         hideClose
         id="mobile-menu-panel"
-        aria-label="Mobile navigation"
+        aria-label={navData.labels.mobileNavigation}
         role="dialog"
       >
         <SheetTitle className="sr-only">
@@ -111,8 +115,8 @@ const MobileMenu = ({
             <Button
               type="button"
               variant="ghost"
-              className="ml-2 p-2 text-primary transition-colors hover:text-primary/90"
-              aria-label="Close menu"
+              className="ml-2 p-2 text-primary transition-colors hover:text-primary"
+              aria-label={navData.labels.closeMenu}
             >
               <MobileMenuToggleIcon open className="scale-90" />
             </Button>
@@ -149,11 +153,11 @@ const MobileMenu = ({
               />
               <li>
                 <Link
-                  href={`${localePrefix}/approach/`}
+                  href={approachHref}
                   onClick={handleLinkClick}
                   prefetch={false}
                   locale={locale}
-                  aria-current={isCurrent(`${localePrefix}/approach/`) ? "page" : undefined}
+                  aria-current={isCurrent(approachHref) ? "page" : undefined}
                   className={rowClass}
                 >
                   {navData.labels.approach}
@@ -193,7 +197,7 @@ const MobileMenu = ({
                 prefetch={false}
                 locale={locale}
                 aria-current={isCurrent(`${localePrefix}/contact/`) ? "page" : undefined}
-                className="flex min-h-11 items-center px-2 py-2 text-md font-bold text-accent transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-h-11 items-center px-2 py-2 text-md font-bold text-brand-hover transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {navData.labels.contact}
               </TrackedLink>
@@ -211,7 +215,7 @@ const MobileMenu = ({
               </a>
             </div>
             <div className="mt-6 flex flex-col gap-3 border-t pt-4">
-              <ThemeToggleMobile />
+              <ThemeToggleMobile labels={navData.labels} />
               <Suspense fallback={null}>
                 <LangSwitchMobile onLocaleChange={handleLinkClick} />
               </Suspense>

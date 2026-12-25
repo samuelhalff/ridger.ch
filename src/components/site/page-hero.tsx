@@ -41,7 +41,7 @@ export default function PageHero({
           className="max-w-5xl"
           eyebrowClassName={eyebrowClassName}
           titleClassName={cn(
-            "max-w-[16ch] text-5xl leading-[1.08] sm:text-6xl lg:text-7xl",
+            "text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] leading-[1.08] sm:max-w-[16ch] sm:text-6xl lg:text-7xl",
             titleClassName,
           )}
           descriptionClassName={cn(

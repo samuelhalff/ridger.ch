@@ -109,7 +109,7 @@ export default async function LocationPage(props: {
 
       <section className="w-full bg-background px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1240px]">
-          <nav aria-label="Breadcrumb" className="mb-6">
+          <nav aria-label={tNav("Breadcrumb")} className="mb-6">
             <ol className="flex items-center gap-1 text-sm text-muted-foreground">
               <li>
                 <Link href={`${localePrefix}/`} className="hover:underline">
@@ -117,7 +117,7 @@ export default async function LocationPage(props: {
                 </Link>
               </li>
               <li className="flex items-center gap-1">
-                <span className="text-muted-foreground/60">/</span>
+                <span className="text-muted-foreground">/</span>
                 <span aria-current="page" className="font-medium text-foreground">
                   {c("Name") as string}
                 </span>
@@ -127,7 +127,7 @@ export default async function LocationPage(props: {
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8f5f4a] dark:text-[#e1a488]">
             {t("Common.Eyebrow") as string}
           </p>
-          <h1 className="mt-4 max-w-[22ch] text-balance text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl">
+          <h1 className="mt-4 text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[22ch] sm:text-6xl">
             {tidyTitle(title)}
           </h1>
           {subtitle ? (
@@ -138,18 +138,18 @@ export default async function LocationPage(props: {
           <p className="mt-7 max-w-[62ch] text-base leading-8 text-muted-foreground sm:text-lg">
             {description}
           </p>
-          <p className="mt-4 max-w-[62ch] text-sm leading-7 text-muted-foreground/90">
+          <p className="mt-4 max-w-[62ch] text-sm leading-7 text-muted-foreground">
             {t("Common.BasedInGeneva") as string}
           </p>
           <div className="mt-10">
-            <Link href={`${localePrefix}/contact/`} prefetch={false}>
-              <Button
+            <Button asChild
                 size="lg"
                 className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
               >
+              <Link href={`${localePrefix}/contact/`} prefetch={false}>
                 <span>{t("Common.CTA") as string}</span>
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -172,7 +172,7 @@ export default async function LocationPage(props: {
             {sections.map((section, index) => (
               <div
                 key={index}
-                className="rounded-2xl bg-surface-warm p-6 shadow-sm"
+                className="border-t border-border pt-5"
               >
                 <h2 className="text-lg font-semibold tracking-tight text-foreground">
                   {section.Title}
@@ -191,18 +191,18 @@ export default async function LocationPage(props: {
           <h2 className="text-2xl font-semibold tracking-tight text-foreground">
             {tidyTitle(t("Common.ServicesTitle") as string)}
           </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <li key={service.href}>
                 <Link
                   href={buildInternalUrl(service.href, locale)}
                   prefetch={false}
-                  className="block rounded-xl border border-border/60 p-4 transition-colors hover:bg-surface-warm"
+                  className="block border-t border-border py-4 transition-colors hover:text-brand-hover"
                 >
                   <span className="block text-sm font-semibold text-foreground">
                     {tItems(service.titleKey) as string}
                   </span>
-                  <span className="mt-1 line-clamp-2 block text-sm leading-6 text-muted-foreground">
+                  <span className="mt-1 hidden text-sm leading-6 text-muted-foreground sm:block">
                     {tItems(service.descriptionKey) as string}
                   </span>
                 </Link>
@@ -216,6 +216,16 @@ export default async function LocationPage(props: {
             </h2>
             <p className="text-base leading-8 text-muted-foreground sm:text-lg">
               {c("Closing.Body") as string}
+            </p>
+            {/* The closing invites a conversation: the action sits right under it. */}
+            <p data-closing-cta="">
+              <Link
+                href={buildInternalUrl("/contact", locale)}
+                prefetch={false}
+                className="btn-main-cta inline-flex min-h-11 items-center rounded-full bg-foreground px-6 text-base font-medium text-background transition-colors hover:text-white focus-visible:text-white"
+              >
+                {t("Common.CTA") as string}
+              </Link>
             </p>
           </div>
 

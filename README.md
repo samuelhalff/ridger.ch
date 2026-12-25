@@ -36,7 +36,7 @@ Cloudflare-proxied; deploy control endpoints use the
 ```
 npm run dev            # local dev (port 5000)
 npm run build          # prod build (runs validate-translations prebuild)
-npm run test:unit      # node --test (needs Node >= 22 locally)
+npm test               # full suite (CI blocking), incl. test:unit and test:ark-family
 npm run test:guardrails
 node scripts/seo-indexability.test.js
 ```

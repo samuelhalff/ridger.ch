@@ -70,16 +70,6 @@ interface RessourcesData {
   };
 }
 
-function stripMarkdown(input: string) {
-  return input
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/[*_#>~-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 async function loadRessources(locale: Locale): Promise<RessourcesData> {
   try {
     const data = loadRessourcesData(locale) as Partial<RessourcesData> & {
@@ -166,6 +156,16 @@ export default async function RessourcesPage(
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
     .map((article) => articlesMap.get(article.slug) ?? article);
 
+  // Only what a card shows crosses the client boundary (not the article bodies).
+  const gridArticles = articlesCanonical.map((a) => ({
+    slug: a.slug,
+    title: locale === "fr" ? a.title.replace(/ (?=[:;!?])/g, "\u202f") : a.title,
+    description: a.description,
+    author: a.author,
+    date: a.date,
+    category: typeof a.category === "string" ? a.category : undefined,
+  }));
+
   const labels = {
     ReadArticle: ressources.ReadArticle || "Read Article",
     By: ressources.By || "By",
@@ -195,10 +195,9 @@ export default async function RessourcesPage(
       ),
     }))
     .filter((category) => category.articles.length > 0);
-  const faqItems = ressources.FAQ?.Items || [];
 
   return (
-    <main className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8">
+    <div className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8">
       <script
         type="application/ld+json"
         nonce={nonce}
@@ -223,27 +222,8 @@ export default async function RessourcesPage(
           }),
         }}
       />
-      {faqItems.length > 0 && (
-        <script
-          type="application/ld+json"
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
-                "@type": "Question",
-                name: stripMarkdown(item.q),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: stripMarkdown(item.a),
-                },
-              })),
-            }),
-          }}
-        />
-      )}
-      <nav aria-label="Breadcrumb" className="mt-8 mb-8">
+      {/* FAQPage JSON-LD: emitted once, by FAQSection, next to the visible questions. */}
+      <nav aria-label={tNav("Breadcrumb")} className="mt-8 mb-8">
         <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
           <li>
             <a
@@ -254,7 +234,7 @@ export default async function RessourcesPage(
             </a>
           </li>
           <li className="flex items-center gap-1">
-            <span className="text-muted-foreground/60">/</span>
+            <span className="text-muted-foreground">/</span>
             <span aria-current="page" className="font-medium text-foreground">
               {resourcesLabel}
             </span>
@@ -313,7 +293,7 @@ export default async function RessourcesPage(
           }
         >
           <ProgressiveResourceGrid
-            articles={articlesCanonical}
+            articles={gridArticles}
             locale={locale}
             labels={labels}
             categoryLabels={categoryLabels}
@@ -322,19 +302,39 @@ export default async function RessourcesPage(
             showAllLabel={ressources.ShowAllArticles || "Show all"}
           />
         </Suspense>
+        <ContactSection
+          locale={locale}
+          title={
+            (tRessources("Contact.Title") as string) ||
+            "Questions about our resources?"
+          }
+          description={
+            (tRessources("Contact.Description") as string) ||
+            "Our experts are here to help you understand the details and implications for your business. Get personalized advice tailored to your situation."
+          }
+          buttonText={
+            (tRessources("Contact.ButtonText") as string) || "Contact Our Team"
+          }
+          secondaryButtonText={
+            (tRessources("Contact.WhatsAppButtonText") as string) ||
+            "Message us on WhatsApp"
+          }
+          placement="ressources_index"
+        />
         <nav
           aria-label={`${resourcesLabel} articles`}
           className="mt-12 border-t border-border/70 pt-8 text-sm"
         >
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-start gap-x-8 md:grid-cols-2 lg:grid-cols-3">
             {articlesByCategory.map((category) => (
-              <div key={category.id}>
-                <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <details key={category.id} className="border-b border-border py-4">
+                <summary className="cursor-pointer text-base font-semibold">
                   {category.label ||
                     categoryLabels[category.id as ResourceCategoryId] ||
                     fallbackCategoryLabel(category.id)}
-                </h3>
-                <ul className="space-y-2">
+                  {" "}({category.articles.length})
+                </summary>
+                <ul className="mt-3 space-y-3">
                   {category.articles.map((article) => (
                     <li key={article.slug}>
                       <a
@@ -344,38 +344,20 @@ export default async function RessourcesPage(
                         )}
                         className="text-foreground underline-offset-4 hover:underline"
                       >
-                        {article.title}
+                        {locale === "fr" ? article.title.replace(/ (?=[:;!?])/g, "\u202f") : article.title}
                       </a>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
             ))}
           </div>
         </nav>
       </section>
       <FAQSection faq={ressources.FAQ || {}} locale={locale} nonce={nonce} />
 
-      <ContactSection
-        locale={locale}
-        title={
-          (tRessources("Contact.Title") as string) ||
-          "Questions about our resources?"
-        }
-        description={
-          (tRessources("Contact.Description") as string) ||
-          "Our experts are here to help you understand the details and implications for your business. Get personalized advice tailored to your situation."
-        }
-        buttonText={
-          (tRessources("Contact.ButtonText") as string) || "Contact Our Team"
-        }
-        secondaryButtonText={
-          (tRessources("Contact.WhatsAppButtonText") as string) ||
-          "Message us on WhatsApp"
-        }
-        placement="ressources_index"
-      />
-    </main>
+
+    </div>
   );
 }
 

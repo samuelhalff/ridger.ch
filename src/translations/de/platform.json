@@ -26,9 +26,9 @@
     "netWorthLabel": "Nettovermögen",
     "netWorthValue": "CHF 31'842'506",
     "netWorthDelta": "+2.4% YTD",
-    "periods": ["1M", "6M", "YTD", "1J", "Alle"],
-    "chartTitle": "Entwicklung über 12 Monate",
-    "chartAria": "Kurve der Entwicklung des Nettovermögens über zwölf Monate",
+    "chartNote": "Veränderung des Nettovermögens einschliesslich Ein- und Auszahlungen. Die Kurve startet zu Jahresbeginn bei 100. Sie zeigt keine Anlagerendite.",
+    "chartTitle": "Entwicklung seit Jahresbeginn",
+    "chartAria": "Kurve der Entwicklung des Nettovermögens seit Jahresbeginn",
     "allocationTitle": "Allokation",
     "allocationAria": "Aufteilung der Allokation nach Anlageklasse",
     "allocation": [

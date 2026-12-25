@@ -1,3 +1,4 @@
+import ReportPreview from "@/src/components/platform/report-preview";
 import PageFaq from "@/src/components/site/page-faq";
 import Link from "next/link";
 import Image from "next/image";
@@ -38,6 +39,7 @@ const ServiceDetail = async ({
   const currentLocale = (locale as Locale) || ("fr" as Locale);
   const t = await getTranslations(currentLocale, namespace);
   const tNav = await getTranslations(currentLocale, "navbar");
+  const tHome = await getTranslations(currentLocale, "home");
   const localePrefix = `/${currentLocale}`;
   const baseUrl = "https://ridger.ch";
   const canonicalUrl = `${baseUrl}/${currentLocale}${localizePath(
@@ -50,6 +52,7 @@ const ServiceDetail = async ({
   const heroDescription = (t("Hero.Description") as string) || "";
   const cta = (t("Hero.CTA") as string) || (currentLocale === "fr" ? "Demander un entretien confidentiel" : "Request a confidential consultation");
 
+  const example = namespace === "family-office-coordination" ? t("Example") as { Title: string; Steps: Pillar[] } : null;
   const intro = Array.isArray(t("Intro") as unknown)
     ? (t("Intro") as unknown as string[])
     : [];
@@ -116,12 +119,18 @@ const ServiceDetail = async ({
       {
         "@type": "ListItem",
         position: 1,
+        name: tNav("Home"),
+        item: `${baseUrl}${localePrefix}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
         name: (tNav("Services") as string) || "Services",
         item: `${baseUrl}${localePrefix}/services/`,
       },
       {
         "@type": "ListItem",
-        position: 2,
+        position: 3,
         name: title || rawTitle,
         item: canonicalUrl,
       },
@@ -135,21 +144,24 @@ const ServiceDetail = async ({
       <section className="relative w-full bg-background px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="mx-auto grid w-full max-w-[1240px] gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.8fr)] lg:items-center">
           <div className="min-w-0 max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-1 text-sm text-muted-foreground">
+            <nav aria-label={tNav("Breadcrumb")} className="mb-6">
+              <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
                 <li>
                   <Link href={`${localePrefix}/`} className="hover:underline">
                     {(tNav("Home") as string) || "Home"}
                   </Link>
                 </li>
                 <li className="flex items-center gap-1">
-                  <span className="text-muted-foreground/60">/</span>
+                  <span className="text-muted-foreground">/</span>
                   <Link
                     href={`${localePrefix}/services/`}
                     className="hover:underline"
                   >
                     {(tNav("Services") as string) || "Services"}
                   </Link>
+                </li>
+                <li aria-current="page" className="flex items-center gap-1">
+                  <span aria-hidden>/</span> {title || rawTitle}
                 </li>
               </ol>
             </nav>
@@ -165,33 +177,54 @@ const ServiceDetail = async ({
               {heroDescription}
             </p>
             <div className="mt-10">
-              <TrackedLink
+              <Button asChild
+                  size="lg"
+                  className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
+                >
+                <TrackedLink
                 cta={`service_hero_contact:${namespace}`}
                 href={`${localePrefix}/contact/`}
                 locale={locale}
                 prefetch={false}
               >
-                <Button
-                  size="lg"
-                  className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
-                >
                   <span>{cta}</span>
-                </Button>
-              </TrackedLink>
+                </TrackedLink>
+              </Button>
+              {/* Next step next to the first button (same facts as the contact FAQ). */}
+              <p data-next-step="" className="mt-4 max-w-[52ch] text-sm leading-6 text-muted-foreground">
+                {tHome("Hero.NextStep") as string}
+              </p>
             </div>
           </div>
-          <div className="relative min-h-[320px] w-full overflow-hidden rounded-[28px] bg-muted/30 shadow-sm sm:min-h-[420px] lg:min-h-[520px]">
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              className="object-cover"
-              sizes="(min-width:1024px) 520px, 90vw"
-              priority
-              fetchPriority="high"
-              quality={60}
-              fill
-            />
-          </div>
+          {namespace === "consolidated-reporting" ? (
+            <ReportPreview locale={currentLocale} />
+          ) : example ? (
+            <figure className="rounded-2xl bg-surface-warm p-6 sm:p-8">
+              <figcaption className="text-xl font-semibold">{example.Title}</figcaption>
+              <ol className="mt-6 space-y-5 border-l border-border pl-5">
+                {example.Steps.map((step) => (
+                  <li key={step.Title} className="relative">
+                    <span aria-hidden className="absolute -left-[25px] top-2 size-2 rounded-full bg-brand-hover" />
+                    <p className="font-semibold">{step.Title}</p>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">{step.Body}</p>
+                  </li>
+                ))}
+              </ol>
+            </figure>
+          ) : (
+            <div className="relative min-h-[320px] w-full overflow-hidden rounded-[28px] bg-muted/30 shadow-sm sm:min-h-[420px] lg:min-h-[520px]">
+              <Image
+                src={imageSrc}
+                alt={imageAlt}
+                className="object-cover"
+                sizes="(min-width:1024px) 520px, 90vw"
+                priority
+                fetchPriority="high"
+                quality={60}
+                fill
+              />
+            </div>
+          )}
         </div>
       </section>
 
@@ -297,25 +330,25 @@ const ServiceDetail = async ({
           ) : null}
 
           {perimeter ? (
-            <p className="mt-14 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground/80">
+            <p className="mt-14 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground">
               {perimeter}
             </p>
           ) : null}
 
           <div className="mt-12">
-            <TrackedLink
+            <Button asChild
+                size="lg"
+                className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
+              >
+              <TrackedLink
               cta={`service_bottom_contact:${namespace}`}
               href={`${localePrefix}/contact/`}
               locale={locale}
               prefetch={false}
             >
-              <Button
-                size="lg"
-                className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
-              >
                 <span>{cta}</span>
-              </Button>
-            </TrackedLink>
+              </TrackedLink>
+            </Button>
           </div>
         </div>
       </section>

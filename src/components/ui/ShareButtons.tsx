@@ -90,8 +90,9 @@ export default function ShareButtons({ url, title, className, labels }: Props) {
         <WhatsappLogo className="h-4 w-4" weight="fill" aria-hidden="true" />
         WhatsApp
       </a>
-      <a className={baseBtn} href={links.mailto} aria-label={text.shareEmail}>
+      <a className={baseBtn} href={links.mailto}>
         <EnvelopeSimple className="h-4 w-4" aria-hidden="true" />
+        <span className="sr-only">{text.shareEmail}: </span>
         Email
       </a>
       <button

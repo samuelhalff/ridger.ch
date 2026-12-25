@@ -35,18 +35,6 @@ jobs:
         timeout-minutes: 5
         run: timeout -k 30s 5m node scripts/check-seo-suggest-drift.js
 
-      - name: Update service SEO from suggestions
-        continue-on-error: true
-        timeout-minutes: 8
-        env:
-          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT || 'https://pbmch8303697696.cognitiveservices.azure.com/' }}
-          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
-          AZURE_OPENAI_API_VERSION: "2024-05-01-preview"
-          AZURE_OPENAI_DEPLOYMENT: "gpt-4.1"
-          SEO_SUGGEST_DRIFT_RATIO: ${{ vars.SEO_SUGGEST_DRIFT_RATIO || '0.4' }}
-          SEO_SUGGEST_MAX_UPDATES: ${{ vars.SEO_SUGGEST_MAX_UPDATES || '6' }}
-        run: timeout -k 30s 8m node scripts/ai-update-service-seo.js --apply
-
       - name: Refresh SEO suggest baseline
         run: |
           if [ -f scripts/seo-suggest-latest.json ]; then

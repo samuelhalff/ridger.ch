@@ -26,9 +26,9 @@
     "netWorthLabel": "Patrimonio neto",
     "netWorthValue": "CHF 31'842'506",
     "netWorthDelta": "+2.4% YTD",
-    "periods": ["1M", "6M", "YTD", "1A", "Todo"],
-    "chartTitle": "Evolución en 12 meses",
-    "chartAria": "Curva de la evolución del patrimonio neto durante doce meses",
+    "chartNote": "Variación del patrimonio neto, con aportaciones y retiradas. El gráfico parte de 100 a principios de año. No mide la rentabilidad de las inversiones.",
+    "chartTitle": "Evolución desde inicio de año",
+    "chartAria": "Curva de la evolución del patrimonio neto desde inicio de año",
     "allocationTitle": "Asignación",
     "allocationAria": "Distribución de la asignación por clase de activos",
     "allocation": [

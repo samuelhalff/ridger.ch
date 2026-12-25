@@ -9,6 +9,7 @@ import {
   CONSENT_KEY,
   normaliseStoredConsent,
   readStoredConsentValue,
+  rememberConsentChoice,
   updateConsentMode,
   type StoredConsent,
 } from "@/src/lib/consent-mode";
@@ -47,6 +48,17 @@ function setConsent(value: ConsentValue) {
   } catch {
     // localStorage blocked (private browsing mode) - cookie fallback is already set
   }
+  // Kept in memory if it could not be stored, so a refusal always holds on this page.
+  rememberConsentChoice(value);
+}
+
+function currentLocalConsent(): StoredConsent | null {
+  try {
+    const v = localStorage.getItem(CONSENT_KEY);
+    return normaliseStoredConsent(v) ? (v as StoredConsent) : null;
+  } catch {
+    return null;
+  }
 }
 
 export default function CookieConsent({ locale = "fr", labels }: Props) {
@@ -56,9 +68,11 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   const pathname = usePathname();
   const hideManageButton = /(^|\/)agent(\/|$)/.test(pathname || "");
   // 44px hit area (button) around a 36px neutral disc (span), bottom-left so it
-  // never sits on the WhatsApp/chat bubbles or the sticky CTA.
+  // never sits on the WhatsApp/chat bubbles or the sticky CTA. Hidden below
+  // 640px, where a fixed disc covers text: the footer "Cookies" link opens the
+  // same settings there.
   const cookieButtonPositionClasses =
-    "fixed left-3 bottom-[var(--floating-whatsapp-bottom)] z-40 sm:left-5";
+    "fixed left-3 bottom-[var(--floating-whatsapp-bottom)] z-40 max-sm:hidden sm:left-5";
   const cookieButtonLayoutClasses =
     "group flex size-11 items-center justify-center rounded-full";
   const cookieButtonFocusClasses =
@@ -95,8 +109,12 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
     // and listeners such as GTM loading and attribution storage).
     const onStorage = (e: StorageEvent) => {
       if (e.key !== CONSENT_KEY) return;
-      const value = getStoredConsent();
+      // The other tab may have stored it in localStorage only (cookie write
+      // refused): read the current localStorage value (never the event's,
+      // which can be stale), kept in memory if unreadable here.
+      const value = getStoredConsent() ?? currentLocalConsent();
       if (!value) return;
+      rememberConsentChoice(value);
       setConsentState(value);
       updateConsentMode(normaliseStoredConsent(value) ?? "refused");
       try {

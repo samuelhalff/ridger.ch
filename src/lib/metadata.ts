@@ -171,6 +171,7 @@ export async function getPageMetadata(
     pageOgImage = ogImageFor(locale, normalizedPath);
   } catch {}
   if (pageOgImage) ogImage = pageOgImage;
+  if (isArticle) ogImage = `/${locale}${normalizedPath}/opengraph-image`;
 
   const metadata: Metadata = {
     metadataBase: new URL('https://ridger.ch'),

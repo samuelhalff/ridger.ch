@@ -141,6 +141,9 @@ export function parseStoredAttribution(raw: unknown): Attribution | null {
 // ---------------------------------------------------------------------------
 
 let current: Attribution | null = null;
+// Set by forgetAttribution(): the landing URL and referrer seen before the
+// refusal must not come back if the visitor accepts later on the same page.
+let forgotten = false;
 
 function persist(consented: boolean) {
   try {
@@ -152,6 +155,13 @@ function persist(consented: boolean) {
   } catch {
     // Storage blocked: in-memory only.
   }
+}
+
+/** First touch from the current page; after a refusal, without its URL parameters or referrer. */
+function freshAttribution(): Attribution {
+  return forgotten
+    ? createAttribution(window.location.origin + window.location.pathname, "")
+    : createAttribution(window.location.href, document.referrer);
 }
 
 /** Records a page view; initialises first touch on the first call. */
@@ -169,7 +179,9 @@ export function recordAttributionPage(pathname: string, consented: boolean) {
           stored = null;
         }
       }
-      current = stored || createAttribution(window.location.href, document.referrer);
+      current =
+        stored ||
+        freshAttribution();
     }
     current = addAttributionPage(current, pathname);
     persist(consented);
@@ -188,13 +200,41 @@ export function getAttribution(): Attribution | null {
   return current;
 }
 
-/** Fields sent with a lead submission. */
-export function getAttributionPayload(): Attribution {
-  if (current) return current;
-  if (typeof window === "undefined") {
-    return { landingPage: "", referrer: "", utm: emptyUtm(), gclid: "", pages: [] };
-  }
-  return createAttribution(window.location.href, document.referrer);
+/** After "Refuser": drop the in-memory history and the session copy, so a later acceptance starts fresh. */
+export function forgetAttribution() {
+  current = null;
+  forgotten = true;
+  if (typeof window === "undefined") return;
+  persist(false);
+}
+
+/** Attribution with every field empty (what a lead carries after "Refuser"). */
+export function emptyAttribution(): Attribution {
+  return { landingPage: "", referrer: "", utm: emptyUtm(), gclid: "", pages: [] };
+}
+
+/**
+ * What a lead may carry. After "Refuser" (consented = false) nothing: no
+ * referrer, no utm (campaign), no gclid, no landing page and no page trail
+ * reach Formspark. Pure, so the rule is unit tested.
+ */
+export function leadAttributionPayload(
+  a: Attribution | null | undefined,
+  consented: boolean,
+): Attribution {
+  if (!consented || !a) return emptyAttribution();
+  return a;
+}
+
+/**
+ * Fields sent with a lead submission. consented = the visitor did not refuse
+ * (readConsentChoice() !== "refused"), read by the caller at submit time.
+ */
+export function getAttributionPayload(consented: boolean): Attribution {
+  if (!consented) return emptyAttribution();
+  if (current) return leadAttributionPayload(current, consented);
+  if (typeof window === "undefined") return emptyAttribution();
+  return leadAttributionPayload(freshAttribution(), consented);
 }
 
 /** Current page as origin + pathname (no query string or hash). */
@@ -210,4 +250,5 @@ export function currentPageUrl(): string {
 /** Test hook. */
 export function resetAttributionForTests() {
   current = null;
+  forgotten = false;
 }

@@ -1,3 +1,4 @@
+import { buildContactFormStrings } from "@/src/lib/contactFormStrings";
 import React from "react";
 import { headers } from "next/headers";
 import { Metadata } from "next";
@@ -8,7 +9,6 @@ import { buildBreadcrumbList } from "@/src/lib/structuredData";
 import { FaqSection } from "@/src/components/site/page-faq";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { generateMetadataForPage } from "@/src/lib/metadata";
-import Defer from "@/src/components/Defer";
 
 export const revalidate = false; // fully static; updates on redeploy
 
@@ -76,62 +76,27 @@ export default async function ServicesPage(
   // BreadcrumbList for /services with absolute URL
   const baseUrl = "https://ridger.ch";
   const localePrefix = locale ? `/${locale}` : "/fr";
+  // Same trail as the visible breadcrumb: Home > Services.
   const breadcrumbJsonLd = buildBreadcrumbList([
+    { name: (tNav("Home") as string) || "Home", item: `${baseUrl}${localePrefix}/` },
     {
-      name: (tHome("Services.Title") as string) || "Services",
+      name: (tNav("Services") as string) || "Services",
       item: `${baseUrl}${localePrefix}/services/`,
     },
   ]);
 
-  const t = await getTranslations(locale, "contact");
-  const contactStrings = {
-    title: (t("Title") as string) || "Get in Touch",
-    subtitle: (t("Subtitle") as string) || "",
-    labels: {
-      name: (t("Form.Name") as string) || "Name",
-      companyName:
-        (t("Form.CompanyName") as string) || "Company Name (Optional)",
-      phone: (t("Form.Phone") as string) || "Phone Number (Optional)",
-      email: (t("Form.Email") as string) || "Email",
-      message: (t("Form.Message") as string) || "Message",
-      consent: (t("Form.Consent") as string) || "I consent to being contacted",
-      submit: (t("Form.Submit") as string) || "Submit",
-      sending: (t("Form.Sending") as string) || "Sending...",
-      attributionNotice: t("Form.AttributionNotice") as string,
-    },
-    placeholders: {
-      name: (t("Form.Placeholders.Name") as string) || "Your name",
-      companyName:
-        (t("Form.Placeholders.CompanyName") as string) || "Company name",
-      phone: (t("Form.Placeholders.Phone") as string) || "Phone number",
-      email: (t("Form.Placeholders.Email") as string) || "email@example.com",
-      message: (t("Form.Placeholders.Message") as string) || "How can we help?",
-    },
-    errors: {
-      required: (t("Errors.Required") as string) || "This field is required",
-      invalidEmail:
-        (t("Errors.InvalidEmail") as string) || "Invalid email address",
-      maxLength: (t("Errors.MaxLength") as string) || "Message is too long",
-      consent: (t("Errors.Consent") as string) || "Please provide consent",
-    },
-    toasts: {
-      success:
-        (t("Form.Success") as string) || "Thanks! We'll get back to you soon.",
-      error: (t("Form.Error") as string) || "Something went wrong.",
-    },
-  } as const;
+  const contactStrings = await buildContactFormStrings(locale);
 
   return (
-    <main
+    <div
       className="mx-auto w-full max-w-[1240px] px-5 pb-12 pt-10 sm:px-8 md:pt-14"
-      role="main"
     >
       <StructuredData nonce={nonce} data={breadcrumbJsonLd} />
       <header>
-        <h1 className="mb-4 max-w-[14ch] text-balance text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+        <h1 className="mb-4 text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[14ch] sm:text-6xl lg:text-7xl">
           {(tHome("Services.Title") as string) || "Services"}
         </h1>
-        <nav aria-label="Breadcrumb" className="mb-6 mt-2">
+        <nav aria-label={tNav("Breadcrumb")} className="mb-6 mt-2">
           <ol className="flex items-center gap-1 text-sm text-muted-foreground">
             <li>
               <a href={`${localePrefix}/`} className="hover:underline">
@@ -139,9 +104,9 @@ export default async function ServicesPage(
               </a>
             </li>
             <li className="flex items-center gap-1">
-              <span className="text-muted-foreground/60">/</span>
+              <span className="text-muted-foreground">/</span>
               <span aria-current="page" className="font-medium text-foreground">
-                {(tHome("Services.Title") as string) || "Services"}
+                {(tNav("Services") as string) || "Services"}
               </span>
             </li>
           </ol>
@@ -198,13 +163,8 @@ export default async function ServicesPage(
           </a>
         </p>
       </div>
-      <FaqSection title={faq.Title || "FAQ"} entries={faqEntries} nonce={nonce} />
-      <Defer rootMargin="0px" idle={200} placeholder={null}>
-        <ContactForm
-          strings={contactStrings}
-          redirectPath={`${localePrefix}/`}
-        />
-      </Defer>
-    </main>
+      <FaqSection inset title={faq.Title || "FAQ"} entries={faqEntries} nonce={nonce} />
+      <ContactForm strings={contactStrings} />
+    </div>
   );
 }

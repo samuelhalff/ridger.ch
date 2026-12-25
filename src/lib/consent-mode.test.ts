@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 
@@ -227,4 +228,80 @@ test("bootstrap follows the same storage rule", () => {
   const noCookies = runBootstrap({ stored: "accepted", cookiesEnabled: false });
   const local = noCookies.calls.find((c) => c[0] === "consent" && c[1] === "update");
   assert.equal((local?.[2] as Record<string, unknown>).analytics_storage, "granted");
+});
+
+test("cookies and storage blocked: a refusal made on this page still reads as refused", async () => {
+  const g = globalThis as Record<string, unknown>;
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = { get cookie() { throw new Error("blocked"); } };
+  try {
+    const m = await import("./consent-mode.ts");
+    assert.equal(m.readConsentChoice(), null);
+    m.rememberConsentChoice("declined");
+    assert.equal(m.readConsentChoice(), "refused");
+    m.rememberConsentChoice("accepted");
+    assert.equal(m.readConsentChoice(), "accepted");
+  } finally {
+    delete g.window;
+    delete g.document;
+  }
+});
+
+test("the banner records the choice in memory after trying to store it", () => {
+  const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
+  assert.match(src, /localStorage\.setItem\(CONSENT_KEY, value\);[\s\S]{0,200}rememberConsentChoice\(value\);\s*\}/);
+});
+
+test("a refusal that could not be stored wins over a readable earlier acceptance", async () => {
+  const g = globalThis as Record<string, unknown>;
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = { cookie: "cookieConsent=accepted" };
+  try {
+    const m = await import("./consent-mode.ts");
+    m.rememberConsentChoice("declined");
+    assert.equal(m.readConsentChoice(), "refused");
+  } finally {
+    delete g.window;
+    delete g.document;
+  }
+});
+
+test("a stored choice clears the memory, so another tab's later choice is read", async () => {
+  const g = globalThis as Record<string, unknown>;
+  const doc = { cookie: "cookieConsent=accepted" };
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = doc;
+  try {
+    const m = await import("./consent-mode.ts");
+    m.rememberConsentChoice("accepted");
+    doc.cookie = "cookieConsent=declined";
+    assert.equal(m.readConsentChoice(), "refused");
+  } finally {
+    delete g.window;
+    delete g.document;
+  }
+});
+
+test("an unstored acceptance gives way to a refusal stored later by another tab", async () => {
+  const g = globalThis as Record<string, unknown>;
+  const doc = { cookie: "" };
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = doc;
+  try {
+    const m = await import("./consent-mode.ts");
+    m.rememberConsentChoice("accepted"); // nothing stored: kept in memory
+    assert.equal(m.readConsentChoice(), "accepted");
+    doc.cookie = "cookieConsent=declined";
+    assert.equal(m.readConsentChoice(), "refused");
+  } finally {
+    delete g.window;
+    delete g.document;
+  }
+});
+
+test("a choice made in another tab is applied from the storage event, even when unreadable here", () => {
+  const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
+  assert.match(src, /const value = getStoredConsent\(\) \?\? currentLocalConsent\(\);/);
+  assert.doesNotMatch(src, /e\.newValue/); // a queued event can be stale
+  assert.match(src, /if \(!value\) return;\s*rememberConsentChoice\(value\);/);
 });

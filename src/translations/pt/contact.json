@@ -1,6 +1,6 @@
 {
   "Title": "Entrevista confidencial",
-  "Subtitle": "Escreva-nos com toda a confidencialidade. Respondemos no prazo de um dia útil, com a mais estrita discrição.",
+  "Subtitle": "Indique a sua prioridade em poucas palavras. Não precisa de enviar documentos. Respondemos em confidencialidade no prazo de um dia útil para combinar uma primeira conversa.",
   "BookingButton": "Marcar uma chamada",
   "BookingDescription": "Ideal para uma conversa agendada com a nossa equipa.",
   "OrContactUs": "Escreva-nos",
@@ -17,9 +17,9 @@
     "CompanyName": "Nome da empresa (opcional)",
     "Phone": "Número de telefone (opcional)",
     "Message": "Mensagem",
-    "AumBand": "Património sob supervisão",
-    "Horizon": "Horizonte",
-    "ServiceInterest": "Serviço de interesse",
+    "AumBand": "Património sob supervisão (opcional)",
+    "Horizon": "Horizonte (opcional)",
+    "ServiceInterest": "Serviço de interesse (opcional)",
     "AumBands": [
       {
         "label": "Menos de 5 M CHF",
@@ -69,7 +69,9 @@
     "Sending": "A enviar",
     "Success": "Mensagem enviada. Respondemos no prazo de um dia útil.",
     "Error": "Falha no envio da mensagem. Tente novamente.",
-    "AttributionNotice": "Junto com sua mensagem, enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita). Detalhes na nossa política de privacidade."
+    "AttributionNotice": "Junto com sua mensagem, enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita).",
+    "PrivacyLink": "Detalhes na nossa política de privacidade",
+    "Optional": "Informações adicionais (opcional)"
   },
   "Errors": {
     "Required": "Este campo é obrigatório",

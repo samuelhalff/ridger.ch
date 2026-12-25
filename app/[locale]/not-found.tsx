@@ -48,8 +48,7 @@ export default async function NotFoundPage() {
   const localePrefix = `/${locale}`;
 
   return (
-    <main
-      id="main-content"
+    <div
       className="max-w-[var(--breakpoint-xl)] mx-auto px-6 py-16"
     >
       <nav aria-label="Breadcrumb" className="mb-6">
@@ -253,6 +252,6 @@ export default async function NotFoundPage() {
           }),
         }}
       />
-    </main>
+    </div>
   );
 }

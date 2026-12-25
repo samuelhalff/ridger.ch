@@ -27,7 +27,7 @@ export default function InitialsTile({
         <div className="absolute inset-[-1rem] rotate-[-15deg] origin-bottom-left bg-[#fff4e7] dark:bg-muted/30 rounded-[3rem]" />
       </div>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-semibold tracking-[0.05em] text-[clamp(2.2rem,6vw,3.25rem)] text-foreground/0.82">
+        <span className="font-semibold tracking-[0.05em] text-[clamp(2.2rem,6vw,3.25rem)] text-foreground">
           {initials}
         </span>
       </div>

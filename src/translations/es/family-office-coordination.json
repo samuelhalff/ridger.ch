@@ -75,5 +75,22 @@
         "Answer": "Sí. Ayudamos a planificar su puesta en marcha y a coordinarla con sus abogados y asesores, que se encargan de la estructuración jurídica."
       }
     ]
+  },
+  "Example": {
+    "Title": "Ejemplo de seguimiento de un plazo fiscal",
+    "Steps": [
+      {
+        "Title": "Antes del vencimiento",
+        "Body": "Ridger reúne los documentos que faltan con los bancos."
+      },
+      {
+        "Title": "Para su aprobación",
+        "Body": "El asesor fiscal prepara la declaración. La familia la revisa y aprueba."
+      },
+      {
+        "Title": "Tras la presentación",
+        "Body": "Ridger archiva el justificante y controla el próximo plazo."
+      }
+    ]
   }
 }

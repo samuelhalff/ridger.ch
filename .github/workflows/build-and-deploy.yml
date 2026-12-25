@@ -14,6 +14,7 @@ on:
       - "package-lock.json"
       - "scripts/**"
       - "middleware.ts"
+      - "instrumentation.ts"
       - "server.js"
       - ".github/workflows/build-and-deploy.yml"
   pull_request:
@@ -29,6 +30,7 @@ on:
       - "package-lock.json"
       - "scripts/**"
       - "middleware.ts"
+      - "instrumentation.ts"
       - "server.js"
       - ".github/workflows/build-and-deploy.yml"
   workflow_dispatch:
@@ -81,8 +83,10 @@ jobs:
       # is not set), so a separate pass duplicated ~9s of work.
       # Only the plain-JS guardrails tests run here: test:unit uses .ts test
       # files via Node type-stripping, which needs Node >=22 (CI is Node 20).
-      - name: Fast safety checks (article guardrails)
-        run: npm run test:guardrails
+      # Full suite (typecheck, SEO, links, guards of the Ark-family checklist,
+      # unit tests incl. lead attribution and hydration gating): blocking.
+      - name: Tests (blocking)
+        run: npm test
 
       - name: Check malformed internal markdown links (blocking)
         run: node scripts/fix-article-internal-links.js --check
@@ -122,6 +126,15 @@ jobs:
 
       - name: Prepare artifact
         run: bash scripts/prepare-artifact.sh
+
+      # Crawl of the built site before any deploy: every sitemap URL and
+      # internal link (5 locales) answers 200, one visible FAQPage per page,
+      # lastmod everywhere, home content and contact form in the server HTML.
+      - name: Built site crawl (blocking)
+        run: |
+          (cd dist && PORT=5011 HOSTNAME=127.0.0.1 NODE_ENV=production node server-app.js > ../built-site.log 2>&1 &)
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://127.0.0.1:5011/api/health/ && break; sleep 1; done
+          node scripts/check-built-site.mjs http://127.0.0.1:5011 || { tail -n 40 built-site.log; exit 1; }
 
       - name: Archive artifact
         run: tar -czf next-standalone.tar.gz -C dist .

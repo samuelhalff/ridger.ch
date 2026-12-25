@@ -4,12 +4,10 @@ import { localizePath } from "@/src/lib/paths";
 import { hreflangFor } from "@/src/lib/hreflang";
 import { getArticles, getValidLocalesForSlug } from "@/src/lib/articles";
 import locationCities from "@/src/lib/locations.json";
+import { pageContentDate } from "@/src/lib/content-dates";
 
 const BASE = "https://ridger.ch";
 const canonicalLocale: Locale = "fr";
-// Bump manually when static-page content changes meaningfully; a build-time
-// date would falsely mark every static URL as modified on each deploy.
-const STATIC_LASTMOD = "2026-11-23";
 
 function getPlaceholderLocales(): Set<string> {
   const raw = process.env.PLACEHOLDER_LOCALES || "";
@@ -55,7 +53,9 @@ const servicePaths = [
 const locationPaths = locationCities.map((city) => `/family-office/${city}`);
 
 type PathEntry = { path: string; date?: string; locales?: Locale[] } | string;
-const toPathEntry = (p: PathEntry) => (typeof p === "string" ? { path: p } : p);
+// Each page carries its own content date (src/lib/content-dates.ts), never the build date.
+const toPathEntry = (p: PathEntry) =>
+  typeof p === "string" ? { path: p, date: pageContentDate(p) } : p;
 
 function getSitemapLocales() {
   const placeholderLocales = getPlaceholderLocales();
@@ -105,7 +105,7 @@ export async function GET() {
       const localized = basePath ? localizePath(basePath, locale as any) : "";
       // Add trailing slash to match trailingSlash: true in next.config.js
       const loc = `${BASE}/${locale}${localized}/`;
-      const lastmod = pObj.date || STATIC_LASTMOD;
+      const lastmod = pObj.date;
       // No changefreq/priority: Google ignores both; loc + lastmod + alternates only.
       // build alternates block
       const alternates = [
@@ -138,8 +138,7 @@ export async function GET() {
         })(),
       ].join("\n");
       return `  <url>
-    <loc>${escapeXml(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeXml(loc)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}
 ${alternates}
   </url>`;
     });

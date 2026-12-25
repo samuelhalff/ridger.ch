@@ -1,3 +1,4 @@
+import FooterGroup from "./footer-group";
 import { Separator } from "@/src/components/ui/separator";
 import { WhatsAppIcon } from "@/src/components/icons/WhatsAppIcon";
 import Link from "next/link";
@@ -75,6 +76,7 @@ const footerSections = [
     titleKey: "Company.Title",
     links: [
       { titleKey: "Approach", href: "/approach/", ns: "navbar" },
+      { titleKey: "Profile", href: "/ai-profile/", ns: "navbar" },
       { titleKey: "Advisers", href: "/advisers/", ns: "footer" },
       { titleKey: "Contact", href: "/contact/", ns: "navbar" },
     ],
@@ -114,13 +116,13 @@ const Footer = async ({ locale }: { locale?: string }) => {
       className="mt-12 bg-surface-warm/35 text-foreground xs:mt-20"
       role="contentinfo"
     >
-      <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-x-8 gap-y-10 px-5 py-12 sm:grid-cols-2 sm:px-8 md:grid-cols-4 xl:grid-cols-[120px_minmax(340px,2fr)_repeat(4,minmax(120px,1fr))]">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-x-6 gap-y-1 px-5 py-8 sm:grid-cols-2 sm:gap-y-8 sm:px-8 lg:grid-cols-[1.3fr_2fr_repeat(3,1fr)]">
         <Link
           href={`${localePrefix}/`}
           aria-label={tNavbar("Home")}
           locale={locale}
           prefetch={false}
-          className="space-y-5 xl:pt-1"
+          className="mb-4 sm:col-span-2 lg:col-span-full lg:mb-0"
         >
           <span className="block">
             <Image
@@ -147,7 +149,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
         </Link>
 
         <div
-          className="space-y-3 rounded-2xl bg-surface-warm p-5 text-sm shadow-sm sm:col-span-2 md:col-span-2 xl:col-span-1"
+          className="space-y-3 rounded-2xl bg-surface-warm p-5 text-sm shadow-sm mb-4 sm:col-span-2 lg:col-span-1 lg:mb-0"
           itemScope
           itemType="https://schema.org/PostalAddress"
         >
@@ -164,7 +166,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               channel="email"
               placement="footer"
               href="mailto:contact@ridger.ch"
-              className="text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
               itemProp="email"
             >
               contact@ridger.ch
@@ -175,9 +177,9 @@ const Footer = async ({ locale }: { locale?: string }) => {
               channel="phone"
               placement="footer"
               href="tel:+41225125050"
-              className="text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
               itemProp="telephone"
-              aria-label="Call Ridger at +41 22 512 50 50"
+              aria-label={`${tContact("CallLabel")} +41 22 512 50 50`}
             >
               +41 22 512 50 50
             </ContactChannelLink>
@@ -189,7 +191,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="inline-flex items-center gap-2 text-[#9f4724] hover:underline dark:text-[#f2b294]"
               aria-label={tContact("WhatsApp.Open") as string}
             >
               <WhatsAppIcon className="size-4 text-[#1f9d55]" />
@@ -201,7 +203,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               href="https://www.google.com/maps/search/?api=1&query=26+Boulevard+Georges-Favon%2C+1204+Gen%C3%A8ve%2C+Suisse"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
             >
               Google Maps
             </a>
@@ -209,15 +211,8 @@ const Footer = async ({ locale }: { locale?: string }) => {
         </div>
 
         {footerSections.map(({ titleKey, links }) => (
-          <nav
-            key={titleKey}
-            aria-label={tFooter(titleKey)}
-            className="min-w-0 break-words"
-          >
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8f5f4a] dark:text-[#e1a488]">
-              {tFooter(titleKey)}
-            </p>
-            <ul className="mt-5 space-y-3">
+          <FooterGroup key={titleKey} title={tFooter(titleKey)}>
+            <ul className="my-3 space-y-3">
               {links.map(({ titleKey, href, ns }) => (
                 <li key={titleKey}>
                   {href.startsWith("http") ? (
@@ -254,7 +249,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
                 </li>
               ))}
             </ul>
-          </nav>
+          </FooterGroup>
         ))}
       </div>
       <nav

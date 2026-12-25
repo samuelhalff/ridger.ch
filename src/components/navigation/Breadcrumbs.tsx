@@ -14,12 +14,11 @@ interface BreadcrumbsProps {
   /** Optional label for the root (locale) landing page. Defaults to "Home". */
   rootLabel?: string;
   /** Optional override labels for specific path segments */
-  segments?: { segment: string; label?: string }[];
+  segments?: { segment: string; label?: string; skip?: boolean }[];
+  ariaLabel?: string;
   className?: string;
   /** When true, if first crumb label === rootLabel, the root link is hidden to avoid duplication. */
   hideRootWhenDuplicate?: boolean;
-  /** Max characters per crumb label before truncating with ellipsis. 0 or undefined disables truncation. */
-  maxLabelChars?: number;
 }
 
 // Basic label fallback: capitalize + replace hyphens
@@ -31,12 +30,12 @@ function fallbackLabel(part: string) {
 }
 
 export default function Breadcrumbs({
+  ariaLabel = "Breadcrumb",
   baseLabel = "Home",
   rootLabel = "Home",
   segments,
   className,
   hideRootWhenDuplicate = true,
-  maxLabelChars = 38,
 }: BreadcrumbsProps) {
   const pathname = usePathname();
 
@@ -58,7 +57,9 @@ export default function Breadcrumbs({
 
     dynamicParts.forEach((part, idx) => {
       cumulative += `/${part}`;
-      const override = segments?.find((s) => s.segment === part)?.label;
+      const segment = segments?.find((s) => s.segment === part);
+      if (segment?.skip) return;
+      const override = segment?.label;
       acc.push({
         label:
           override ||
@@ -76,51 +77,44 @@ export default function Breadcrumbs({
   const showRoot = !hideRootWhenDuplicate || crumbs[0].label !== rootLabel;
 
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label={ariaLabel} className={className}>
       <ol
-        className="flex items-center gap-1 text-sm text-muted-foreground overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent px-1 sm:flex-wrap sm:overflow-visible sm:whitespace-normal"
-        style={{ WebkitOverflowScrolling: "touch" }}
+        className="flex flex-wrap items-center gap-x-1 gap-y-0.5 px-1 text-sm text-muted-foreground"
       >
         {showRoot && (
-          <li className="min-w-0 max-w-[10rem]">
+          <li className="shrink-0">
             <Link
               href={rootHref}
-              className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm block truncate"
-              title={rootLabel}
+              className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm"
             >
               {rootLabel}
             </Link>
           </li>
         )}
         {crumbs.map((c, i) => {
+          // Full labels, wrapped: a breadcrumb is never cut (Ark family checklist).
           const full = c.label;
-          const truncated =
-            maxLabelChars && maxLabelChars > 0 && full.length > maxLabelChars
-              ? full.slice(0, maxLabelChars - 1) + "…"
-              : full;
           return (
             <li
               key={c.href}
-              className="flex items-center gap-1 min-w-0 max-w-[12rem]"
+              className={i === crumbs.length - 1 ? "flex min-w-0 items-center gap-1" : "flex shrink-0 items-center gap-1"}
             >
               {(showRoot || i > 0) && (
-                <span className="select-none text-muted-foreground/60">/</span>
+                <span className="select-none text-muted-foreground">/</span>
               )}
               {i === crumbs.length - 1 ? (
                 <span
                   aria-current="page"
-                  className="font-medium text-foreground block truncate"
-                  title={full}
+                  className="font-medium text-foreground"
                 >
-                  {truncated}
+                  {full}
                 </span>
               ) : (
                 <Link
                   href={c.href}
-                  className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm block truncate"
-                  title={full}
+                  className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm"
                 >
-                  {truncated}
+                  {full}
                 </Link>
               )}
             </li>

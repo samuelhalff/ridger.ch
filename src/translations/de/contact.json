@@ -1,6 +1,6 @@
 {
   "Title": "Vertrauliches Gespräch",
-  "Subtitle": "Schreiben Sie uns in aller Vertraulichkeit. Wir antworten innerhalb eines Werktags, mit grösster Diskretion.",
+  "Subtitle": "Nennen Sie uns kurz Ihr Anliegen. Unterlagen sind nicht nötig. Wir antworten vertraulich innerhalb eines Werktags, um ein Erstgespräch zu vereinbaren.",
   "BookingButton": "Termin vereinbaren",
   "BookingDescription": "Ideal für ein geplantes Gespräch mit unserem Team.",
   "OrContactUs": "Schreiben Sie uns",
@@ -17,9 +17,9 @@
     "CompanyName": "Firmenname (optional)",
     "Phone": "Telefonnummer (optional)",
     "Message": "Nachricht",
-    "AumBand": "Überwachtes Vermögen",
-    "Horizon": "Zeithorizont",
-    "ServiceInterest": "Leistung von Interesse",
+    "AumBand": "Überwachtes Vermögen (optional)",
+    "Horizon": "Zeithorizont (optional)",
+    "ServiceInterest": "Leistung von Interesse (optional)",
     "AumBands": [
       {
         "label": "Unter 5 Mio. CHF",
@@ -69,7 +69,9 @@
     "Sending": "Wird gesendet",
     "Success": "Nachricht gesendet. Wir antworten Ihnen innerhalb eines Werktags.",
     "Error": "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-    "AttributionNotice": "Mit Ihrer Nachricht übermitteln wir auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten). Details in unserer Datenschutzerklärung."
+    "AttributionNotice": "Mit Ihrer Nachricht übermitteln wir auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten).",
+    "PrivacyLink": "Details in unserer Datenschutzerklärung",
+    "Optional": "Weitere Angaben (freiwillig)"
   },
   "Errors": {
     "Required": "Dieses Feld ist erforderlich",

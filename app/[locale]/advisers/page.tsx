@@ -98,7 +98,7 @@ export default async function AdvisersPage(props: {
                 </Link>
               </li>
               <li className="flex items-center gap-1">
-                <span className="text-muted-foreground/60">/</span>
+                <span className="text-muted-foreground">/</span>
                 <span aria-current="page" className="font-medium text-foreground">
                   {title}
                 </span>
@@ -108,21 +108,22 @@ export default async function AdvisersPage(props: {
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8f5f4a] dark:text-[#e1a488]">
             {t("Hero.Eyebrow") as string}
           </p>
-          <h1 className="mt-4 max-w-[20ch] text-balance text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl">
+          <h1 className="mt-4 text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[20ch] sm:text-6xl">
             {tidyTitle(title)}
           </h1>
           <p className="mt-7 max-w-[62ch] text-base leading-8 text-muted-foreground sm:text-lg">
             {description}
           </p>
           <div className="mt-10">
-            <TrackedAnchor href="#introduce" cta="advisers_hero_contact">
-              <Button
-                size="lg"
-                className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
-              >
+            <Button
+              asChild
+              size="lg"
+              className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white focus-visible:text-white"
+            >
+              <TrackedAnchor href="#introduce" cta="advisers_hero_contact">
                 <span>{t("Hero.CTA") as string}</span>
-              </Button>
-            </TrackedAnchor>
+              </TrackedAnchor>
+            </Button>
           </div>
           {intro.length > 0 ? (
             <div className="mt-14 max-w-3xl space-y-6">
@@ -236,7 +237,7 @@ export default async function AdvisersPage(props: {
           <ContactForm
             strings={formStrings}
             locale={locale}
-            redirectPath={`${localePrefix}/`}
+           
             formType="introducer"
           />
         </div>

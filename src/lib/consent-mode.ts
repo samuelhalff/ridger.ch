@@ -98,8 +98,22 @@ export function readStoredConsentValue(): StoredConsent | null {
   return pickStoredConsent(localValue, cookieValue, cookiesEnabled);
 }
 
+// Choice made in this page view that could not be stored (cookies and storage
+// blocked or not writable): it wins until a choice is stored. A stored choice
+// (including one from another tab) clears it.
+let pageChoice: StoredConsent | null = null;
+
+/** Called right after the banner tried to store a choice, and on a storage event. */
+export function rememberConsentChoice(value: unknown) {
+  if (!isStoredConsent(value)) return;
+  pageChoice = readStoredConsentValue() === value ? null : value;
+}
+
 export function readConsentChoice(): ConsentChoice | null {
-  return normaliseStoredConsent(readStoredConsentValue());
+  // Safe side: an unstored refusal always holds; an unstored acceptance only
+  // fills in when nothing is stored (a refusal stored by another tab wins).
+  if (normaliseStoredConsent(pageChoice) === "refused") return "refused";
+  return normaliseStoredConsent(readStoredConsentValue() ?? pageChoice);
 }
 
 /** Sends a Consent Mode update for all four v2 keys. Never throws. */

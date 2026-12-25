@@ -75,5 +75,22 @@
         "Answer": "Yes. We help plan and coordinate its set-up with your lawyers and advisers, who handle the legal structuring."
       }
     ]
+  },
+  "Example": {
+    "Title": "Example of a tax filing timeline",
+    "Steps": [
+      {
+        "Title": "Before the deadline",
+        "Body": "Ridger gathers missing records from the banks."
+      },
+      {
+        "Title": "For approval",
+        "Body": "The tax adviser prepares the return. The family reviews and approves it."
+      },
+      {
+        "Title": "After filing",
+        "Body": "Ridger files the receipt and tracks the next deadline."
+      }
+    ]
   }
 }
