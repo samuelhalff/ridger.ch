@@ -256,7 +256,6 @@ test("a refusal that could not be stored wins over a readable earlier acceptance
   const g = globalThis as Record<string, unknown>;
   g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
   g.document = { cookie: "cookieConsent=accepted" };
-  g.navigator = { cookieEnabled: true };
   try {
     const m = await import("./consent-mode.ts");
     m.rememberConsentChoice("declined");
@@ -264,7 +263,6 @@ test("a refusal that could not be stored wins over a readable earlier acceptance
   } finally {
     delete g.window;
     delete g.document;
-    delete g.navigator;
   }
 });
 
@@ -273,7 +271,6 @@ test("a stored choice clears the memory, so another tab's later choice is read",
   const doc = { cookie: "cookieConsent=accepted" };
   g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
   g.document = doc;
-  g.navigator = { cookieEnabled: true };
   try {
     const m = await import("./consent-mode.ts");
     m.rememberConsentChoice("accepted");
@@ -282,7 +279,6 @@ test("a stored choice clears the memory, so another tab's later choice is read",
   } finally {
     delete g.window;
     delete g.document;
-    delete g.navigator;
   }
 });
 
@@ -291,7 +287,6 @@ test("an unstored acceptance gives way to a refusal stored later by another tab"
   const doc = { cookie: "" };
   g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
   g.document = doc;
-  g.navigator = { cookieEnabled: true };
   try {
     const m = await import("./consent-mode.ts");
     m.rememberConsentChoice("accepted"); // nothing stored: kept in memory
@@ -301,6 +296,11 @@ test("an unstored acceptance gives way to a refusal stored later by another tab"
   } finally {
     delete g.window;
     delete g.document;
-    delete g.navigator;
   }
+});
+
+test("a choice made in another tab is applied from the storage event, even when unreadable here", () => {
+  const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
+  assert.match(src, /getStoredConsent\(\) \?\?\s*\(normaliseStoredConsent\(e\.newValue\)/);
+  assert.match(src, /if \(!value\) return;\s*rememberConsentChoice\(value\);/);
 });

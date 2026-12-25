@@ -100,7 +100,11 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
     // and listeners such as GTM loading and attribution storage).
     const onStorage = (e: StorageEvent) => {
       if (e.key !== CONSENT_KEY) return;
-      const value = getStoredConsent();
+      // The other tab may have stored it in localStorage only (cookie write
+      // refused): take the event's value, kept in memory if unreadable here.
+      const value =
+        getStoredConsent() ??
+        (normaliseStoredConsent(e.newValue) ? (e.newValue as StoredConsent) : null);
       if (!value) return;
       rememberConsentChoice(value);
       setConsentState(value);
