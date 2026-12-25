@@ -36,7 +36,6 @@ function getStoredConsent(): ConsentValue | null {
 }
 
 function setConsent(value: ConsentValue) {
-  rememberConsentChoice(value);
   // Set cookie first (always works)
   const maxAge = 60 * 60 * 24 * 365; // 365 days
   try {
@@ -49,6 +48,8 @@ function setConsent(value: ConsentValue) {
   } catch {
     // localStorage blocked (private browsing mode) - cookie fallback is already set
   }
+  // Kept in memory if it could not be stored, so a refusal always holds on this page.
+  rememberConsentChoice(value);
 }
 
 export default function CookieConsent({ locale = "fr", labels }: Props) {

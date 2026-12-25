@@ -247,19 +247,37 @@ test("cookies and storage blocked: a refusal made on this page still reads as re
   }
 });
 
-test("the banner records the choice in memory before writing storage", () => {
+test("the banner records the choice in memory after trying to store it", () => {
   const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
-  assert.match(src, /function setConsent\(value: ConsentValue\) \{\s*rememberConsentChoice\(value\);/);
+  assert.match(src, /localStorage\.setItem\(CONSENT_KEY, value\);[\s\S]{0,200}rememberConsentChoice\(value\);\s*\}/);
 });
 
-test("a choice stored by another tab wins over the one kept in memory", async () => {
+test("a refusal that could not be stored wins over a readable earlier acceptance", async () => {
   const g = globalThis as Record<string, unknown>;
   g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
-  g.document = { cookie: "cookieConsent=declined" };
+  g.document = { cookie: "cookieConsent=accepted" };
+  g.navigator = { cookieEnabled: true };
+  try {
+    const m = await import("./consent-mode.ts");
+    m.rememberConsentChoice("declined");
+    assert.equal(m.readConsentChoice(), "refused");
+  } finally {
+    delete g.window;
+    delete g.document;
+    delete g.navigator;
+  }
+});
+
+test("a stored choice clears the memory, so another tab's later choice is read", async () => {
+  const g = globalThis as Record<string, unknown>;
+  const doc = { cookie: "cookieConsent=accepted" };
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = doc;
   g.navigator = { cookieEnabled: true };
   try {
     const m = await import("./consent-mode.ts");
     m.rememberConsentChoice("accepted");
+    doc.cookie = "cookieConsent=declined";
     assert.equal(m.readConsentChoice(), "refused");
   } finally {
     delete g.window;
