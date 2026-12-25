@@ -9,6 +9,7 @@ import {
   createAttribution,
   emptyAttribution,
   forgetAttribution,
+  getAttributionPayload,
   getAttribution,
   recordAttributionPage,
   resetAttributionForTests,
@@ -116,6 +117,11 @@ test("after Refuser the in-memory history is dropped, and a later acceptance sta
     forgetAttribution();
     assert.equal(getAttribution(), null);
     assert.equal(store.size, 0);
+    // Accept again and submit at once (no navigation): the payload is built from a fresh record.
+    const payload = getAttributionPayload(true);
+    assert.equal(payload.gclid, "");
+    assert.equal(payload.referrer, "");
+    assert.equal(payload.utm.source ?? "", "");
     // Accepting again on the same page: the old campaign URL and referrer do not come back.
     (g.window as { location: Record<string, string> }).location = {
       href: "https://ridger.ch/fr/?utm_source=news&gclid=abc",

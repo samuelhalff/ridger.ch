@@ -157,6 +157,13 @@ function persist(consented: boolean) {
   }
 }
 
+/** First touch from the current page; after a refusal, without its URL parameters or referrer. */
+function freshAttribution(): Attribution {
+  return forgotten
+    ? createAttribution(window.location.origin + window.location.pathname, "")
+    : createAttribution(window.location.href, document.referrer);
+}
+
 /** Records a page view; initialises first touch on the first call. */
 export function recordAttributionPage(pathname: string, consented: boolean) {
   if (typeof window === "undefined") return;
@@ -174,9 +181,7 @@ export function recordAttributionPage(pathname: string, consented: boolean) {
       }
       current =
         stored ||
-        (forgotten
-          ? createAttribution(window.location.origin + window.location.pathname, "")
-          : createAttribution(window.location.href, document.referrer));
+        freshAttribution();
     }
     current = addAttributionPage(current, pathname);
     persist(consented);
@@ -229,10 +234,7 @@ export function getAttributionPayload(consented: boolean): Attribution {
   if (!consented) return emptyAttribution();
   if (current) return leadAttributionPayload(current, consented);
   if (typeof window === "undefined") return emptyAttribution();
-  return leadAttributionPayload(
-    createAttribution(window.location.href, document.referrer),
-    consented,
-  );
+  return leadAttributionPayload(freshAttribution(), consented);
 }
 
 /** Current page as origin + pathname (no query string or hash). */

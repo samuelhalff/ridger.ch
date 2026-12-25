@@ -210,3 +210,17 @@ describe("inverse muted text", () => {
     assert.ok(m && Number(m[1]) <= 0.47, "wave fill too light");
   });
 });
+
+describe("main CTA focus", () => {
+  it("every btn-main-cta that turns white on hover also turns white on keyboard focus", () => {
+    const bad = [];
+    for (const f of TSX) {
+      for (const m of read(f).matchAll(/"[^"]*\bbtn-main-cta\b[^"]*"/g)) {
+        const c = m[0];
+        if (/(^|[\s"])hover:!text-white/.test(c) && !/(^|[\s"])focus-visible:!text-white/.test(c)) bad.push(`${f}: ${c}`);
+        if (/dark:hover:!text-white/.test(c) && !/dark:focus-visible:!text-white/.test(c)) bad.push(`${f} (dark): ${c}`);
+      }
+    }
+    assert.deepEqual(bad, []);
+  });
+});

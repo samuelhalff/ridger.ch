@@ -108,7 +108,8 @@ export function rememberConsentChoice(value: unknown) {
 }
 
 export function readConsentChoice(): ConsentChoice | null {
-  return normaliseStoredConsent(pageChoice ?? readStoredConsentValue());
+  // A stored choice wins (it may come from another tab); memory only fills in when nothing could be stored.
+  return normaliseStoredConsent(readStoredConsentValue() ?? pageChoice);
 }
 
 /** Sends a Consent Mode update for all four v2 keys. Never throws. */

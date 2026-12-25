@@ -251,3 +251,19 @@ test("the banner records the choice in memory before writing storage", () => {
   const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
   assert.match(src, /function setConsent\(value: ConsentValue\) \{\s*rememberConsentChoice\(value\);/);
 });
+
+test("a choice stored by another tab wins over the one kept in memory", async () => {
+  const g = globalThis as Record<string, unknown>;
+  g.window = { localStorage: { getItem: () => { throw new Error("blocked"); } } };
+  g.document = { cookie: "cookieConsent=declined" };
+  g.navigator = { cookieEnabled: true };
+  try {
+    const m = await import("./consent-mode.ts");
+    m.rememberConsentChoice("accepted");
+    assert.equal(m.readConsentChoice(), "refused");
+  } finally {
+    delete g.window;
+    delete g.document;
+    delete g.navigator;
+  }
+});
