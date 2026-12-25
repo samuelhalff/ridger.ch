@@ -20,7 +20,7 @@ export default function SectionHeading({
   title,
   description,
   titleAs: TitleTag = "h2",
-  align = "center",
+  align = "left",
   className,
   eyebrowClassName,
   titleClassName,
@@ -37,30 +37,14 @@ export default function SectionHeading({
         className,
       )}
     >
-      {eyebrow ? (
-        <div
-          className={cn(
-            "text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-brand-hover",
-            isCentered
-              ? "grid grid-cols-[1.5rem_auto_1.5rem] items-center justify-center gap-3"
-              : "inline-flex items-center justify-start gap-3",
-            eyebrowClassName,
-          )}
-        >
-          {isCentered ? (
-            <span aria-hidden="true" className="h-px w-6 bg-current/65" />
-          ) : null}
-          <span className="min-w-0 text-center">{eyebrow}</span>
-          {isCentered ? (
-            <span aria-hidden="true" className="h-px w-6 bg-current/65" />
-          ) : null}
-        </div>
-      ) : null}
-
+      {/* DESIGN.md: no tracked eyebrow; the bronze statement rule opens the block.
+          The eyebrow text stays available to screen readers only when it adds context. */}
+      <span aria-hidden="true" className={cn("d-rule", isCentered ? "mx-auto" : "")} />
+      {eyebrow && eyebrowClassName?.includes("sr-keep") ? <span className="sr-only">{eyebrow}</span> : null}
       <div className="space-y-3">
         <TitleTag
           className={cn(
-            "text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08]",
+            "d-h2 text-foreground",
             titleClassName,
           )}
         >
@@ -69,7 +53,7 @@ export default function SectionHeading({
         {description ? (
           <p
             className={cn(
-              "max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base",
+              "max-w-[62ch] text-base leading-7 text-muted-foreground sm:text-[17px]",
               isCentered ? "mx-auto" : "",
               descriptionClassName,
             )}

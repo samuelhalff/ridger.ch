@@ -199,7 +199,7 @@ const ServiceDetail = async ({
           {namespace === "consolidated-reporting" ? (
             <ReportPreview locale={currentLocale} />
           ) : example ? (
-            <figure className="rounded-2xl bg-surface-warm p-6 sm:p-8">
+            <figure className="border-t-2 border-brand bg-surface-warm p-6 sm:p-8">
               <figcaption className="text-xl font-semibold">{example.Title}</figcaption>
               <ol className="mt-6 space-y-5 border-l border-border pl-5">
                 {example.Steps.map((step) => (
@@ -212,7 +212,7 @@ const ServiceDetail = async ({
               </ol>
             </figure>
           ) : (
-            <div className="relative min-h-[320px] w-full overflow-hidden rounded-[28px] bg-muted/30 shadow-sm sm:min-h-[420px] lg:min-h-[520px]">
+            <div className="relative min-h-[320px] w-full overflow-hidden bg-muted/30 sm:min-h-[420px] lg:min-h-[520px]">
               <Image
                 src={imageSrc}
                 alt={imageAlt}
@@ -248,7 +248,7 @@ const ServiceDetail = async ({
               {pillars.map((pillar, index) => (
                 <div
                   key={index}
-                  className="flex flex-col gap-2 rounded-2xl bg-surface-warm p-6 shadow-sm"
+                  className="flex flex-col gap-2 border-t border-foreground/20 pt-5"
                 >
                   <div className="flex items-center gap-3">
                     <CheckCircle
@@ -271,8 +271,8 @@ const ServiceDetail = async ({
           <ServiceTypicalSituations locale={currentLocale} ns={namespace} />
 
           {pillarArticle && pillarLabel ? (
-            <aside className="mt-12 max-w-3xl rounded-2xl bg-surface-warm p-6 shadow-sm">
-              <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand-hover">
+            <aside className="mt-12 max-w-3xl border-t border-foreground/20 pt-5">
+              <p className="text-[14px] font-medium text-brand-hover">
                 {pillarLabel}
               </p>
               <h2 className="mt-2 text-lg font-semibold tracking-tight text-foreground">
@@ -311,7 +311,7 @@ const ServiceDetail = async ({
           ) : null}
 
           {related ? (
-            <aside className="mt-12 max-w-3xl rounded-2xl bg-surface-warm p-6 shadow-sm">
+            <aside className="mt-12 max-w-3xl border-t border-foreground/20 pt-5">
               <h2 className="text-lg font-semibold tracking-tight text-foreground">
                 {related.title}
               </h2>

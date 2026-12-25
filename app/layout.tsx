@@ -112,6 +112,7 @@ export default async function RootLayout({
           />
         ) : null}
         <link rel="preload" href="/fonts/InstrumentSans-vf-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/SourceSerif4-vf-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {nonce ? <meta name="csp-nonce" content={nonce} /> : null}
         <meta httpEquiv="Accept-CH" content="Sec-CH-Prefers-Color-Scheme" />
         <link

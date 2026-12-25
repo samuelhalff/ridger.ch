@@ -63,7 +63,7 @@ const ServiceTypicalSituations = async ({
           >
             <p>
               {situationLabel ? (
-                <span className="block font-mono text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand-hover">
+                <span className="block text-[14px] font-medium text-brand-hover">
                   {situationLabel}
                 </span>
               ) : null}
@@ -71,7 +71,7 @@ const ServiceTypicalSituations = async ({
             </p>
             <p>
               {whatWeDoLabel ? (
-                <span className="block font-mono text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand-hover">
+                <span className="block text-[14px] font-medium text-brand-hover">
                   {whatWeDoLabel}
                 </span>
               ) : null}

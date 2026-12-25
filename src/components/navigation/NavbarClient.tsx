@@ -57,7 +57,7 @@ export default function NavbarClient({
             : "shadow-none"
         }`}
       >
-        <div className="site-header-inner mx-auto flex h-full w-full max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-8 xl:px-0">
+        <div className="site-header-inner mx-auto flex h-full w-full max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-8">
           <Link
             href={`/${locale || 'fr'}/`}
             prefetch={false}

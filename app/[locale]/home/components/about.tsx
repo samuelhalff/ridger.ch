@@ -12,9 +12,9 @@ export default async function About() {
   const content = (t("About.Content") as unknown) as string[];
 
   return (
-    <section className="mx-auto flex w-full flex-col items-center bg-background px-5 py-14 sm:px-8 xs:py-20">
-      <div className="w-full max-w-[1240px]">
-        <Reveal className="mb-10 max-w-3xl">
+    <section className="w-full bg-background px-5 d-block sm:px-8">
+      <div className="mx-auto grid w-full max-w-[1240px] gap-8 lg:grid-cols-[4fr_8fr] lg:gap-12">
+        <Reveal className="max-w-3xl">
           <SectionHeading
             eyebrow={(t("About.Eyebrow") as string) || (t("About.Title") as string)}
             title={tidyTitle(t("About.Title") as string)}
@@ -27,12 +27,12 @@ export default async function About() {
             <StructuredCopy paragraphs={content} locale={locale} />
           </Reveal>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
+          <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
             <Reveal className="space-y-4 border-t border-border pt-5">
-              <h3 className="text-2xl font-semibold leading-tight tracking-tight">
+              <h3 className="d-h3">
                 {tidyTitle(t("About.Quality.Title") as string)}
               </h3>
-              <div className="mx-auto max-w-[38rem] text-sm leading-7 text-muted-foreground sm:text-base">
+              <div className="max-w-[38rem] text-[15.5px] leading-7 text-muted-foreground">
                 <ContextualLinksServer locale={locale}>
                   {(t("About.Quality.Content") as unknown) as string}
                 </ContextualLinksServer>
@@ -43,10 +43,10 @@ export default async function About() {
               className="space-y-4 border-t border-border pt-5"
               delay={0.08}
             >
-              <h3 className="text-2xl font-semibold leading-tight tracking-tight">
+              <h3 className="d-h3">
                 {tidyTitle(t("About.Innovation.Title") as string)}
               </h3>
-              <div className="mx-auto max-w-[38rem] text-sm leading-7 text-muted-foreground sm:text-base">
+              <div className="max-w-[38rem] text-[15.5px] leading-7 text-muted-foreground">
                 <ContextualLinksServer locale={locale}>
                   {(t("About.Innovation.Content") as unknown) as string}
                 </ContextualLinksServer>

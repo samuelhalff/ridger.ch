@@ -36,8 +36,10 @@ test("services bento: no row ends on an empty column, for 1 to 20 cards", () => 
   }
 });
 
-test("home services grid takes its spans from bentoSpans", () => {
+test("home services: one-column ledger, so no row can end on an empty column", () => {
+  // DESIGN.md (25.12.2026): the bento grid became ruled rows; bentoSpans stays
+  // tested above for any future grid, and the list itself has no column grid.
   const src = readFileSync(new URL("../../app/[locale]/home/components/services.tsx", import.meta.url), "utf8");
-  assert.match(src, /bentoSpans\(coreServices\.length\)/);
-  assert.doesNotMatch(src, /lg:col-span-3 lg:row-span-2/);
+  assert.match(src, /<ul className=\{`ledger /);
+  assert.doesNotMatch(src, /lg:col-span-|lg:grid-cols-6|lg:grid-cols-4/);
 });

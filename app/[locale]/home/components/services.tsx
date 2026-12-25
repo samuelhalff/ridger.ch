@@ -1,12 +1,9 @@
-import ReportPreview from "@/src/components/platform/report-preview";
 import services from "@/app/[locale]/home/components/services-items";
 import Link from "next/link";
 import { buildInternalUrl } from "@/src/lib/paths";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { tidyTitle } from "@/src/lib/typography";
-import { bentoSpans } from "@/src/lib/bento";
 import SectionHeading from "@/src/components/site/section-heading";
-import Reveal from "@/src/components/motion/reveal";
 import { ArrowUpRight as ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 interface ServicesProps {
@@ -30,131 +27,61 @@ const Services = async ({
   // Without the section heading (services hub, right under the h1) cards are h2.
   const CardHeading = showHeading ? "h3" : "h2";
   const coreServices = services.filter((service) => !service.extended);
-  // No empty column on large screens, whatever the number of core services.
-  const coreSpans = bentoSpans(coreServices.length);
   const extendedServices = includeExtended
     ? services.filter((service) => service.extended)
     : [];
-  const renderCard = (
-    service: (typeof services)[number],
-    index: number,
-    isHero: boolean,
-    spanClass: string,
-  ) => {
+  // DESIGN.md: services are lines of the statement (ruled rows), not cards.
+  const renderRow = (service: (typeof services)[number]) => {
     const headingId = `service-card-${service.titleKey.replace(/\./g, "-")}`;
     const serviceHref = buildInternalUrl(service.href, currentLocale);
-    const isHighlighted = false;
-    const surfaceClass = isHero
-      ? "bg-[#1f1b19] text-white dark:bg-surface-warm dark:text-foreground"
-      : isHighlighted
-        ? "bg-brand-soft"
-        : "bg-surface-warm";
-    const hoverClass = isHero
-      ? "hover:bg-[#2a211d] dark:hover:bg-card"
-      : isHighlighted
-        ? "hover:bg-brand-soft/80 dark:hover:bg-brand-soft"
-        : "hover:bg-card dark:hover:bg-surface-warm";
     const description = tItems(service.descriptionKey) as string;
     return (
-      <Reveal
-        key={service.titleKey}
-        className={`group relative h-full ${spanClass}`}
-        delay={Math.min(index * 0.05, 0.24)}
-      >
+      <li key={service.titleKey}>
         <Link
           href={serviceHref}
           prefetch={false}
           locale={locale}
           data-service-card
-          className={`relative flex h-full min-h-[180px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:p-6 ${surfaceClass} ${hoverClass}`}
+          aria-labelledby={headingId}
+          className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 px-1 py-6 transition-colors hover:bg-[oklch(var(--surface-warm))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto] md:items-baseline md:px-3"
         >
-          <span className="flex items-start justify-between gap-4">
-            <span
-              className={`inline-flex size-11 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-colors duration-200 ${
-                isHero
-                  ? "bg-white/12 text-white group-hover:bg-brand dark:bg-background/75 dark:text-brand-hover dark:group-hover:bg-brand dark:group-hover:text-white"
-                  : "bg-background/80 text-brand-hover group-hover:bg-brand group-hover:text-white dark:bg-background/10 dark:text-brand dark:group-hover:bg-brand dark:group-hover:text-white"
-              }`}
-              aria-hidden="true"
-            >
-              {service.icon}
-            </span>
-            <span
-              className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full shadow-sm transition-colors ${
-                isHero
-                  ? "bg-white/12 text-white group-hover:bg-brand dark:bg-background/75 dark:text-foreground dark:group-hover:bg-brand dark:group-hover:text-white"
-                  : "bg-background text-foreground group-hover:bg-foreground group-hover:text-background dark:bg-background/10 dark:text-foreground dark:group-hover:bg-background dark:group-hover:text-foreground"
-              }`}
-              aria-hidden="true"
-            >
-              <ArrowUpRightIcon className="h-4 w-4" />
-            </span>
-          </span>
-          {isHero && <ReportPreview locale={currentLocale} compact />}
-          <div className="mt-5 sm:mt-8">
-            <CardHeading
-              id={headingId}
-              className={`text-balance font-semibold leading-[1.08] tracking-tight ${
-                isHero
-                  ? "max-w-[16ch] text-xl sm:text-2xl lg:text-4xl"
-                  : "text-xl sm:text-2xl"
-              }`}
-            >
-              {tItems(service.titleKey)}
-            </CardHeading>
-            <p
-              className={`mt-4 max-w-[42ch] text-sm leading-6 transition-colors duration-200 ${
-                isHero
-                  ? "text-muted-inverse dark:text-muted-foreground"
-                  : "text-muted-foreground"
-              }`}
-            >
-              {description}
-            </p>
-          </div>
+          <CardHeading id={headingId} className="d-h3 text-foreground">
+            {tItems(service.titleKey)}
+          </CardHeading>
+          <p className="col-span-1 row-start-2 max-w-[60ch] text-[15.5px] leading-[1.6] text-muted-foreground md:col-start-2 md:row-start-1">
+            {description}
+          </p>
+          <ArrowUpRightIcon aria-hidden="true" className="col-start-2 row-start-1 size-5 text-brand-hover transition-transform group-hover:translate-x-0.5 md:col-start-3" />
         </Link>
-      </Reveal>
+      </li>
     );
   };
 
   return (
-    <section id="services" className={showHeading ? "w-full px-5 py-10 sm:px-8 lg:py-14" : "w-full pb-10"}>
+    <section id="services" className={showHeading ? "w-full px-5 d-block sm:px-8" : "w-full pb-10"}>
       <div className="mx-auto w-full max-w-[1240px]">
         {showHeading && (
-          <Reveal className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.7fr)] md:items-end">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.7fr)] md:items-end">
             <SectionHeading
-              eyebrow={
-                (tHome("Services.Eyebrow") as string) ||
-                (tHome("Services.Title") as string)
-              }
               title={tidyTitle(tHome("Services.Title") as string)}
-              align="left"
-              titleClassName="max-w-[18ch] text-4xl sm:text-5xl lg:text-[3.25rem]"
+              titleClassName="max-w-[20ch]"
             />
             {showSubtitle ? (
-              <p className="max-w-[42ch] text-sm leading-7 text-muted-foreground sm:text-base">
+              <p className="max-w-[42ch] text-[15.5px] leading-7 text-muted-foreground">
                 {tHome("Services.Subtitle")}
               </p>
             ) : null}
-          </Reveal>
-        )}
-        <div className="mt-8 grid w-full grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(180px,auto)]">
-          {coreServices.map((service, index) =>
-            renderCard(service, index, index === 0, coreSpans[index] ?? ""),
-          )}
-        </div>
-        {extendedServices.length > 0 ? (
-          <div className="mt-4 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {extendedServices.map((service, index) =>
-              renderCard(service, coreServices.length + index, false, ""),
-            )}
           </div>
-        ) : null}
+        )}
+        <ul className={`ledger ${showHeading ? "mt-10 sm:mt-14" : "mt-10"}`}>
+          {coreServices.map((service) => renderRow(service))}
+          {extendedServices.map((service) => renderRow(service))}
+        </ul>
         {showHeading ? (
           <p className="mt-8">
             <Link
               href={buildInternalUrl("/services", currentLocale)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 hover:text-brand-hover"
+              className="d-link inline-flex items-center gap-1.5 text-[15px] font-medium text-foreground"
             >
               {tNav("AllServices") as string}
               <ArrowUpRightIcon aria-hidden="true" className="size-4" />

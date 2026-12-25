@@ -330,7 +330,7 @@ const ContactForm: FC<ContactFormProps> = ({
   return (
     <div className="w-full max-w-[var(--breakpoint-xl)] mx-auto">
       {showTitle && (
-        <h2 className="mb-6 text-left text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 className="d-h2 mb-6 text-left">
           {strings.title}
         </h2>
       )}
@@ -343,7 +343,7 @@ const ContactForm: FC<ContactFormProps> = ({
         {strings.meeting}
       </p>
       <div className="flex items-center justify-center">
-        <Card className={cn("w-full max-w-[1200px] min-w-0", cardClassName)}>
+        <Card className={cn("w-full max-w-[1200px] min-w-0 rounded-[4px] border-0 bg-background shadow-none", cardClassName)}>
           <CardContent>
             {sent ? (
               <div
