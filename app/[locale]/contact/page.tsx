@@ -10,7 +10,6 @@ import { WhatsAppIcon } from "@/src/components/icons/WhatsAppIcon";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import {
   WHATSAPP_BADGE_FALLBACK,
-  WHATSAPP_CTA_FALLBACK,
   WHATSAPP_NUMBER,
   WHATSAPP_URL,
 } from "@/src/lib/whatsapp";
@@ -101,13 +100,6 @@ export default async function ContactPage(
     callLabel: (t("CallLabel") as string) || "Call us",
     callDescription:
       (t("CallDescription") as string) || "Speak directly with our team.",
-    whatsapp: {
-      badge: (t("WhatsApp.Badge") as string) || WHATSAPP_BADGE_FALLBACK,
-      cta: (t("WhatsApp.Open") as string) || WHATSAPP_CTA_FALLBACK,
-      description:
-        (t("WhatsApp.Description") as string) ||
-        "Quick questions, quick replies.",
-    },
     labels: {
       ...formStrings.labels,
       aumBand: (t("Form.AumBand") as string) || "Patrimoine sous surveillance",
@@ -190,13 +182,12 @@ export default async function ContactPage(
             />
             <ActionCard
               href={WHATSAPP_URL}
-              ariaLabel={`${strings.whatsapp.cta} ${WHATSAPP_NUMBER}`}
               external
               channel="whatsapp"
               placement="contact_page"
               variant="whatsapp"
               icon={<WhatsAppIcon className="size-5" />}
-              title={strings.whatsapp.badge}
+              title={(t("WhatsApp.Badge") as string) || WHATSAPP_BADGE_FALLBACK}
               description={WHATSAPP_NUMBER}
               className="focus-visible:ring-[#25D366]/40"
             />
@@ -211,6 +202,15 @@ export default async function ContactPage(
               description="+41 22 512 50 50"
             />
           </div>
+          {/* Fees, suitability and first meeting, verbatim from the FAQ. */}
+          <dl data-decision-facts="" className="mt-4 divide-y divide-border text-sm leading-6">
+            {["6", "4", "8"].map((id) => (
+              <div key={id} className="py-3">
+                <dt className="font-medium">{tFaq(`Question${id}`)}</dt>
+                <dd className="mt-2 text-muted-foreground">{tFaq(`Answer${id}`)}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
         <div id="contact-form-section" className="min-w-0 scroll-mt-28 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <ContactForm
@@ -241,14 +241,6 @@ export default async function ContactPage(
               {t("MapOpenExternal") as string}
             </a>
           </address>
-          <div data-decision-facts="" className="mt-4 divide-y divide-border text-sm leading-6">
-            {["4", "6", "8"].map((id) => (
-              <details key={id} className="py-3">
-                <summary className="cursor-pointer font-medium">{tFaq(`Question${id}`)}</summary>
-                <p className="mt-2 text-muted-foreground">{tFaq(`Answer${id}`)}</p>
-              </details>
-            ))}
-          </div>
         </div>
       </section>
       <PageFaq locale={locale} ns="contact" nonce={nonce} />
