@@ -170,7 +170,7 @@ export default async function ContactPage(
             {strings.subtitle}
           </p>
         ) : null}
-        <a href="#contact-form" className="mt-3 inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:hidden">
+        <a href="#contact-form-section" className="mt-3 inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:hidden">
           {strings.orContactUs} ↓
         </a>
       </Reveal>
@@ -212,7 +212,7 @@ export default async function ContactPage(
             />
           </div>
         </Reveal>
-        <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+        <div id="contact-form-section" className="min-w-0 scroll-mt-28 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <ContactForm
             showTitle={true}
             showSubtitle={false}
