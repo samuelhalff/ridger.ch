@@ -7,7 +7,7 @@
     "Title": "Ein Family Office neuer Generation",
     "Description": "Ridger vereint Ihr Vermögen in einer einzigen Übersicht, koordiniert Ihre Berater und überwacht Ihre Administration — mit schweizerischer Diskretion und Sorgfalt. Wir verwalten Ihre Vermögenswerte nicht; wir wachen über das Ganze.",
     "CTA": "Vertrauliches Gespräch anfragen",
-    "NextStep": "Ein erstes vertrauliches und unverbindliches Gespräch, in Genf oder aus der Ferne. Antwort innerhalb eines Werktags.",
+    "NextStep": "Ein erstes vertrauliches und unverbindliches Gespräch, in Genf oder aus der Ferne.",
     "SecondaryCTA": "Vertrauliches Gespräch anfragen",
     "Badge": "Genf",
     "BadgeTwo": "Digital First",
@@ -27,7 +27,7 @@
       "Solutions": {
         "Label": "// Diskretion",
         "Value": "Schweiz",
-        "Sub": "Daten in der Schweiz gehostet, strikte Vertraulichkeit, Antwort innerhalb eines Werktags."
+        "Sub": "Daten nach Schweizer Standards geschützt, strikte Vertraulichkeit."
       }
     }
   },
@@ -40,16 +40,16 @@
   "Trust": {
     "Eyebrow": "Unsere Verpflichtungen",
     "DataResidency": {
-      "Title": "Daten in der Schweiz",
-      "Description": "Ihre Dokumente und Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
+      "Title": "Geschützte Daten",
+      "Description": "Ihre Dokumente und Daten sind nach Schweizer Datenschutzstandards geschützt und werden ausschliesslich mit den von Ihnen benannten Personen geteilt."
     },
     "Secrecy": {
       "Title": "Strikte Vertraulichkeit",
       "Description": "Vertraulichkeit steht im Zentrum unserer Tätigkeit, bei jedem Austausch und in jedem Schritt."
     },
     "Response": {
-      "Title": "Antwort innerhalb eines Werktags",
-      "Description": "Ein einziger Ansprechpartner, der Ihre Dossiers kennt und Ihnen innerhalb eines Werktags antwortet."
+      "Title": "Ein Ansprechpartner",
+      "Description": "Ein einziger Ansprechpartner, der Ihre Dossiers kennt und Ihnen persönlich antwortet."
     }
   },
   "How": {
@@ -77,7 +77,7 @@
       "Ridger ist ein Genfer Multi Family Office, das für Familien und ihre Strukturen koordiniert, konsolidiert und berichtet, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen.",
       "Unsere Unabhängigkeit ist die Voraussetzung für einen objektiven Blick. Wir haben kein Produkt zu platzieren und keine Transaktion herbeizuführen; unsere einzige Aufgabe ist es, Ihnen eine klare Übersicht zu verschaffen und Ihre Berater zu koordinieren.",
       "Wir beginnen mit einer Bestandsaufnahme Ihrer bestehenden Organisation und richten anschliessend ein konsolidiertes Reporting sowie einen auf Ihre Prioritäten abgestimmten Überwachungsrhythmus ein. Sie behalten die Kontrolle über die Entscheidungen; wir sorgen für deren Vorbereitung und Nachverfolgung.",
-      "Vertraulichkeit und Diskretion leiten jede unserer Handlungen. Ihre Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
+      "Vertraulichkeit und Diskretion leiten jede unserer Handlungen. Ihre Daten werden ausschliesslich mit den von Ihnen benannten Personen geteilt."
     ],
     "Quality": {
       "Title": "Transparenz bei den Kosten",
@@ -98,7 +98,7 @@
   "Platform": {
     "Eyebrow": "Die Plattform",
     "Title": "Alle Ihre Angelegenheiten in einem einzigen Raum",
-    "Body": "Konsolidiertes Vermögen, Positionen nach Bank, Immobilien, Dokumente und Berichte: Ihre Familie verfolgt das Ganze über einen sicheren, in der Schweiz gehosteten und laufend aktualisierten Bereich.",
+    "Body": "Konsolidiertes Vermögen, Positionen nach Bank, Immobilien, Dokumente und Berichte: Ihre Familie verfolgt das Ganze über einen sicheren, laufend aktualisierten Bereich.",
     "CTA": "Die Plattform entdecken"
   }
 }

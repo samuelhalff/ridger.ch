@@ -1,6 +1,6 @@
 {
   "Title": "Private consultation",
-  "Subtitle": "Write to us in confidence. We reply within one business day, with the strictest discretion.",
+  "Subtitle": "Write to us in confidence. We will get back to you personally, with the strictest discretion.",
   "BookingButton": "Book a call",
   "BookingDescription": "Best for a planned discussion with our team.",
   "OrContactUs": "Write to us",
@@ -67,7 +67,7 @@
     "Consent": "I agree to be contacted about my request",
     "Submit": "Request a confidential consultation",
     "Sending": "Sending",
-    "Success": "Message sent. We will reply within one business day.",
+    "Success": "Message sent. We will get back to you.",
     "Error": "Failed to send message. Please try again.",
     "AttributionNotice": "With your message we also send how you found our site (referring site, campaign, pages viewed during this visit).",
     "PrivacyLink": "Details in our privacy policy"
@@ -98,8 +98,8 @@
         "Answer": "You can write to us through the contact form or at contact@ridger.ch, call us on +41 22 512 50 50, book a call, or message us on WhatsApp for quick questions."
       },
       {
-        "Question": "How quickly will we get a reply?",
-        "Answer": "We reply within one business day, with the strictest discretion."
+        "Question": "How do you reply to our message?",
+        "Answer": "Personally, and with the strictest discretion."
       },
       {
         "Question": "What happens in a first meeting?",

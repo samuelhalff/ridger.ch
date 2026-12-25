@@ -1,6 +1,6 @@
 {
   "Title": "Entrevista confidencial",
-  "Subtitle": "Escreva-nos com toda a confidencialidade. Respondemos no prazo de um dia útil, com a mais estrita discrição.",
+  "Subtitle": "Escreva-nos com toda a confidencialidade. Respondemos-lhe pessoalmente, com a mais estrita discrição.",
   "BookingButton": "Marcar uma chamada",
   "BookingDescription": "Ideal para uma conversa agendada com a nossa equipa.",
   "OrContactUs": "Escreva-nos",
@@ -67,7 +67,7 @@
     "Consent": "Aceito ser contactado a respeito do meu pedido",
     "Submit": "Solicitar uma entrevista confidencial",
     "Sending": "A enviar",
-    "Success": "Mensagem enviada. Respondemos no prazo de um dia útil.",
+    "Success": "Mensagem enviada. Responder-lhe-emos pessoalmente.",
     "Error": "Falha no envio da mensagem. Tente novamente.",
     "AttributionNotice": "Junto com sua mensagem, enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita).",
     "PrivacyLink": "Detalhes na nossa política de privacidade"
@@ -98,8 +98,8 @@
         "Answer": "Pode escrever-nos pelo formulário de contacto ou para contact@ridger.ch, ligar-nos para o +41 22 512 50 50, marcar uma chamada ou escrever-nos por WhatsApp para as perguntas rápidas."
       },
       {
-        "Question": "Em que prazo receberemos uma resposta?",
-        "Answer": "Respondemos no prazo de um dia útil, com a mais estrita discrição."
+        "Question": "Como respondem à nossa mensagem?",
+        "Answer": "Pessoalmente e com a mais estrita discrição."
       },
       {
         "Question": "Como decorre uma primeira reunião?",

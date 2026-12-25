@@ -7,11 +7,11 @@
  */
 export const PAGE_CONTENT_DATES: Record<string, string> = {
   "/": "2026-12-25", // home, faq
-  "/ai-profile": "2026-09-30", // ai-profile
-  "/approach": "2026-11-23", // approach
+  "/ai-profile": "2026-12-25", // ai-profile
+  "/approach": "2026-12-25", // approach
   "/platform": "2026-12-25", // platform
   "/services": "2026-12-25", // services, servicesItems, faq
-  "/ressources": "2026-12-05", // ressources
+  "/ressources": "2026-12-25", // ressources
   "/contact": "2026-12-25", // contact
   "/advisers": "2026-12-25", // advisers
   "/legal/terms": "2026-10-26", // legal

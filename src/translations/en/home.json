@@ -7,7 +7,7 @@
     "Title": "A new-generation family office",
     "Description": "Ridger brings your wealth into one view, coordinates your advisors and oversees your administration, with Swiss discretion and rigour. We do not manage your assets; we watch over the whole.",
     "CTA": "Request a confidential consultation",
-    "NextStep": "A first confidential, no-obligation conversation, in Geneva or remotely. We reply within one business day.",
+    "NextStep": "A first confidential, no-obligation conversation, in Geneva or remotely.",
     "SecondaryCTA": "Request a confidential consultation",
     "Badge": "Geneva",
     "BadgeTwo": "Digital-first",
@@ -27,7 +27,7 @@
       "Solutions": {
         "Label": "// Discretion",
         "Value": "Swiss",
-        "Sub": "Data hosted in Switzerland, strict confidentiality, reply within one business day."
+        "Sub": "Data protected to Swiss standards, strict confidentiality."
       }
     }
   },
@@ -40,16 +40,16 @@
   "Trust": {
     "Eyebrow": "Our commitments",
     "DataResidency": {
-      "Title": "Swiss data residency",
-      "Description": "Your documents and data are hosted in Switzerland, shared only with the people you designate."
+      "Title": "Protected data",
+      "Description": "Your documents and data are protected to Swiss data protection standards and shared only with the people you designate."
     },
     "Secrecy": {
       "Title": "Strict confidentiality",
       "Description": "Confidentiality is at the heart of our work, at every exchange and every step."
     },
     "Response": {
-      "Title": "Reply within one business day",
-      "Description": "A single point of contact who knows your files and replies within one business day."
+      "Title": "Single point of contact",
+      "Description": "A single point of contact who knows your files and replies to you personally."
     }
   },
   "How": {
@@ -77,7 +77,7 @@
       "Ridger is a Geneva multi-family office that coordinates, consolidates and reports for families and their structures, without managing assets or giving investment advice.",
       "Our independence is the condition for an objective view. We have no product to place and no transaction to prompt; our only mission is to give you a clear picture and coordinate your advisors.",
       "We begin with an audit of your existing setup, then put in place consolidated reporting and a rhythm of oversight suited to your priorities. You keep control of decisions; we prepare and follow up on them.",
-      "Confidentiality and discretion guide everything we do. Your data is hosted in Switzerland and shared only with the people you designate."
+      "Confidentiality and discretion guide everything we do. Your data is shared only with the people you designate."
     ],
     "Quality": {
       "Title": "Fee transparency",
@@ -98,7 +98,7 @@
   "Platform": {
     "Eyebrow": "The platform",
     "Title": "All your affairs, in one place",
-    "Body": "Consolidated wealth, positions by bank, real estate, documents and reports: your family follows everything from one secure space, hosted in Switzerland, continuously updated.",
+    "Body": "Consolidated wealth, positions by bank, real estate, documents and reports: your family follows everything from one secure space, continuously updated.",
     "CTA": "Explore the platform"
   }
 }

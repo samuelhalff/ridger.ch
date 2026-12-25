@@ -1,6 +1,6 @@
 {
   "Title": "Vertrauliches Gespräch",
-  "Subtitle": "Schreiben Sie uns in aller Vertraulichkeit. Wir antworten innerhalb eines Werktags, mit grösster Diskretion.",
+  "Subtitle": "Schreiben Sie uns in aller Vertraulichkeit. Wir antworten Ihnen persönlich, mit grösster Diskretion.",
   "BookingButton": "Termin vereinbaren",
   "BookingDescription": "Ideal für ein geplantes Gespräch mit unserem Team.",
   "OrContactUs": "Schreiben Sie uns",
@@ -67,7 +67,7 @@
     "Consent": "Ich bin damit einverstanden, zu meiner Anfrage kontaktiert zu werden",
     "Submit": "Vertrauliches Gespräch anfragen",
     "Sending": "Wird gesendet",
-    "Success": "Nachricht gesendet. Wir antworten Ihnen innerhalb eines Werktags.",
+    "Success": "Nachricht gesendet. Wir melden uns bei Ihnen.",
     "Error": "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
     "AttributionNotice": "Mit Ihrer Nachricht übermitteln wir auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten).",
     "PrivacyLink": "Details in unserer Datenschutzerklärung"
@@ -98,8 +98,8 @@
         "Answer": "Sie können uns über das Kontaktformular oder an contact@ridger.ch schreiben, uns unter +41 22 512 50 50 anrufen, einen Anruf buchen oder uns für kurze Fragen auf WhatsApp schreiben."
       },
       {
-        "Question": "Innerhalb welcher Frist erhalten wir eine Antwort?",
-        "Answer": "Wir antworten innerhalb eines Werktags, mit grösster Diskretion."
+        "Question": "Wie antworten Sie auf unsere Nachricht?",
+        "Answer": "Persönlich und mit grösster Diskretion."
       },
       {
         "Question": "Wie läuft ein erstes Gespräch ab?",

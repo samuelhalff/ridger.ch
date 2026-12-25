@@ -1,12 +1,12 @@
 {
   "Hero": {
     "Title": "Coffre-fort numérique",
-    "Description": "Vos documents familiaux, chiffrés et structurés, hébergés en Suisse. Un espace sécurisé pour conserver, organiser et partager les pièces essentielles avec vos conseillers, selon des droits que vous maîtrisez.",
+    "Description": "Vos documents familiaux, chiffrés et structurés. Un espace sécurisé pour conserver, organiser et partager les pièces essentielles avec vos conseillers, selon des droits que vous maîtrisez.",
     "CTA": "Demander un entretien confidentiel"
   },
   "Intro": [
     "Les documents d'une famille — actes, contrats, relevés, décisions — se dispersent avec le temps entre courriels, dossiers et intervenants. Les retrouver au moment voulu devient un exercice fastidieux.",
-    "Le coffre-fort numérique réunit ces pièces dans un espace unique, chiffré et hébergé en Suisse. Vous décidez qui voit quoi, et vous gardez la trace de chaque accès."
+    "Le coffre-fort numérique réunit ces pièces dans un espace unique et chiffré. Vous décidez qui voit quoi, et vous gardez la trace de chaque accès."
   ],
   "Pillars": [
     {
@@ -18,8 +18,8 @@
       "Body": "Une organisation claire des dossiers familiaux, facile à parcourir et à tenir à jour."
     },
     {
-      "Title": "Données en Suisse",
-      "Body": "Hébergement des données en Suisse, aligné avec vos exigences de résidence et de confidentialité."
+      "Title": "Protection des données",
+      "Body": "Données protégées selon les standards suisses, y compris lors d'un éventuel transfert à l'étranger, avec des garanties appropriées."
     },
     {
       "Title": "Partage contrôlé",
@@ -39,8 +39,8 @@
         "Answer": "C'est un espace documentaire chiffré qui réunit les documents de la famille, comme les actes, les contrats, les relevés et les décisions, dans des dossiers structurés. Vous retrouvez chaque pièce au moment voulu, au lieu de la chercher entre courriels, dossiers et intervenants."
       },
       {
-        "Question": "Où sont hébergés nos documents ?",
-        "Answer": "En Suisse. Le coffre est chiffré et hébergé en Suisse, en accord avec vos exigences de résidence des données et de confidentialité."
+        "Question": "Comment nos documents sont-ils protégés ?",
+        "Answer": "Le coffre est chiffré et vos documents ne sont partagés qu'avec les personnes que vous désignez. Tout transfert de données personnelles hors de Suisse se fait avec des garanties appropriées, selon notre politique de confidentialité, afin qu'elles restent protégées selon les standards suisses."
       },
       {
         "Question": "Pouvons-nous partager des documents avec nos conseillers ?",

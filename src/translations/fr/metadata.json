@@ -26,7 +26,7 @@
     },
     "/contact": {
       "title": "Entretien confidentiel | Ridger",
-      "description": "Demandez un entretien confidentiel avec Ridger, family office à Genève. Réponse sous un jour ouvré, discrétion stricte.",
+      "description": "Demandez un entretien confidentiel avec Ridger, family office à Genève. Réponse personnelle, discrétion stricte.",
       "keywords": "contact family office genève, entretien confidentiel, multi family office suisse"
     },
     "/advisers": {
@@ -76,8 +76,8 @@
     },
     "/services/digital-vault": {
       "title": "Coffre-fort numérique suisse | Ridger",
-      "description": "Coffre-fort numérique chiffré pour vos documents familiaux, hébergé en Suisse, avec partage contrôlé et flux de travail numériques.",
-      "keywords": "coffre-fort numérique, données en suisse, partage sécurisé, dossiers familiaux"
+      "description": "Coffre-fort numérique chiffré pour vos documents familiaux, protégé selon les standards suisses, avec partage contrôlé et flux de travail numériques.",
+      "keywords": "coffre-fort numérique, coffre-fort chiffré, partage sécurisé, dossiers familiaux"
     },
     "/services/real-estate-transactions": {
       "title": "Immobilier et transactions | Ridger",

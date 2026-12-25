@@ -1,6 +1,6 @@
 {
   "Title": "Entretien confidentiel",
-  "Subtitle": "Écrivez-nous en toute confidentialité. Nous répondons dans un délai d'un jour ouvré, avec la plus stricte discrétion.",
+  "Subtitle": "Écrivez-nous en toute confidentialité. Nous vous répondons personnellement, avec la plus stricte discrétion.",
   "BookingButton": "Réserver un appel",
   "BookingDescription": "Idéal pour un échange planifié avec notre équipe.",
   "OrContactUs": "Écrivez-nous",
@@ -67,7 +67,7 @@
     "Consent": "J'accepte d'être contacté concernant ma demande",
     "Submit": "Demander un entretien confidentiel",
     "Sending": "Envoi en cours",
-    "Success": "Message envoyé. Nous vous répondons sous un jour ouvré.",
+    "Success": "Message envoyé. Nous vous répondons personnellement.",
     "Error": "Échec de l'envoi du message. Veuillez réessayer.",
     "AttributionNotice": "Avec votre message, nous transmettons aussi la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite).",
     "PrivacyLink": "Détails dans notre politique de confidentialité"
@@ -98,8 +98,8 @@
         "Answer": "Vous pouvez nous écrire par le formulaire de contact ou à contact@ridger.ch, nous appeler au +41 22 512 50 50, réserver un appel ou nous écrire sur WhatsApp pour les questions rapides."
       },
       {
-        "Question": "Dans quel délai recevrons-nous une réponse ?",
-        "Answer": "Nous répondons dans un délai d'un jour ouvré, avec la plus stricte discrétion."
+        "Question": "Comment répondez-vous à notre message ?",
+        "Answer": "Personnellement, et avec la plus stricte discrétion."
       },
       {
         "Question": "Comment se déroule un premier entretien ?",

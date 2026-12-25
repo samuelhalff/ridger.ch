@@ -166,19 +166,19 @@ const ServiceDetail = async ({
               {heroDescription}
             </p>
             <div className="mt-10">
-              <TrackedLink
+              <Button asChild
+                  size="lg"
+                  className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
+                >
+                <TrackedLink
                 cta={`service_hero_contact:${namespace}`}
                 href={`${localePrefix}/contact/`}
                 locale={locale}
                 prefetch={false}
               >
-                <Button
-                  size="lg"
-                  className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
-                >
                   <span>{cta}</span>
-                </Button>
-              </TrackedLink>
+                </TrackedLink>
+              </Button>
               {/* Next step next to the first button (same facts as the contact FAQ). */}
               <p data-next-step="" className="mt-4 max-w-[52ch] text-sm leading-6 text-muted-foreground">
                 {tHome("Hero.NextStep") as string}
@@ -308,19 +308,19 @@ const ServiceDetail = async ({
           ) : null}
 
           <div className="mt-12">
-            <TrackedLink
+            <Button asChild
+                size="lg"
+                className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
+              >
+              <TrackedLink
               cta={`service_bottom_contact:${namespace}`}
               href={`${localePrefix}/contact/`}
               locale={locale}
               prefetch={false}
             >
-              <Button
-                size="lg"
-                className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
-              >
                 <span>{cta}</span>
-              </Button>
-            </TrackedLink>
+              </TrackedLink>
+            </Button>
           </div>
         </div>
       </section>

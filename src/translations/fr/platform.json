@@ -93,7 +93,7 @@
   },
   "documents": {
     "lockAria": "Document chiffré",
-    "footnote": "Coffre-fort chiffré — données hébergées en Suisse",
+    "footnote": "Coffre-fort chiffré — partage contrôlé",
     "items": [
       { "name": "Relevé consolidé — T2 2026", "meta": "PDF · 2.1 MB", "date": "30.06.2026" },
       { "name": "Rapport fiscal 2025", "meta": "PDF · 4.8 MB", "date": "15.04.2026" },
@@ -125,8 +125,8 @@
         "Answer": "La plateforme réunit vos titres, votre immobilier, vos documents et votre reporting dans une vue consolidée, tenue à jour et lisible à tout moment. Vous y retrouvez votre fortune consolidée, vos positions par banque et vos rapports."
       },
       {
-        "Question": "Où sont hébergées les données de la plateforme ?",
-        "Answer": "En Suisse. Les documents sont conservés dans un coffre-fort chiffré, et vos données ne sont partagées qu'avec les personnes que vous désignez."
+        "Question": "Comment les données de la plateforme sont-elles protégées ?",
+        "Answer": "Les documents sont conservés dans un coffre-fort chiffré, et vos données ne sont partagées qu'avec les personnes que vous désignez."
       },
       {
         "Question": "La plateforme sert-elle à gérer nos placements ?",

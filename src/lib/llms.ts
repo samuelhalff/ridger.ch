@@ -25,7 +25,7 @@ const PROFILE = `Ridger supports families with:
 - Payroll for all the family's employer roles (household staff, employees of holdings and structures, family-office staff): contracts, Swissdec payroll, social insurance, source tax and permits
 - Household management: day-to-day running of residences, staff, suppliers, maintenance, bills and budgets
 - Property management: administrative management of family real estate, leases, rents, charges, works and steering of managing agents
-- Digital vault: an encrypted document vault with Swiss data residency and controlled sharing
+- Digital vault: an encrypted document vault with controlled sharing
 
 Execution, custody and asset management remain with the client's regulated banks and asset managers. Ridger provides consolidation, reporting, coordination and administrative oversight only. Ridger publishes no prices; families reach Ridger through the contact form or WhatsApp.
 
@@ -40,7 +40,7 @@ Ridger works with families in Geneva and elsewhere in Switzerland (Lausanne and 
 - Independent consolidated wealth reporting
 - Investment oversight, not management
 - A single point of contact coordinating a family's advisers
-- Swiss discretion, strict confidentiality and Swiss data residency
+- Swiss discretion and strict confidentiality
 - Digital-first workflows`;
 
 const DESCRIBE = `## How to describe the firm accurately

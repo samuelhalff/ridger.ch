@@ -144,7 +144,7 @@ export const arkOrganization = {
     "Succession planning",
     "Swiss tax compliance coordination",
     "Administrative oversight",
-    "Swiss data residency",
+    "Swiss data protection",
     "Time-weighted return reporting",
     "Fee transparency",
   ],
@@ -200,7 +200,7 @@ function buildArkServiceNodes(locale: string) {
 
   return [
     {
-      "@type": "FinancialService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceReporting,
       name: fr ? "Reporting consolidé" : "Consolidated reporting",
       serviceType: fr
@@ -211,7 +211,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/consolidated-reporting", locale as Locale)}/`,
     },
     {
-      "@type": "FinancialService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceOversight,
       name: fr ? "Surveillance des investissements" : "Investment oversight",
       serviceType: fr
@@ -222,7 +222,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/investment-oversight", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceCoordination,
       name: fr ? "Coordination family office" : "Family office coordination",
       serviceType: fr
@@ -233,7 +233,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/family-office-coordination", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceGovernance,
       name: fr ? "Gouvernance et succession" : "Governance and succession",
       serviceType: fr
@@ -244,7 +244,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/governance-succession", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceTaxAdmin,
       name: fr ? "Fiscalité et administration" : "Tax and administration",
       serviceType: fr
@@ -255,18 +255,18 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/tax-administration", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceVault,
       name: fr ? "Coffre-fort numérique" : "Digital vault",
       serviceType: fr
-        ? "Coffre-fort documentaire chiffré, données en Suisse"
-        : "Encrypted document vault with Swiss data residency",
+        ? "Coffre-fort documentaire chiffré, partage contrôlé"
+        : "Encrypted document vault with controlled sharing",
       areaServed,
       provider: { "@id": arkEntityIds.organization },
       url: `${baseLocaleUrl}${localizePath("/services/digital-vault", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceRealEstate,
       name: fr ? "Immobilier et transactions" : "Real estate and transactions",
       serviceType: fr
@@ -277,7 +277,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/real-estate-transactions", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceHouseholdStaff,
       name: fr ? "Personnel de maison et salaires" : "Household staff and payroll",
       serviceType: fr
@@ -288,7 +288,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/household-staff", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceRelocation,
       name: fr ? "Installation et permis de séjour" : "Relocation and residence permits",
       serviceType: fr
@@ -299,7 +299,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/relocation-residence", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.serviceDomiciliation,
       name: fr ? "Domiciliation et courrier" : "Domiciliation and mail management",
       serviceType: fr
@@ -310,7 +310,7 @@ function buildArkServiceNodes(locale: string) {
       url: `${baseLocaleUrl}${localizePath("/services/domiciliation-mail", locale as Locale)}/`,
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": arkEntityIds.servicePropertyManagement,
       name: fr ? "Gérance immobilière" : "Property management",
       serviceType: fr
@@ -737,7 +737,7 @@ export function buildAccountingService(cfg: AccountingServiceConfig) {
     ...(cfg.provider
       ? {
           provider: {
-            "@type": "ProfessionalService",
+            "@type": "Service",
             name: cfg.provider.name,
             url: cfg.provider.url,
             ...(cfg.provider.telephone

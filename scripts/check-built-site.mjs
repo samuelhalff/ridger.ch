@@ -93,6 +93,7 @@ await pool(urls, async (path) => {
   }
   const blocks = [...body.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const faqs = [];
+  const typesById = new Map();
   for (const raw of blocks) {
     let data;
     try {
@@ -103,6 +104,14 @@ await pool(urls, async (path) => {
     }
     const nodes = (Array.isArray(data) ? data : [data]).flatMap((n) => (n && n["@graph"] ? n["@graph"] : [n]));
     for (const n of nodes) {
+      // An offering is a Service of the organisation, never a business entity of its own.
+      if (n && n.provider && n["@type"] !== "Service") fail(`${path}: offering typed ${n["@type"]} (expected Service)`);
+      if (n && n["@id"]) {
+        const t = JSON.stringify(n["@type"]);
+        const seenType = typesById.get(n["@id"]);
+        if (seenType && seenType !== t) fail(`${path}: ${n["@id"]} typed ${seenType} and ${t}`);
+        typesById.set(n["@id"], t);
+      }
       if (n && n["@type"] === "FAQPage") faqs.push(n);
       // A trail is at least Home > page, with absolute canonical URLs.
       if (n && n["@type"] === "BreadcrumbList") {
@@ -132,6 +141,14 @@ await pool(urls, async (path) => {
   }
   for (const m of html.matchAll(/role="tablist"[^>]*>([\s\S]*?)<\/div>/gi)) {
     if (/<button\b(?![^>]*role="tab")/.test(m[1])) fail(`${path}: tablist holds buttons that are not tabs`);
+  }
+  // One interactive element per control: no <button> inside a link.
+  for (const m of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
+    if (/<button\b/i.test(m[1])) fail(`${path}: <button> nested in a link`);
+  }
+  // The resources hub ships card summaries only, never the article bodies.
+  if (/^\/[a-z]{2}\/(ressources|resources|ressourcen|recursos)\/$/.test(path) && body.length > 300_000) {
+    fail(`${path}: ${Math.round(body.length / 1024)} KB of HTML (article bodies sent to the client?)`);
   }
   // Every id is unique, and every aria-describedby/labelledby reference resolves.
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);

@@ -1,12 +1,12 @@
 {
   "Hero": {
     "Title": "Caja fuerte digital",
-    "Description": "Sus documentos familiares, cifrados y estructurados, alojados en Suiza. Un espacio seguro para conservar, organizar y compartir los documentos esenciales con sus asesores, según los permisos que usted controle.",
+    "Description": "Sus documentos familiares, cifrados y estructurados. Un espacio seguro para conservar, organizar y compartir los documentos esenciales con sus asesores, según los permisos que usted controle.",
     "CTA": "Solicitar una entrevista confidencial"
   },
   "Intro": [
     "Los documentos de una familia — escrituras, contratos, extractos, decisiones — se dispersan con el tiempo entre correos, carpetas e intervinientes. Recuperarlos en el momento oportuno se vuelve una tarea tediosa.",
-    "La caja fuerte digital reúne estos documentos en un único espacio, cifrado y alojado en Suiza. Usted decide quién ve qué y conserva el registro de cada acceso."
+    "La caja fuerte digital reúne estos documentos en un único espacio cifrado. Usted decide quién ve qué y conserva el registro de cada acceso."
   ],
   "Pillars": [
     {
@@ -18,8 +18,8 @@
       "Body": "Una organización clara de los expedientes familiares, fácil de consultar y de mantener al día."
     },
     {
-      "Title": "Datos en Suiza",
-      "Body": "Alojamiento de los datos en Suiza, en línea con sus exigencias de residencia y confidencialidad."
+      "Title": "Protección de datos",
+      "Body": "Datos protegidos según los estándares suizos, también en caso de una eventual transferencia al extranjero, con garantías adecuadas."
     },
     {
       "Title": "Uso compartido controlado",
@@ -39,8 +39,8 @@
         "Answer": "Es un espacio documental cifrado que reúne los documentos de la familia, como escrituras, contratos, extractos y decisiones, en carpetas estructuradas. Usted encuentra cada documento en el momento oportuno, en lugar de buscarlo entre correos, carpetas e intervinientes."
       },
       {
-        "Question": "¿Dónde se alojan nuestros documentos?",
-        "Answer": "En Suiza. La caja fuerte está cifrada y alojada en Suiza, de acuerdo con sus exigencias de residencia de los datos y de confidencialidad."
+        "Question": "¿Cómo se protegen nuestros documentos?",
+        "Answer": "La caja fuerte está cifrada y sus documentos solo se comparten con las personas que usted designe. Toda transferencia de datos personales fuera de Suiza se realiza con garantías adecuadas, conforme a nuestra política de privacidad, para que sigan protegidos según los estándares suizos."
       },
       {
         "Question": "¿Podemos compartir documentos con nuestros asesores?",

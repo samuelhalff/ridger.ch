@@ -7,7 +7,7 @@
     "Title": "Un family office de nueva generación",
     "Description": "Ridger reúne su patrimonio en una visión única, coordina a sus asesores y supervisa su administración, con la discreción y el rigor suizos. No gestionamos sus activos; velamos por el conjunto.",
     "CTA": "Solicitar una entrevista confidencial",
-    "NextStep": "Una primera conversación confidencial y sin compromiso, en Ginebra o a distancia. Respuesta en un día hábil.",
+    "NextStep": "Una primera conversación confidencial y sin compromiso, en Ginebra o a distancia.",
     "SecondaryCTA": "Solicitar una entrevista confidencial",
     "Badge": "Ginebra",
     "BadgeTwo": "Digital primero",
@@ -27,7 +27,7 @@
       "Solutions": {
         "Label": "// Discreción",
         "Value": "Suiza",
-        "Sub": "Datos alojados en Suiza, estricta confidencialidad, respuesta en un día hábil."
+        "Sub": "Datos protegidos según los estándares suizos, estricta confidencialidad."
       }
     }
   },
@@ -40,16 +40,16 @@
   "Trust": {
     "Eyebrow": "Nuestros compromisos",
     "DataResidency": {
-      "Title": "Datos en Suiza",
-      "Description": "Sus documentos y sus datos se alojan en Suiza, compartidos únicamente con las personas que usted designe."
+      "Title": "Datos protegidos",
+      "Description": "Sus documentos y sus datos están protegidos según los estándares suizos de protección de datos y se comparten únicamente con las personas que usted designe."
     },
     "Secrecy": {
       "Title": "Estricta confidencialidad",
       "Description": "La confidencialidad es el núcleo de nuestro oficio, en cada intercambio y en cada etapa."
     },
     "Response": {
-      "Title": "Respuesta en un día hábil",
-      "Description": "Un interlocutor único que conoce sus expedientes y le responde en un plazo de un día hábil."
+      "Title": "Interlocutor único",
+      "Description": "Un interlocutor único que conoce sus expedientes y le responde personalmente."
     }
   },
   "How": {
@@ -77,7 +77,7 @@
       "Ridger es un multi-family office ginebrino que coordina, consolida y rinde cuentas para las familias y sus estructuras, sin gestionar activos ni prestar asesoramiento en inversiones.",
       "Nuestra independencia es la condición de una mirada objetiva. No tenemos ningún producto que colocar ni ninguna transacción que provocar; nuestra única misión es ofrecerle una visión clara y coordinar a sus asesores.",
       "Comenzamos con una auditoría de su organización existente y luego implementamos un reporting consolidado y un ritmo de supervisión adaptado a sus prioridades. Usted mantiene el control de las decisiones; nosotros aseguramos su preparación y su seguimiento.",
-      "La confidencialidad y la discreción guían cada uno de nuestros actos. Sus datos se alojan en Suiza y solo se comparten con las personas que usted designe."
+      "La confidencialidad y la discreción guían cada uno de nuestros actos. Sus datos solo se comparten con las personas que usted designe."
     ],
     "Quality": {
       "Title": "Transparencia sobre las comisiones",
@@ -98,7 +98,7 @@
   "Platform": {
     "Eyebrow": "La plataforma",
     "Title": "Todos sus asuntos, en un espacio único",
-    "Body": "Patrimonio consolidado, posiciones por banco, inmobiliario, documentos e informes: su familia sigue el conjunto desde un espacio seguro, alojado en Suiza, actualizado de forma continua.",
+    "Body": "Patrimonio consolidado, posiciones por banco, inmobiliario, documentos e informes: su familia sigue el conjunto desde un espacio seguro, actualizado de forma continua.",
     "CTA": "Descubrir la plataforma"
   }
 }

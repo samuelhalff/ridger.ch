@@ -71,7 +71,7 @@
   "Discretion": {
     "Title": "Une discrétion partagée",
     "Body": [
-      "La confidentialité est au cœur de notre métier. Les documents de la famille sont conservés dans un coffre numérique hébergé en Suisse, et chaque information n'est partagée qu'avec les personnes qui en ont besoin.",
+      "La confidentialité est au cœur de notre métier. Les documents de la famille sont conservés dans un coffre numérique, et chaque information n'est partagée qu'avec les personnes qui en ont besoin.",
       "C'est la famille qui décide de ce qui circule entre ses conseillers. Nous respectons les obligations de secret propres à votre profession : un premier échange peut se faire sans aucun nom, et rien n'est transmis sans l'accord de la famille."
     ]
   },
@@ -97,7 +97,7 @@
       },
       {
         "Question": "Comment la confidentialité est-elle respectée ?",
-        "Answer": "Un premier échange peut se faire sans aucun nom, et rien n'est transmis sans l'accord de la famille. Les documents sont conservés dans un coffre numérique hébergé en Suisse et ne sont partagés qu'avec les personnes qui en ont besoin."
+        "Answer": "Un premier échange peut se faire sans aucun nom, et rien n'est transmis sans l'accord de la famille. Les documents sont conservés dans un coffre numérique et ne sont partagés qu'avec les personnes qui en ont besoin."
       }
     ]
   }

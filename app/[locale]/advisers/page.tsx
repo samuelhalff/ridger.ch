@@ -115,14 +115,15 @@ export default async function AdvisersPage(props: {
             {description}
           </p>
           <div className="mt-10">
-            <TrackedAnchor href="#introduce" cta="advisers_hero_contact">
-              <Button
-                size="lg"
-                className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
-              >
+            <Button
+              asChild
+              size="lg"
+              className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white focus-visible:text-white"
+            >
+              <TrackedAnchor href="#introduce" cta="advisers_hero_contact">
                 <span>{t("Hero.CTA") as string}</span>
-              </Button>
-            </TrackedAnchor>
+              </TrackedAnchor>
+            </Button>
           </div>
           {intro.length > 0 ? (
             <div className="mt-14 max-w-3xl space-y-6">

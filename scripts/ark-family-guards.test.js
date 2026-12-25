@@ -155,7 +155,7 @@ describe("sitemap lastmod", () => {
       assert.match(d || "", /^\d{4}-\d{2}-\d{2}$/, `${p} has no content date`);
       assert.ok(d <= today, `${p}: ${d} is in the future`);
     }
-    assert.ok(new Set(Object.values(PAGE_CONTENT_DATES)).size >= 5, "dates look constant");
+    assert.ok(new Set(Object.values(PAGE_CONTENT_DATES)).size >= 3, "dates look constant (legal pages keep their own dates)");
   });
 });
 
@@ -167,7 +167,12 @@ describe("unprovable claims (5 locales)", () => {
     /fraction (du co[uû]t|of the cost)|Bruchteil der Kosten|fracci[oó]n del coste|fra[cç][aã]o do custo/i,
     /Guide officiel|Offizieller Leitfaden|Gu[ií]a oficial|Guia oficial|official guide/i,
     /secret professionnel|professional secrecy|Berufsgeheimnis|secreto profesional|sigilo profissional/i,
+    // No reply-time promise: nothing in the repo documents one.
+    /jour ouvré|business day|Werktag|día hábil|dia útil/i,
   ];
+  // No hosting-location promise about Ridger: the privacy policy allows transfers
+  // abroad. Articles (ressources.json) may still give general hosting advice.
+  const HOSTING = /(donn[ée]es|documents|coffre|plateforme)[^."]{0,40}h[ée]berg[ée]+s? en Suisse|hosted in Switzerland|in der Schweiz gehostet|data residency|alojad[oa]s? en Suiza|alojad[oa]s? na Suíça/i;
   for (const l of ["fr", "en", "de", "es", "pt"]) {
     it(`${l}: no banned claim in the translations (legal.json excepted)`, () => {
       const dir = path.join(ROOT, "src/translations", l);
@@ -176,13 +181,14 @@ describe("unprovable claims (5 locales)", () => {
         if (!f.endsWith(".json") || f === "legal.json") continue;
         const txt = fs.readFileSync(path.join(dir, f), "utf8");
         for (const re of BANNED) if (re.test(txt)) hits.push(`${f}: ${re}`);
+        if (f !== "ressources.json" && HOSTING.test(txt)) hits.push(`${f}: hosting location`);
       }
       assert.deepEqual(hits, []);
     });
   }
   it("llms.txt sources carry no banned claim", () => {
     for (const f of ["src/lib/llms.ts", "src/lib/llms-full.ts", "src/lib/structuredData.ts"]) {
-      for (const re of BANNED) assert.ok(!re.test(read(f)), `${f}: ${re}`);
+      for (const re of [...BANNED, HOSTING]) assert.ok(!re.test(read(f)), `${f}: ${re}`);
     }
   });
 });
@@ -251,5 +257,15 @@ describe("platform illustration coherence", () => {
         assert.ok(!/12|douze|twelve|zwölf|doce/i.test(p.overview[k]), `${l} ${k}`);
       }
     }
+  });
+});
+
+describe("mobile performance and overlap", () => {
+  it("no framer-motion in the app (it re-rendered first-screen text at hydration and delayed the LCP)", () => {
+    const bad = [...TSX, ...walk("src", /\.ts$/)].filter((f) => /from "framer-motion"/.test(read(f)));
+    assert.deepEqual(bad, []);
+  });
+  it("the floating WhatsApp button is hidden on mobile (footer and contact carry the link)", () => {
+    assert.match(read("src/components/ui/whatsapp-link.tsx"), /whatsapp-float-entry group fixed max-sm:hidden/);
   });
 });

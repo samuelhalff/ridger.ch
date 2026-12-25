@@ -26,7 +26,7 @@
     },
     "/contact": {
       "title": "Vertrauliches Gespräch | Ridger",
-      "description": "Fragen Sie ein vertrauliches Gespräch mit Ridger an, Family Office in Genf. Antwort innerhalb eines Werktags, strikte Diskretion.",
+      "description": "Fragen Sie ein vertrauliches Gespräch mit Ridger an, Family Office in Genf. Persönliche Antwort, strikte Diskretion.",
       "keywords": "Kontakt Family Office Genf, vertrauliches Gespräch, Multi Family Office Schweiz"
     },
     "/advisers": {
@@ -71,8 +71,8 @@
     },
     "/services/digital-vault": {
       "title": "Digitaler Tresor Schweiz | Ridger",
-      "description": "Verschlüsselter digitaler Tresor für Ihre Familiendokumente, in der Schweiz gehostet, mit kontrollierter Freigabe und digitalen Arbeitsabläufen.",
-      "keywords": "digitaler Tresor, Daten in der Schweiz, sichere Freigabe, Familiendossiers"
+      "description": "Verschlüsselter digitaler Tresor für Ihre Familiendokumente, nach Schweizer Standards geschützt, mit kontrollierter Freigabe und digitalen Arbeitsabläufen.",
+      "keywords": "digitaler Tresor, verschlüsselter Tresor, sichere Freigabe, Familiendossiers"
     },
     "/services/real-estate-transactions": {
       "title": "Immobilien und Transaktionen | Ridger",
@@ -146,7 +146,7 @@
     },
     "/platform": {
       "title": "Die Plattform | Ridger",
-      "description": "Ein einziger, sicherer Raum, um Ihr gesamtes Vermögen zu verfolgen: Konsolidierung, Immobilien, Dokumente und Reporting — in der Schweiz gehostet.",
+      "description": "Ein einziger, sicherer Raum, um Ihr gesamtes Vermögen zu verfolgen: Konsolidierung, Immobilien, Dokumente und Reporting. Illustration mit Beispieldaten.",
       "keywords": "Family-Office-Plattform, Vermögensübersicht, konsolidiertes Reporting, sicheres Dokumentenarchiv, Schweiz"
     }
   },

@@ -156,6 +156,16 @@ export default async function RessourcesPage(
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
     .map((article) => articlesMap.get(article.slug) ?? article);
 
+  // Only what a card shows crosses the client boundary (not the article bodies).
+  const gridArticles = articlesCanonical.map((a) => ({
+    slug: a.slug,
+    title: a.title,
+    description: a.description,
+    author: a.author,
+    date: a.date,
+    category: typeof a.category === "string" ? a.category : undefined,
+  }));
+
   const labels = {
     ReadArticle: ressources.ReadArticle || "Read Article",
     By: ressources.By || "By",
@@ -283,7 +293,7 @@ export default async function RessourcesPage(
           }
         >
           <ProgressiveResourceGrid
-            articles={articlesCanonical}
+            articles={gridArticles}
             locale={locale}
             labels={labels}
             categoryLabels={categoryLabels}

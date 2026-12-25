@@ -121,14 +121,14 @@ export default async function ApproachPage(props: {
       ) : null}
 
       <div className="mt-12">
-        <Link href={`${localePrefix}/contact/`} prefetch={false}>
-          <Button
+        <Button asChild
             size="lg"
             className="btn-main-cta rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white"
           >
+          <Link href={`${localePrefix}/contact/`} prefetch={false}>
             <span>{cta}</span>
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
       <PageFaq locale={locale} ns="approach" nonce={nonce} />
     </div>

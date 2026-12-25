@@ -49,20 +49,20 @@ const Hero = ({ locale, heroIndex, translations, facts }: HeroProps) => {
           </p>
 
           <div className="mt-10 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-            <TrackedLink
+            <Button asChild
+                size="lg"
+                className="btn-main-cta w-full rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white sm:w-auto"
+              >
+              <TrackedLink
               cta="home_hero_contact"
               href={`${localePrefix}/contact/`}
               className="w-full sm:w-auto"
               locale={locale}
               prefetch={false}
             >
-              <Button
-                size="lg"
-                className="btn-main-cta w-full rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white sm:w-auto"
-              >
                 <span>{t("Hero.CTA")}</span>
-              </Button>
-            </TrackedLink>
+              </TrackedLink>
+            </Button>
           </div>
           {/* Next step next to the first button (same facts as the contact FAQ). */}
           <p data-next-step="" className="mt-4 max-w-[56ch] text-sm leading-6 text-muted-foreground">
