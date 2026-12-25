@@ -290,7 +290,7 @@
                 "Union européenne, EEE et Royaume-Uni : aucun cookie de mesure ou publicitaire n'est déposé avant que vous cliquiez sur « Accepter ». Avant votre choix, la balise envoie uniquement des signaux de mesure sans cookie (par exemple une page vue ou un formulaire envoyé), sans identifiant permettant de vous reconnaître d'une visite à l'autre. Google reçoit les données techniques contenues dans toute requête web, comme votre adresse IP et le type de navigateur, et utilise ces signaux pour des statistiques agrégées.",
                 "Autres pays : la mesure d'audience et les signaux publicitaires sont actifs par défaut. Vous pouvez les désactiver avec « Refuser ».",
                 "Nous n'utilisons pas d'autres outils de mesure ou de publicité.",
-                "Votre choix est enregistré dans votre navigateur (cookie et stockage local « cookieConsent », 12 mois). Si vous cliquez sur « Refuser », nous cessons immédiatement tout envoi de données à Google, y compris les signaux sans cookie. Vous pouvez modifier votre choix à tout moment avec le bouton cookies en bas de page."
+                "Votre choix est enregistré dans votre navigateur (cookie et stockage local « cookieConsent », 12 mois). Si vous cliquez sur « Refuser », nous désactivons Google Analytics et bloquons les nouvelles requêtes de mesure, y compris les signaux sans cookie. Les requêtes déjà en cours peuvent aboutir. Vous pouvez modifier votre choix à tout moment avec le bouton cookies en bas de page."
             ]
         },
         "WhatAreCookies": {
@@ -395,7 +395,7 @@
                 "Description": "Le bandeau cookies propose deux choix :",
                 "Options": [
                     "« Accepter » : les cookies et signaux de mesure et publicitaires sont autorisés.",
-                    "« Refuser » : les cookies et signaux de mesure et publicitaires sont désactivés. Google Analytics n'envoie plus aucune donnée, même sans cookie."
+                    "« Refuser » : les cookies et signaux de mesure et publicitaires sont désactivés."
                 ],
                 "ChangePreferences": "Vous pouvez modifier vos préférences à tout moment en utilisant le bouton de paramètres des cookies qui apparaît sur le site web."
             },

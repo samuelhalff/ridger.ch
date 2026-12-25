@@ -9,6 +9,7 @@ import {
   pickStoredConsent,
   normaliseStoredConsent,
   gaClientIdFromCookies,
+  syncConsentOnMount,
   updateConsentMode,
 } from "./consent-mode.ts";
 import { trackEvent } from "./analytics.ts";
@@ -26,23 +27,33 @@ function runBootstrap(opts: {
 }) {
   const requests: unknown[] = [];
   const loadListeners: (() => void)[] = [];
+  const storageListeners: ((e: { key: string }) => void)[] = [];
+  const pageshowListeners: (() => void)[] = [];
   const idleQueue: (() => void)[] = [];
   const interactionListeners: (() => void)[] = [];
   const timers: (() => void)[] = [];
   const idleOptions: unknown[] = [];
   const dataLayer: unknown[] = [];
-  const scripts: { src: string; nonce?: string; onload?: () => void }[] = [];
+  const scripts: { src: string; nonce?: string }[] = [];
+  const policies: string[] = [];
+  let reloads = 0;
   const head = {
-    appendChild: (el: { src: string; nonce?: string }) => scripts.push(el),
+    appendChild(el: { src: string; nonce?: string; httpEquiv?: string; content: string }) {
+      if (el.httpEquiv === "Content-Security-Policy") policies.push(el.content);
+      else scripts.push(el);
+    },
   };
   const sandbox = {
     window: {
+      location: { reload() { reloads++; } },
       fetch: async (input: unknown) => {
         requests.push(input);
         return new Response("ok");
       },
       addEventListener: (type: string, fn: () => void) => {
         if (type === "load") loadListeners.push(fn);
+        else if (type === "storage") storageListeners.push(fn);
+        else if (type === "pageshow") pageshowListeners.push(fn);
         else interactionListeners.push(fn);
       },
       removeEventListener: () => {},
@@ -98,6 +109,10 @@ function runBootstrap(opts: {
       );
     },
     win,
+    policies,
+    get reloads() { return reloads; },
+    storage(key = "cookieConsent") { storageListeners.forEach((fn) => fn({ key })); },
+    pageshow() { pageshowListeners.forEach((fn) => fn()); },
     requests,
     navigator: sandbox.navigator,
     document: sandbox.document,
@@ -235,9 +250,35 @@ test("a refusal saved in another tab before hydration cancels pending injection"
   assert.deepEqual(run.scripts, []);
 });
 
-test("refusal silences both loaded tags, including cached transports, until re-acceptance", async () => {
+test("cross-tab refusal after injection stops GA before hydration, including on page restore", () => {
+  for (const event of ["storage", "pageshow"] as const) {
+    const run = runBootstrap({ cookie: "cookieConsent=accepted", stored: "accepted" });
+    assert.equal(run.scripts.length, 1);
+    run.document.cookie = "cookieConsent=declined";
+    run.storage("another-key");
+    assert.equal(run.win["ga-disable-G-TEST1234"], undefined);
+    run[event]();
+    assert.equal(run.win["ga-disable-G-TEST1234"], true);
+    run.navigator.sendBeacon("https://www.google-analytics.com/g/collect");
+    assert.deepEqual(run.requests, []);
+    assert.deepEqual(run.calls, []);
+    run.document.cookie = "cookieConsent=accepted";
+    run.storage();
+    assert.equal(run.reloads, 0, "never reload another tab");
+  }
+});
+
+test("GTM-only bootstrap handles live mirror changes before hydration", () => {
+  const run = runBootstrap({ gtmOnly: true, stored: "minimal" });
+  run.win.gtmDataLayer = [];
+  run.storage();
+  assert.equal(run.policies.length, 1);
+  run.navigator.sendBeacon("https://www.google-analytics.com/g/collect");
+  assert.deepEqual(run.requests, []);
+});
+
+test("refusal silences both loaded tags and cached transports until a fresh document", async () => {
   const run = runBootstrap({ cookie: "cookieConsent=accepted" });
-  run.scripts[0].onload?.();
   const { win, navigator, requests } = run;
   const url = "https://region1.google-analytics.com/g/collect?gcs=G100";
   const { fetch, gtag, dataLayer } = win;
@@ -252,6 +293,10 @@ test("refusal silences both loaded tags, including cached transports, until re-a
 
   run.change("refused");
   run.change("refused");
+  assert.equal(run.policies.length, 1);
+  for (const directive of ["connect-src", "img-src", "script-src-elem", "frame-src"]) {
+    assert.match(run.policies[0], new RegExp(directive + " 'self'"));
+  }
   assert.equal(win["ga-disable-G-TEST1234"], true);
   gtag("event", "page_view");
   dataLayer.push({ event: "click" });
@@ -269,13 +314,14 @@ test("refusal silences both loaded tags, including cached transports, until re-a
   assert.deepEqual(requests, ["/api/contact", "https://google-analytics.com.example.org/collect", "https://example.org/?dest=google.com"]);
 
   run.change("accepted");
-  assert.equal(win["ga-disable-G-TEST1234"], false);
-  gtm.push({ event: "generate_lead" });
-  assert.equal(hits.length, 2, "one consent update and one GTM event");
-  await fetch(url);
-  sendBeacon(url);
-  assert.deepEqual(requests.slice(-2), [url, url]);
-  assert.equal(run.scripts.length, 1);
+  assert.equal(run.reloads, 1);
+  assert.equal(win["ga-disable-G-TEST1234"], true, "guard stays up through unload");
+  const next = runBootstrap({ cookie: run.document.cookie });
+  assert.equal(next.scripts.length, 1);
+  assert.deepEqual(next.policies, []);
+  await next.win.fetch(url);
+  next.navigator.sendBeacon(url);
+  assert.deepEqual(next.requests, [url, url]);
 });
 
 test("accepting after a refused reload starts GA once with the original nonce", () => {
@@ -401,6 +447,26 @@ test("cookies and storage blocked: a refusal made on this page still reads as re
 test("the banner records the choice in memory after trying to store it", () => {
   const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
   assert.match(src, /localStorage\.setItem\(CONSENT_KEY, value\);[\s\S]{0,200}rememberConsentChoice\(value\);\s*\}/);
+});
+
+test("mount applies stored refusals even if the storage event never fired", () => {
+  const g = globalThis as Record<string, unknown>;
+  for (const value of ["minimal", "declined"]) {
+    const run = runBootstrap({ cookie: "cookieConsent=accepted" });
+    assert.equal(run.scripts.length, 1);
+    run.document.cookie = "cookieConsent=" + value;
+    g.window = run.win;
+    g.document = run.document;
+    try {
+      assert.equal(syncConsentOnMount(), value);
+      assert.equal(run.win["ga-disable-G-TEST1234"], true);
+      run.navigator.sendBeacon("https://www.google-analytics.com/g/collect");
+      assert.deepEqual(run.requests, []);
+    } finally {
+      delete g.window;
+      delete g.document;
+    }
+  }
 });
 
 test("a refusal that could not be stored wins over a readable earlier acceptance", async () => {

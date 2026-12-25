@@ -290,7 +290,7 @@
                 "Unión Europea, EEE y Reino Unido: no se instala ninguna cookie de analítica ni publicitaria hasta que haga clic en «Aceptar». Antes de que decida, la etiqueta solo envía señales de medición sin cookies (por ejemplo, una página vista o un formulario enviado), sin un identificador que le reconozca de una visita a otra. Google recibe los datos técnicos que contiene cualquier solicitud web, como su dirección IP y el tipo de navegador, y usa estas señales para estadísticas agregadas.",
                 "Otros países: la analítica y las señales publicitarias están activas por defecto. Puede desactivarlas con «Rechazar».",
                 "No usamos otras herramientas de analítica ni de publicidad.",
-                "Su elección se guarda en su navegador (cookie y almacenamiento local «cookieConsent», 12 meses). Si hace clic en «Rechazar», dejamos de enviar datos a Google de inmediato, incluidas las señales sin cookies. Puede cambiar su elección en cualquier momento con el botón de cookies al pie de la página."
+                "Su elección se guarda en su navegador (cookie y almacenamiento local «cookieConsent», 12 meses). Si hace clic en «Rechazar», desactivamos Google Analytics y bloqueamos las nuevas solicitudes de medición, incluidas las señales sin cookies. Las solicitudes en curso pueden completarse. Puede cambiar su elección en cualquier momento con el botón de cookies al pie de la página."
             ]
         },
         "WhatAreCookies": {
@@ -395,7 +395,7 @@
                 "Description": "El aviso de cookies ofrece dos opciones:",
                 "Options": [
                     "«Aceptar»: se permiten las cookies y señales de analítica y publicidad.",
-                    "«Rechazar»: se desactivan las cookies y señales de analítica y publicidad. Google Analytics deja de enviar datos, incluso sin cookies."
+                    "«Rechazar»: se desactivan las cookies y señales de analítica y publicidad."
                 ],
                 "ChangePreferences": "Puede modificar sus preferencias en cualquier momento mediante el botón de configuración de cookies que aparece en el sitio web."
             },

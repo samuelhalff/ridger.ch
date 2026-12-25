@@ -127,6 +127,13 @@ export function updateConsentMode(choice: ConsentChoice) {
   }
 }
 
+/** A cookie write during hydration need not produce a storage event. */
+export function syncConsentOnMount(): StoredConsent | null {
+  const value = readStoredConsentValue();
+  if (normaliseStoredConsent(value) === "refused") updateConsentMode("refused");
+  return value;
+}
+
 /**
  * GA client id ("<a>.<b>") from a `document.cookie` string ("_ga=GA1.1.<a>.<b>").
  * Used to join a lead sent by the visitor back to GA acquisition data.
@@ -181,16 +188,16 @@ export function buildConsentBootstrap(measurementId: string | null): string {
   return String.raw`(function(){
     var id=${JSON.stringify(measurementId)}, nonce=document.currentScript && document.currentScript.nonce;
     function ok(v){return v==='accepted'||v==='minimal'||v==='declined';}
-    function stored(){
+    function stored(onChange){
       var c=null, l=null, ce=true;
       try{l=window.localStorage.getItem(${key});}catch(e){}
       try{var m=document.cookie.match(/(?:^|;\s*)${CONSENT_KEY}=([^;]*)/);if(m)c=m[1];}catch(e){}
       try{ce=navigator.cookieEnabled!==false;}catch(e){}
-      return ok(c)?c:(!ce&&ok(l)?l:null);
+      return ok(c)?c:((!ce||onChange)&&ok(l)?l:null);
     }
     function refused(v){return v==='minimal'||v==='declined';}
 
-    var blocked=false, restore=[], configured=false, pending=false, injected=false, loaded=false;
+    var blocked=false, restricted=false, restore=[], configured=false, pending=false, injected=false;
     function blockRequest(input){
       if(!blocked) return false;
       try{
@@ -218,13 +225,28 @@ export function buildConsentBootstrap(measurementId: string | null): string {
         if(layer.push===guardedPush) layer.push=push;
       });
     }
+    // A running tag can use cached native APIs, pixels, XHR or new scripts.
+    // Add a second policy (intersected with the response CSP). Allow the
+    // site's own resources, Turnstile, forms and the user-opened map. Do not
+    // whitelist the nonce here: a tag could copy it to an external script.
+    function restrictNetwork(){
+      var policy=document.createElement('meta');
+      policy.httpEquiv='Content-Security-Policy';
+      policy.content="connect-src 'self' https://api.formspark.io https://challenges.cloudflare.com; "+
+        "img-src 'self' data: blob: https://challenges.cloudflare.com; "+
+        "script-src-elem 'self' 'unsafe-inline' https://challenges.cloudflare.com; "+
+        "frame-src 'self' https://www.google.com/maps https://challenges.cloudflare.com";
+      document.head.appendChild(policy);
+      restricted=true;
+    }
     function stop(){
       if(blocked) return;
       blocked=true;
       if(id) window['ga-disable-'+id]=true;
+      if(injected||window.gtmDataLayer) restrictNetwork();
       mute(window.dataLayer);
       mute(window.gtmDataLayer);
-      if(!loaded) configured=false;
+      configured=false;
     }
     function gtag(){if(!blocked) window.dataLayer.push(arguments);}
     function start(accepted){
@@ -255,7 +277,6 @@ export function buildConsentBootstrap(measurementId: string | null): string {
       s.async=true;
       s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
       if(nonce) s.nonce=nonce;
-      s.onload=function(){loaded=true;};
       (document.head||document.documentElement).appendChild(s);
     }
     function schedule(){
@@ -271,8 +292,14 @@ export function buildConsentBootstrap(measurementId: string | null): string {
       window.setTimeout(schedule,6000);
     }
 
-    window.__ridgerGoogleConsent=function(choice){
+    window.__ridgerGoogleConsent=function(choice,remote){
       if(choice==='refused') return stop();
+      // CSP cannot be relaxed in place. Only reload for a saved, explicit
+      // acceptance here. Other tabs may contain unsaved work.
+      if(restricted){
+        if(!remote&&stored()==='accepted') window.location.reload();
+        return;
+      }
       var resume=blocked;
       if(resume){
         blocked=false;
@@ -282,6 +309,18 @@ export function buildConsentBootstrap(measurementId: string | null): string {
       start(true);
       if(resume&&id) schedule();
     };
+    // Listen before the first read, including in GTM-only deployments. As
+    // in the banner, re-read current storage instead of trusting a queued
+    // event. Only a live change can use the mirror with cookies enabled.
+    window.addEventListener('storage',function(event){
+      if(event.key!==${key}) return;
+      var value=stored(true);
+      if(refused(value)) stop();
+      else if(value==='accepted') window.__ridgerGoogleConsent('accepted',true);
+    });
+    window.addEventListener('pageshow',function(){
+      if(refused(stored())) stop();
+    });
     var c=stored();
     if(refused(c)) return stop();
     if(!id) return;
