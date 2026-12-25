@@ -245,7 +245,11 @@ describe("platform illustration coherence", () => {
     assert.match(read("src/components/platform/dashboard-mockup.tsx"), /useState\("YTD"\)/);
     for (const l of ["fr", "en", "de", "es", "pt"]) {
       const p = JSON.parse(read(`src/translations/${l}/platform.json`));
-      assert.ok(!/12/.test(p.overview.chartTitle), `${l}: ${p.overview.chartTitle}`);
+      const ytd = { fr: /début de l'année/, en: /[Yy]ear-to-date|year to date/, de: /seit Jahresbeginn/, es: /desde inicio de año/, pt: /desde o início do ano/ }[l];
+      for (const k of ["chartTitle", "chartAria"]) {
+        assert.match(String(p.overview[k] || ""), ytd, `${l} ${k}: ${p.overview[k]}`);
+        assert.ok(!/12|douze|twelve|zwölf|doce/i.test(p.overview[k]), `${l} ${k}`);
+      }
     }
   });
 });

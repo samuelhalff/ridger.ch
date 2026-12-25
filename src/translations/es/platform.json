@@ -28,7 +28,7 @@
     "netWorthDelta": "+2.4% YTD",
     "periods": ["1M", "6M", "YTD", "1A", "Todo"],
     "chartTitle": "Evolución desde inicio de año",
-    "chartAria": "Curva de la evolución del patrimonio neto durante doce meses",
+    "chartAria": "Curva de la evolución del patrimonio neto desde inicio de año",
     "allocationTitle": "Asignación",
     "allocationAria": "Distribución de la asignación por clase de activos",
     "allocation": [

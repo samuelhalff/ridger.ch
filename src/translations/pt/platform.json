@@ -28,7 +28,7 @@
     "netWorthDelta": "+2.4% YTD",
     "periods": ["1M", "6M", "YTD", "1A", "Tudo"],
     "chartTitle": "Evolução desde o início do ano",
-    "chartAria": "Curva da evolução do património líquido ao longo de doze meses",
+    "chartAria": "Curva da evolução do património líquido desde o início do ano",
     "allocationTitle": "Alocação",
     "allocationAria": "Repartição da alocação por classe de ativos",
     "allocation": [

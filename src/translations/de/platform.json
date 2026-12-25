@@ -28,7 +28,7 @@
     "netWorthDelta": "+2.4% YTD",
     "periods": ["1M", "6M", "YTD", "1J", "Alle"],
     "chartTitle": "Entwicklung seit Jahresbeginn",
-    "chartAria": "Kurve der Entwicklung des Nettovermögens über zwölf Monate",
+    "chartAria": "Kurve der Entwicklung des Nettovermögens seit Jahresbeginn",
     "allocationTitle": "Allokation",
     "allocationAria": "Aufteilung der Allokation nach Anlageklasse",
     "allocation": [

@@ -28,7 +28,7 @@
     "netWorthDelta": "+2.4% YTD",
     "periods": ["1M", "6M", "YTD", "1Y", "All"],
     "chartTitle": "Year-to-date evolution",
-    "chartAria": "Line chart of net worth evolution over twelve months",
+    "chartAria": "Line chart of net worth evolution year to date",
     "allocationTitle": "Allocation",
     "allocationAria": "Allocation breakdown by asset class",
     "allocation": [

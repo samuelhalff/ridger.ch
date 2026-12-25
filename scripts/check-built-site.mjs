@@ -148,15 +148,20 @@ await pool(urls, async (path) => {
   if (/^\/[a-z]{2}\/(platform|plataforma|plattform|plateforme)\/$/.test(path) && !/data-platform-cta=""/.test(html)) {
     fail(`${path}: no next step after the platform illustration`);
   }
-  if (/\/family-office\/[a-z-]+\/$/.test(path) && !/data-closing-cta=""/.test(html)) {
+  if (/\/family-office\/[a-z-]+\/$/.test(path) && !/data-closing-cta="">\s*<a\b[^>]*href="\/[a-z]{2}\/(contact|kontakt|contacto|contato)\/"[^>]*>[^<]{3,}<\/a>/.test(html)) {
     fail(`${path}: no contact action under the closing paragraph`);
   }
   if (/^\/[a-z]{2}\/(contact|kontakt|contacto|contato)\/$/.test(path)) {
     const ch = html.indexOf("data-contact-channels"), form = html.indexOf('id="contact-form"');
     if (ch < 0 || form < 0 || ch > form) fail(`${path}: direct channels must come before the form`);
-    if (!/data-contact-address=""/.test(html)) fail(`${path}: address missing from the server HTML`);
+    const addr = /<address[^>]*data-contact-address=""[^>]*>([\s\S]*?)<\/address>/.exec(html)?.[1] || "";
+    if (!/1204 Gen/.test(addr) || !/href="https:\/\/www\.google\.com\/maps\/dir\/\?api=1&amp;destination=/.test(addr)) {
+      fail(`${path}: address or directions link missing from the server HTML`);
+    }
     const facts = html.indexOf("data-decision-facts");
-    if (facts < 0 || facts > form) fail(`${path}: fees, suitability and first meeting must come before the form`);
+    const factsBlock = /<dl[^>]*data-decision-facts=""[^>]*>([\s\S]*?)<\/dl>/.exec(html)?.[1] || "";
+    const dds = [...factsBlock.matchAll(/<dd\b[^>]*>([^<]{40,})<\/dd>/g)].length;
+    if (facts < 0 || facts > form || dds !== 3) fail(`${path}: fees, suitability and first meeting must come before the form (${dds}/3)`);
   }
   if (/^\/[a-z]{2}\/$/.test(path)) {
     if (!/id="contact-form"[^>]*method="post"|method="post"[^>]*id="contact-form"/.test(body)) {
