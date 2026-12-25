@@ -285,12 +285,12 @@
         "Measurement": {
             "Title": "Comment nous mesurons les visites",
             "Content": [
-                "Nous utilisons Google Analytics 4 (Google Ireland Limited et Google LLC) avec le mode de consentement de Google (Consent Mode). La balise Google se charge à chaque visite. Ce qu'elle peut enregistrer dépend de l'endroit où vous vous trouvez, estimé par Google à partir de votre adresse IP, et de votre choix dans le bandeau cookies. Comme pour toute installation de Google Analytics, chaque mesure inclut l'adresse de la page consultée, avec les paramètres de campagne (par exemple utm_source ou gclid) s'ils figurent dans le lien suivi.",
+                "Nous utilisons Google Analytics 4 (Google Ireland Limited et Google LLC) avec le mode de consentement de Google (Consent Mode). La balise Google ne se charge pas tant que votre refus est enregistré. Ce qu'elle peut enregistrer dépend de l'endroit où vous vous trouvez, estimé par Google à partir de votre adresse IP, et de votre choix dans le bandeau cookies. Comme pour toute installation de Google Analytics, chaque mesure inclut l'adresse de la page consultée, avec les paramètres de campagne (par exemple utm_source ou gclid) s'ils figurent dans le lien suivi.",
                 "Suisse : les cookies de mesure d'audience (_ga, _ga_*) sont utilisés sauf si vous cliquez sur « Refuser ». Les signaux publicitaires (cookies publicitaires, données utilisateur et personnalisation des annonces) restent désactivés tant que vous n'avez pas cliqué sur « Accepter ».",
-                "Union européenne, EEE et Royaume-Uni : aucun cookie de mesure ou publicitaire n'est déposé avant que vous cliquiez sur « Accepter ». En attendant, la balise envoie uniquement des signaux de mesure sans cookie (par exemple une page vue ou un formulaire envoyé), sans identifiant permettant de vous reconnaître d'une visite à l'autre. Google reçoit les données techniques contenues dans toute requête web, comme votre adresse IP et le type de navigateur, et utilise ces signaux pour des statistiques agrégées.",
+                "Union européenne, EEE et Royaume-Uni : aucun cookie de mesure ou publicitaire n'est déposé avant que vous cliquiez sur « Accepter ». Avant votre choix, la balise envoie uniquement des signaux de mesure sans cookie (par exemple une page vue ou un formulaire envoyé), sans identifiant permettant de vous reconnaître d'une visite à l'autre. Google reçoit les données techniques contenues dans toute requête web, comme votre adresse IP et le type de navigateur, et utilise ces signaux pour des statistiques agrégées.",
                 "Autres pays : la mesure d'audience et les signaux publicitaires sont actifs par défaut. Vous pouvez les désactiver avec « Refuser ».",
                 "Nous n'utilisons pas d'autres outils de mesure ou de publicité.",
-                "Votre choix est enregistré dans votre navigateur (cookie et stockage local « cookieConsent », 12 mois). « Refuser » désactive les cookies et signaux de mesure et publicitaires ; la balise n'envoie alors que les signaux sans cookie décrits ci-dessus. Vous pouvez modifier votre choix à tout moment avec le bouton cookies en bas de page."
+                "Votre choix est enregistré dans votre navigateur (cookie et stockage local « cookieConsent », 12 mois). Si vous cliquez sur « Refuser », nous cessons immédiatement tout envoi de données à Google, y compris les signaux sans cookie. Vous pouvez modifier votre choix à tout moment avec le bouton cookies en bas de page."
             ]
         },
         "WhatAreCookies": {
@@ -395,7 +395,7 @@
                 "Description": "Le bandeau cookies propose deux choix :",
                 "Options": [
                     "« Accepter » : les cookies et signaux de mesure et publicitaires sont autorisés.",
-                    "« Refuser » : les cookies et signaux de mesure et publicitaires sont désactivés. Google Analytics n'envoie alors que des signaux sans cookie."
+                    "« Refuser » : les cookies et signaux de mesure et publicitaires sont désactivés. Google Analytics n'envoie plus aucune donnée, même sans cookie."
                 ],
                 "ChangePreferences": "Vous pouvez modifier vos préférences à tout moment en utilisant le bouton de paramètres des cookies qui apparaît sur le site web."
             },

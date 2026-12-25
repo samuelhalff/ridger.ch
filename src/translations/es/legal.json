@@ -285,12 +285,12 @@
         "Measurement": {
             "Title": "Cómo medimos las visitas",
             "Content": [
-                "Usamos Google Analytics 4 (Google Ireland Limited y Google LLC) con el modo de consentimiento de Google (Consent Mode). La etiqueta de Google se carga en cada visita. Lo que puede guardar depende de dónde se encuentre, según la estimación de Google a partir de su dirección IP, y de su elección en el aviso de cookies. Como en cualquier instalación de Google Analytics, cada medición incluye la dirección de la página vista, con los parámetros de campaña (por ejemplo utm_source o gclid) si figuran en el enlace que siguió.",
+                "Usamos Google Analytics 4 (Google Ireland Limited y Google LLC) con el modo de consentimiento de Google (Consent Mode). La etiqueta de Google no se carga mientras su rechazo siga guardado. Lo que puede guardar depende de dónde se encuentre, según la estimación de Google a partir de su dirección IP, y de su elección en el aviso de cookies. Como en cualquier instalación de Google Analytics, cada medición incluye la dirección de la página vista, con los parámetros de campaña (por ejemplo utm_source o gclid) si figuran en el enlace que siguió.",
                 "Suiza: se usan cookies de analítica (_ga, _ga_*) salvo que haga clic en «Rechazar». Las señales publicitarias (cookies publicitarias, datos de usuario para anuncios y personalización de anuncios) permanecen desactivadas hasta que haga clic en «Aceptar».",
-                "Unión Europea, EEE y Reino Unido: no se instala ninguna cookie de analítica ni publicitaria hasta que haga clic en «Aceptar». Mientras tanto, la etiqueta solo envía señales de medición sin cookies (por ejemplo, una página vista o un formulario enviado), sin un identificador que le reconozca de una visita a otra. Google recibe los datos técnicos que contiene cualquier solicitud web, como su dirección IP y el tipo de navegador, y usa estas señales para estadísticas agregadas.",
+                "Unión Europea, EEE y Reino Unido: no se instala ninguna cookie de analítica ni publicitaria hasta que haga clic en «Aceptar». Antes de que decida, la etiqueta solo envía señales de medición sin cookies (por ejemplo, una página vista o un formulario enviado), sin un identificador que le reconozca de una visita a otra. Google recibe los datos técnicos que contiene cualquier solicitud web, como su dirección IP y el tipo de navegador, y usa estas señales para estadísticas agregadas.",
                 "Otros países: la analítica y las señales publicitarias están activas por defecto. Puede desactivarlas con «Rechazar».",
                 "No usamos otras herramientas de analítica ni de publicidad.",
-                "Su elección se guarda en su navegador (cookie y almacenamiento local «cookieConsent», 12 meses). «Rechazar» desactiva las cookies y señales de analítica y publicidad; la etiqueta solo envía entonces las señales sin cookies descritas arriba. Puede cambiar su elección en cualquier momento con el botón de cookies al pie de la página."
+                "Su elección se guarda en su navegador (cookie y almacenamiento local «cookieConsent», 12 meses). Si hace clic en «Rechazar», dejamos de enviar datos a Google de inmediato, incluidas las señales sin cookies. Puede cambiar su elección en cualquier momento con el botón de cookies al pie de la página."
             ]
         },
         "WhatAreCookies": {
@@ -395,7 +395,7 @@
                 "Description": "El aviso de cookies ofrece dos opciones:",
                 "Options": [
                     "«Aceptar»: se permiten las cookies y señales de analítica y publicidad.",
-                    "«Rechazar»: se desactivan las cookies y señales de analítica y publicidad. Google Analytics solo envía entonces señales sin cookies."
+                    "«Rechazar»: se desactivan las cookies y señales de analítica y publicidad. Google Analytics deja de enviar datos, incluso sin cookies."
                 ],
                 "ChangePreferences": "Puede modificar sus preferencias en cualquier momento mediante el botón de configuración de cookies que aparece en el sitio web."
             },

@@ -1,12 +1,11 @@
 import { cookies } from "next/headers";
-
-const CONSENT_KEY = "cookieConsent";
+import { CONSENT_KEY, normaliseStoredConsent } from "./consent-mode";
 
 export async function getConsentFromCookies(): Promise<"accepted" | "declined" | null> {
   try {
     const c = (await cookies()).get(CONSENT_KEY)?.value;
-    if (c === "accepted" || c === "declined") return c;
-    return null;
+    const choice = normaliseStoredConsent(c);
+    return choice === "refused" ? "declined" : choice;
   } catch {
     return null;
   }

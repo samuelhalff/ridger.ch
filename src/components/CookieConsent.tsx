@@ -176,13 +176,13 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   };
   const enableMinimal = () => {
     setConsent("minimal");
+    updateConsentMode("refused");
     setConsentState("minimal");
     try {
       window.dispatchEvent(
         new CustomEvent("cookie-consent-changed", { detail: "minimal" }),
       );
     } catch {}
-    updateConsentMode("refused");
     setTimeout(() => focusWithoutScroll(manageBtnRef.current), 0);
   };
 
@@ -215,10 +215,6 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
           <span className="sr-only">{labels.Manage}</span>
         </button>
       )}
-
-      {/* GA4 itself is loaded for every visitor by the consent bootstrap in
-          app/layout.tsx (Consent Mode v2 with regional defaults). This
-          component only stores the choice and sends consent updates. */}
 
       {/* Banner */}
       {consent === null && (

@@ -16,7 +16,7 @@ export const CONSENT_KEY = "cookieConsent";
 
 /** Values written by current and older banner versions. */
 export type StoredConsent = "accepted" | "minimal" | "declined";
-/** Normalised choice: accepted = all granted, refused = all denied. */
+/** Normalised choice: accepted = all granted, refused = stop Google entirely. */
 export type ConsentChoice = "accepted" | "refused";
 
 export type ConsentModeState = {
@@ -84,7 +84,7 @@ export function readStoredConsentValue(): StoredConsent | null {
   }
   try {
     const match = document.cookie.match(
-      new RegExp(`(?:^|; )${CONSENT_KEY}=([^;]*)`),
+      new RegExp(`(?:^|;\\s*)${CONSENT_KEY}=([^;]*)`),
     );
     cookieValue = match ? match[1] : null;
   } catch {
@@ -116,13 +116,12 @@ export function readConsentChoice(): ConsentChoice | null {
   return normaliseStoredConsent(readStoredConsentValue() ?? pageChoice);
 }
 
-/** Sends a Consent Mode update for all four v2 keys. Never throws. */
+/** A denied Consent Mode update can itself send a ping. Stop the tags instead. */
 export function updateConsentMode(choice: ConsentChoice) {
   try {
     if (typeof window === "undefined") return;
-    const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
-    if (typeof gtag !== "function") return;
-    gtag("consent", "update", consentStateFor(choice === "accepted"));
+    const google = window as { __ridgerGoogleConsent?: (choice: ConsentChoice) => void };
+    google.__ridgerGoogleConsent?.(choice);
   } catch {
     // Analytics must never surface errors to users.
   }
@@ -162,58 +161,132 @@ export function isValidMeasurementId(id: string | undefined | null): id is strin
 }
 
 /**
- * Inline script for the root layout. Runs before any gtag 'js'/'config' or
- * event: regional defaults (most specific region wins, no region = rest of
- * world), then the stored choice as an update, then gtag.js is injected
- * after the load event, in idle time.
+ * Runs before Google can capture the transports. A null id is for GTM-only
+ * deployments, which still need the network and data layer guards.
  */
-export function buildConsentBootstrap(measurementId: string): string {
-  if (!isValidMeasurementId(measurementId)) {
+export function buildConsentBootstrap(measurementId: string | null): string {
+  if (measurementId !== null && !isValidMeasurementId(measurementId)) {
     throw new Error(`Invalid GA4 measurement id: ${measurementId}`);
   }
   const denied = consentStateFor(false);
   const granted = consentStateFor(true);
   const ch = { ...denied, analytics_storage: "granted" as const };
-  const id = JSON.stringify(measurementId);
   const key = JSON.stringify(CONSENT_KEY);
-  return [
-    "(function(){",
-    "window.dataLayer=window.dataLayer||[];",
-    "function gtag(){window.dataLayer.push(arguments);}",
-    "window.gtag=gtag;",
-    `gtag('consent','default',${JSON.stringify({ ...denied, region: EEA_UK_REGIONS })});`,
-    `gtag('consent','default',${JSON.stringify({ ...ch, region: ["CH"] })});`,
-    `gtag('consent','default',${JSON.stringify(granted)});`,
-    "gtag('set','ads_data_redaction',true);",
-    // Same rule as pickStoredConsent: the cookie wins, localStorage only
-    // counts where cookies cannot be stored.
-    "var c=null,l=null,ce=true;",
-    "function ok(v){return v==='accepted'||v==='minimal'||v==='declined';}",
-    `try{l=window.localStorage.getItem(${key});}catch(e){}`,
-    `try{var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);if(m)c=m[1];}catch(e){}`,
-    "try{ce=navigator.cookieEnabled!==false;}catch(e){}",
-    "if(!ok(c)){c=(!ce&&ok(l))?l:null;}",
-    `if(c==='accepted'){gtag('consent','update',${JSON.stringify(granted)});}`,
-    `else if(c==='minimal'||c==='declined'){gtag('consent','update',${JSON.stringify(denied)});}`,
-    "gtag('js',new Date());",
-    `gtag('config',${id});`,
-    // gtag.js is not fetched at first paint. The consent defaults and the
-    // js/config calls above are already queued in dataLayer and are read when
-    // the library arrives. It loads on the first interaction after the load
-    // event, or after 6 s if the visitor does nothing, so landing page,
-    // referrer and UTM are still recorded for short visits. The nonce is read
-    // now, document.currentScript is gone once this script has run.
-    "var cs=document.currentScript,nn=cs&&cs.nonce,done=false;",
-    "function ld(){var s=document.createElement('script');s.async=true;",
-    `s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(${id});`,
-    "if(nn)s.nonce=nn;",
-    "(document.head||document.documentElement).appendChild(s);}",
-    "var ev=['pointerdown','keydown','touchstart','scroll'];",
-    "function go(){if(done)return;done=true;",
-    "for(var i=0;i<ev.length;i++){window.removeEventListener(ev[i],go);}",
-    "if(typeof window.requestIdleCallback==='function'){window.requestIdleCallback(ld,{timeout:1000});}else{window.setTimeout(ld,1);}}",
-    "function arm(){for(var i=0;i<ev.length;i++){window.addEventListener(ev[i],go,{once:true,passive:true});}window.setTimeout(go,6000);}",
-    "if(document.readyState==='complete'){arm();}else{window.addEventListener('load',arm,{once:true});}",
-    "})();",
-  ].join("");
+
+  // The wrappers must also protect references cached before refusal. Report
+  // success for dropped hits to avoid retries or fallback transports. Empty
+  // the queues so a script in flight cannot replay them after refusal.
+  // Keep the storage precedence in sync with pickStoredConsent. The nonce
+  // must be captured now, before document.currentScript goes away.
+  return String.raw`(function(){
+    var id=${JSON.stringify(measurementId)}, nonce=document.currentScript && document.currentScript.nonce;
+    function ok(v){return v==='accepted'||v==='minimal'||v==='declined';}
+    function stored(){
+      var c=null, l=null, ce=true;
+      try{l=window.localStorage.getItem(${key});}catch(e){}
+      try{var m=document.cookie.match(/(?:^|;\s*)${CONSENT_KEY}=([^;]*)/);if(m)c=m[1];}catch(e){}
+      try{ce=navigator.cookieEnabled!==false;}catch(e){}
+      return ok(c)?c:(!ce&&ok(l)?l:null);
+    }
+    function refused(v){return v==='minimal'||v==='declined';}
+
+    var blocked=false, restore=[], configured=false, pending=false, injected=false, loaded=false;
+    function blockRequest(input){
+      if(!blocked) return false;
+      try{
+        var host=new URL(input.url || input,document.baseURI).hostname;
+        return /(^|\.)(google-analytics\.com|googletagmanager\.com|googletagservices\.com|doubleclick\.net|googleadservices\.com|googlesyndication\.com|googleapis\.com|gstatic\.com|google\.(com|[a-z]{2}|(?:com|co)\.[a-z]{2}))\.?$/i.test(host);
+      }catch(e){return false;}
+    }
+    var beacon=navigator.sendBeacon, fetch=window.fetch;
+    if(typeof beacon==='function') navigator.sendBeacon=function(url){
+      if(blockRequest(url)) return true;
+      return beacon.apply(navigator,arguments);
+    };
+    if(typeof fetch==='function') window.fetch=function(input){
+      if(blockRequest(input)) return Promise.resolve(new Response(null,{status:204}));
+      return fetch.apply(window,arguments);
+    };
+
+    function mute(layer){
+      if(!layer) return;
+      var push=layer.push;
+      layer.length=0;
+      function guardedPush(){return blocked?0:push.apply(layer,arguments);}
+      layer.push=guardedPush;
+      restore.push(function(){
+        if(layer.push===guardedPush) layer.push=push;
+      });
+    }
+    function stop(){
+      if(blocked) return;
+      blocked=true;
+      if(id) window['ga-disable-'+id]=true;
+      mute(window.dataLayer);
+      mute(window.gtmDataLayer);
+      if(!loaded) configured=false;
+    }
+    function gtag(){if(!blocked) window.dataLayer.push(arguments);}
+    function start(accepted){
+      if(!id) return;
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=gtag;
+      if(!configured){
+        gtag('consent','default',${JSON.stringify({ ...denied, region: EEA_UK_REGIONS })});
+        gtag('consent','default',${JSON.stringify({ ...ch, region: ["CH"] })});
+        gtag('consent','default',${JSON.stringify(granted)});
+        gtag('set','ads_data_redaction',true);
+      }
+      if(accepted) gtag('consent','update',${JSON.stringify(granted)});
+      if(!configured){
+        gtag('js',new Date());
+        gtag('config',id);
+        configured=true;
+      }
+    }
+
+    var events=['pointerdown','keydown','touchstart','scroll'];
+    function inject(){
+      pending=false;
+      if(blocked||injected) return;
+      if(refused(stored())) return stop();
+      injected=true;
+      var s=document.createElement('script');
+      s.async=true;
+      s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+      if(nonce) s.nonce=nonce;
+      s.onload=function(){loaded=true;};
+      (document.head||document.documentElement).appendChild(s);
+    }
+    function schedule(){
+      if(blocked||pending||injected) return;
+      pending=true;
+      events.forEach(function(event){window.removeEventListener(event,schedule);});
+      if(typeof window.requestIdleCallback==='function') window.requestIdleCallback(inject,{timeout:1000});
+      else window.setTimeout(inject,1);
+    }
+    function arm(){
+      if(blocked) return;
+      events.forEach(function(event){window.addEventListener(event,schedule,{once:true,passive:true});});
+      window.setTimeout(schedule,6000);
+    }
+
+    window.__ridgerGoogleConsent=function(choice){
+      if(choice==='refused') return stop();
+      var resume=blocked;
+      if(resume){
+        blocked=false;
+        if(id) window['ga-disable-'+id]=false;
+        while(restore.length) restore.pop()();
+      }
+      start(true);
+      if(resume&&id) schedule();
+    };
+    var c=stored();
+    if(refused(c)) return stop();
+    if(!id) return;
+    start(c==='accepted');
+    if(document.readyState==='complete') arm();
+    else window.addEventListener('load',arm,{once:true});
+  })();`;
 }
