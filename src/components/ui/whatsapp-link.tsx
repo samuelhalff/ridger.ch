@@ -134,7 +134,9 @@ export default function WhatsAppLink({
 
   if (!isFloatingVisible) return null;
 
+  // Named landmark: the floating button is not "content outside landmarks" (axe region).
   return (
+    <aside aria-label={badgeText}>
     <a
       href={WHATSAPP_URL}
       target="_blank"
@@ -165,5 +167,6 @@ export default function WhatsAppLink({
         {badgeText} - {ctaLabel}
       </span>
     </a>
+    </aside>
   );
 }

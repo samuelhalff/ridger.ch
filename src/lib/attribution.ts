@@ -188,13 +188,43 @@ export function getAttribution(): Attribution | null {
   return current;
 }
 
-/** Fields sent with a lead submission. */
-export function getAttributionPayload(): Attribution {
-  if (current) return current;
-  if (typeof window === "undefined") {
-    return { landingPage: "", referrer: "", utm: emptyUtm(), gclid: "", pages: [] };
-  }
-  return createAttribution(window.location.href, document.referrer);
+/** After "Refuser": drop the in-memory history and the session copy, so a later acceptance starts fresh. */
+export function forgetAttribution() {
+  current = null;
+  if (typeof window === "undefined") return;
+  persist(false);
+}
+
+/** Attribution with every field empty (what a lead carries after "Refuser"). */
+export function emptyAttribution(): Attribution {
+  return { landingPage: "", referrer: "", utm: emptyUtm(), gclid: "", pages: [] };
+}
+
+/**
+ * What a lead may carry. After "Refuser" (consented = false) nothing: no
+ * referrer, no utm (campaign), no gclid, no landing page and no page trail
+ * reach Formspark. Pure, so the rule is unit tested.
+ */
+export function leadAttributionPayload(
+  a: Attribution | null | undefined,
+  consented: boolean,
+): Attribution {
+  if (!consented || !a) return emptyAttribution();
+  return a;
+}
+
+/**
+ * Fields sent with a lead submission. consented = the visitor did not refuse
+ * (readConsentChoice() !== "refused"), read by the caller at submit time.
+ */
+export function getAttributionPayload(consented: boolean): Attribution {
+  if (!consented) return emptyAttribution();
+  if (current) return leadAttributionPayload(current, consented);
+  if (typeof window === "undefined") return emptyAttribution();
+  return leadAttributionPayload(
+    createAttribution(window.location.href, document.referrer),
+    consented,
+  );
 }
 
 /** Current page as origin + pathname (no query string or hash). */

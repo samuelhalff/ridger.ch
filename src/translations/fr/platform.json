@@ -115,7 +115,7 @@
       { "label": "Frais bancaires cumulés", "value": "CHF 41'820" },
       { "label": "Rétrocessions identifiées et restituées", "value": "CHF 12'400" }
     ],
-    "feesTotal": "Transparence totale des frais — CHF 248'900 économisés depuis 2024"
+    "feesTotal": "Transparence des frais : frais explicites et implicites par banque"
   },
   "Faq": {
     "Title": "Questions fréquentes",

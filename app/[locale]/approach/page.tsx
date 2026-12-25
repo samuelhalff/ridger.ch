@@ -48,7 +48,9 @@ export default async function ApproachPage(props: {
       ? "Demander un entretien confidentiel"
       : "Request a confidential consultation");
 
+  // Same trail as the visible breadcrumb: Home > Approach.
   const breadcrumbJsonLd = buildBreadcrumbList([
+    { name: (tNav("Home") as string) || "Home", item: `https://ridger.ch/${locale}/` },
     { name: title, item: canonicalUrl },
   ]);
 
@@ -63,7 +65,7 @@ export default async function ApproachPage(props: {
             </Link>
           </li>
           <li className="flex items-center gap-1">
-            <span className="text-muted-foreground/60">/</span>
+            <span className="text-muted-foreground">/</span>
             <span aria-current="page" className="font-medium text-foreground">
               {(tNav("Approach") as string) || title}
             </span>
@@ -104,7 +106,7 @@ export default async function ApproachPage(props: {
       </div>
 
       {arkNote ? (
-        <p className="mt-16 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground/80">
+        <p className="mt-16 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground">
           {arkNote}{" "}
           <a
             href="https://ark-fid.ch"

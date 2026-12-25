@@ -7,6 +7,7 @@
     "Title": "A new-generation family office",
     "Description": "Ridger brings your wealth into one view, coordinates your advisors and oversees your administration, with Swiss discretion and rigour. We do not manage your assets; we watch over the whole.",
     "CTA": "Request a confidential consultation",
+    "NextStep": "A first confidential, no-obligation conversation, in Geneva or remotely. We reply within one business day.",
     "SecondaryCTA": "Request a confidential consultation",
     "Badge": "Geneva",
     "BadgeTwo": "Digital-first",
@@ -26,7 +27,7 @@
       "Solutions": {
         "Label": "// Discretion",
         "Value": "Swiss",
-        "Sub": "Data hosted in Switzerland, professional secrecy, reply within one business day."
+        "Sub": "Data hosted in Switzerland, strict confidentiality, reply within one business day."
       }
     }
   },
@@ -43,7 +44,7 @@
       "Description": "Your documents and data are hosted in Switzerland, shared only with the people you designate."
     },
     "Secrecy": {
-      "Title": "Professional secrecy",
+      "Title": "Strict confidentiality",
       "Description": "Confidentiality is at the heart of our work, at every exchange and every step."
     },
     "Response": {
@@ -73,7 +74,7 @@
     "Eyebrow": "Why Ridger",
     "Title": "An independent view of your wealth",
     "Content": [
-      "Ridger is a digital-first multi-family office based in Geneva. We support families in consolidating, monitoring and coordinating their wealth, without ever managing their assets in place of their banks and managers.",
+      "Ridger is a Geneva multi-family office that coordinates, consolidates and reports for families and their structures, without managing assets or giving investment advice.",
       "Our independence is the condition for an objective view. We have no product to place and no transaction to prompt; our only mission is to give you a clear picture and coordinate your advisors.",
       "We begin with an audit of your existing setup, then put in place consolidated reporting and a rhythm of oversight suited to your priorities. You keep control of decisions; we prepare and follow up on them.",
       "Confidentiality and discretion guide everything we do. Your data is hosted in Switzerland and shared only with the people you designate."

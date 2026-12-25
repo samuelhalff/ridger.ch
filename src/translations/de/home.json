@@ -7,6 +7,7 @@
     "Title": "Ein Family Office neuer Generation",
     "Description": "Ridger vereint Ihr Vermögen in einer einzigen Übersicht, koordiniert Ihre Berater und überwacht Ihre Administration — mit schweizerischer Diskretion und Sorgfalt. Wir verwalten Ihre Vermögenswerte nicht; wir wachen über das Ganze.",
     "CTA": "Vertrauliches Gespräch anfragen",
+    "NextStep": "Ein erstes vertrauliches und unverbindliches Gespräch, in Genf oder aus der Ferne. Antwort innerhalb eines Werktags.",
     "SecondaryCTA": "Vertrauliches Gespräch anfragen",
     "Badge": "Genf",
     "BadgeTwo": "Digital First",
@@ -26,7 +27,7 @@
       "Solutions": {
         "Label": "// Diskretion",
         "Value": "Schweiz",
-        "Sub": "Daten in der Schweiz gehostet, Berufsgeheimnis, Antwort innerhalb eines Werktags."
+        "Sub": "Daten in der Schweiz gehostet, strikte Vertraulichkeit, Antwort innerhalb eines Werktags."
       }
     }
   },
@@ -43,7 +44,7 @@
       "Description": "Ihre Dokumente und Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
     },
     "Secrecy": {
-      "Title": "Berufsgeheimnis",
+      "Title": "Strikte Vertraulichkeit",
       "Description": "Vertraulichkeit steht im Zentrum unserer Tätigkeit, bei jedem Austausch und in jedem Schritt."
     },
     "Response": {
@@ -73,7 +74,7 @@
     "Eyebrow": "Warum Ridger",
     "Title": "Ein unabhängiger Blick auf Ihr Vermögen",
     "Content": [
-      "Ridger ist ein digitales Multi Family Office mit Sitz in Genf. Wir begleiten Familien bei der Konsolidierung, Überwachung und Koordination ihres Vermögens, ohne jemals ihre Vermögenswerte anstelle ihrer Banken und Vermögensverwalter zu verwalten.",
+      "Ridger ist ein Genfer Multi Family Office, das für Familien und ihre Strukturen koordiniert, konsolidiert und berichtet, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen.",
       "Unsere Unabhängigkeit ist die Voraussetzung für einen objektiven Blick. Wir haben kein Produkt zu platzieren und keine Transaktion herbeizuführen; unsere einzige Aufgabe ist es, Ihnen eine klare Übersicht zu verschaffen und Ihre Berater zu koordinieren.",
       "Wir beginnen mit einer Bestandsaufnahme Ihrer bestehenden Organisation und richten anschliessend ein konsolidiertes Reporting sowie einen auf Ihre Prioritäten abgestimmten Überwachungsrhythmus ein. Sie behalten die Kontrolle über die Entscheidungen; wir sorgen für deren Vorbereitung und Nachverfolgung.",
       "Vertraulichkeit und Diskretion leiten jede unserer Handlungen. Ihre Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."

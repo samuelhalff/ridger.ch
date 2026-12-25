@@ -36,6 +36,7 @@ module.exports = {
         muted: {
           DEFAULT: "oklch(var(--muted) / <alpha-value>)",
           foreground: "oklch(var(--muted-foreground) / <alpha-value>)",
+          inverse: "oklch(var(--muted-inverse) / <alpha-value>)",
         },
         accent: {
           DEFAULT: "oklch(var(--accent) / <alpha-value>)",

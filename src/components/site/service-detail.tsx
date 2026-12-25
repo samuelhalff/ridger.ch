@@ -38,6 +38,7 @@ const ServiceDetail = async ({
   const currentLocale = (locale as Locale) || ("fr" as Locale);
   const t = await getTranslations(currentLocale, namespace);
   const tNav = await getTranslations(currentLocale, "navbar");
+  const tHome = await getTranslations(currentLocale, "home");
   const localePrefix = `/${currentLocale}`;
   const baseUrl = "https://ridger.ch";
   const canonicalUrl = `${baseUrl}/${currentLocale}${localizePath(
@@ -143,7 +144,7 @@ const ServiceDetail = async ({
                   </Link>
                 </li>
                 <li className="flex items-center gap-1">
-                  <span className="text-muted-foreground/60">/</span>
+                  <span className="text-muted-foreground">/</span>
                   <Link
                     href={`${localePrefix}/services/`}
                     className="hover:underline"
@@ -178,6 +179,10 @@ const ServiceDetail = async ({
                   <span>{cta}</span>
                 </Button>
               </TrackedLink>
+              {/* Next step next to the first button (same facts as the contact FAQ). */}
+              <p data-next-step="" className="mt-4 max-w-[52ch] text-sm leading-6 text-muted-foreground">
+                {tHome("Hero.NextStep") as string}
+              </p>
             </div>
           </div>
           <div className="relative min-h-[320px] w-full overflow-hidden rounded-[28px] bg-muted/30 shadow-sm sm:min-h-[420px] lg:min-h-[520px]">
@@ -297,7 +302,7 @@ const ServiceDetail = async ({
           ) : null}
 
           {perimeter ? (
-            <p className="mt-14 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground/80">
+            <p className="mt-14 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground">
               {perimeter}
             </p>
           ) : null}

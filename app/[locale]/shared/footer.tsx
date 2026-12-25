@@ -164,7 +164,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               channel="email"
               placement="footer"
               href="mailto:contact@ridger.ch"
-              className="text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
               itemProp="email"
             >
               contact@ridger.ch
@@ -175,7 +175,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               channel="phone"
               placement="footer"
               href="tel:+41225125050"
-              className="text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
               itemProp="telephone"
               aria-label="Call Ridger at +41 22 512 50 50"
             >
@@ -189,7 +189,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="inline-flex items-center gap-2 text-[#9f4724] hover:underline dark:text-[#f2b294]"
               aria-label={tContact("WhatsApp.Open") as string}
             >
               <WhatsAppIcon className="size-4 text-[#1f9d55]" />
@@ -201,7 +201,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               href="https://www.google.com/maps/search/?api=1&query=26+Boulevard+Georges-Favon%2C+1204+Gen%C3%A8ve%2C+Suisse"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#b6542b] hover:underline dark:text-[#f2b294]"
+              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
             >
               Google Maps
             </a>

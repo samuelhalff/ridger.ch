@@ -71,11 +71,11 @@ export default function ServicesMobile({
     <li>
       {/* Native disclosure: keyboard and screen-reader accessible; links stay in the DOM when closed. */}
       <details className="group border-b" open={inServices}>
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-2 py-3 text-md font-bold transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-2 py-3 text-md font-bold transition-colors hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
           <span>{label || "Services"}</span>
           <span
             aria-hidden
-            className="text-xl font-normal leading-none text-accent transition-transform duration-200 group-open:rotate-45"
+            className="text-xl font-normal leading-none text-brand-hover transition-transform duration-200 group-open:rotate-45"
           >
             +
           </span>
@@ -89,7 +89,7 @@ export default function ServicesMobile({
                 onClick={onLinkClick}
                 locale={locale}
                 aria-current={isCurrent(service.href) ? "page" : undefined}
-                className="flex min-h-11 items-center px-4 py-2 text-md transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:font-medium aria-[current=page]:text-accent"
+                className="flex min-h-11 items-center px-4 py-2 text-md transition-colors hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:font-medium aria-[current=page]:text-brand-hover"
               >
                 {service.title}
               </Link>
@@ -102,7 +102,7 @@ export default function ServicesMobile({
               onClick={onLinkClick}
               locale={locale}
               aria-current={isCurrent(hubHref) ? "page" : undefined}
-              className="flex min-h-11 items-center px-4 py-2 text-sm font-medium text-accent underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:underline"
+              className="flex min-h-11 items-center px-4 py-2 text-sm font-medium text-brand-hover underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:underline"
             >
               {allLabel || "All services"}
             </Link>

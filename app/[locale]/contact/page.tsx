@@ -155,6 +155,7 @@ export default async function ContactPage(
       submit: (t("Form.Submit") as string) || "Submit",
       sending: (t("Form.Sending") as string) || "Sending...",
       attributionNotice: t("Form.AttributionNotice") as string,
+      privacyLink: t("Form.PrivacyLink") as string,
     },
     placeholders: {
       name: (t("Form.Placeholders.Name") as string) || "Your name",
@@ -212,7 +213,7 @@ export default async function ContactPage(
             </a>
           </li>
           <li className="flex items-center gap-1">
-            <span className="text-muted-foreground/60">/</span>
+            <span className="text-muted-foreground">/</span>
             <span aria-current="page" className="font-medium text-foreground">
               {strings.title}
             </span>
@@ -234,23 +235,10 @@ export default async function ContactPage(
           </p>
         ) : null}
       </Reveal>
+      {/* Mobile: direct channels (booking, WhatsApp, phone) come before the form; desktop: right column. */}
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
-        <div className="min-w-0">
-          <ContactForm
-            showTitle={true}
-            showSubtitle={false}
-            strings={{
-              ...strings,
-              title: strings.orContactUs,
-            }}
-            locale={locale}
-            redirectPath={`${localePrefix}/`}
-            cardClassName="rounded-[24px] bg-card shadow-sm"
-          />
-        </div>
-
-        <Reveal className="space-y-4" delay={0.1}>
-          <div className="grid gap-3">
+        <Reveal className="lg:col-start-2 lg:row-start-1" delay={0.1}>
+          <div className="grid gap-3" data-contact-channels="">
             <ActionCard
               href={BOOKING_URL}
               external
@@ -290,6 +278,22 @@ export default async function ContactPage(
               }
             />
           </div>
+        </Reveal>
+        <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <ContactForm
+            showTitle={true}
+            showSubtitle={false}
+            strings={{
+              ...strings,
+              title: strings.orContactUs,
+            }}
+            locale={locale}
+           
+            cardClassName="rounded-[24px] bg-card shadow-sm"
+          />
+        </div>
+
+        <div className="lg:col-start-2 lg:row-start-2">
           <Defer
             rootMargin="200px"
             idle={200}
@@ -307,7 +311,7 @@ export default async function ContactPage(
               }}
             />
           </Defer>
-        </Reveal>
+        </div>
       </section>
       <PageFaq locale={locale} ns="contact" nonce={nonce} />
     </div>

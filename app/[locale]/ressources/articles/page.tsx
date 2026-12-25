@@ -110,7 +110,7 @@ export default async function ArticlesIndex(
   ]);
 
   return (
-    <main className="max-w-[var(--breakpoint-xl)] mx-auto px-6 py-10">
+    <div className="max-w-[var(--breakpoint-xl)] mx-auto px-6 py-10">
       <script
         type="application/ld+json"
         nonce={nonce}
@@ -128,7 +128,7 @@ export default async function ArticlesIndex(
               </a>
             </li>
             <li className="flex items-center gap-1">
-              <span className="text-muted-foreground/60">/</span>
+              <span className="text-muted-foreground">/</span>
               <a
                 href={`${localePrefix}/ressources/`}
                 className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm"
@@ -137,7 +137,7 @@ export default async function ArticlesIndex(
               </a>
             </li>
             <li className="flex items-center gap-1">
-              <span className="text-muted-foreground/60">/</span>
+              <span className="text-muted-foreground">/</span>
               <span aria-current="page" className="font-medium text-foreground">
                 {ressources.ArticlesTitle || "Articles"}
               </span>
@@ -156,7 +156,7 @@ export default async function ArticlesIndex(
         loadMoreLabel={ressources.LoadMoreArticles || "Load more articles"}
         showAllLabel={ressources.ShowAllArticles || "Show all"}
       />
-    </main>
+    </div>
   );
 }
 

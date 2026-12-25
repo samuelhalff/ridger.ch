@@ -28,8 +28,8 @@ const actionIconClasses: Record<ActionCardVariant, string> = {
 };
 
 const actionDescriptionClasses: Record<ActionCardVariant, string> = {
-  contrast: "text-background/75 dark:text-foreground/75",
-  warm: "text-foreground/80",
+  contrast: "text-muted-inverse",
+  warm: "text-muted-foreground",
   plain: "text-muted-foreground",
   whatsapp: "text-[#315c44] dark:text-[#bde7cc]",
 };
@@ -146,8 +146,8 @@ const bannerClasses: Record<CtaBannerVariant, string> = {
 };
 
 const bannerDescriptionClasses: Record<CtaBannerVariant, string> = {
-  contrast: "text-muted-foreground dark:text-foreground/78",
-  warm: "text-foreground/80",
+  contrast: "text-muted-foreground dark:text-muted-foreground",
+  warm: "text-muted-foreground",
 };
 
 const bannerEyebrowClasses: Record<CtaBannerVariant, string> = {

@@ -70,16 +70,6 @@ interface RessourcesData {
   };
 }
 
-function stripMarkdown(input: string) {
-  return input
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/[*_#>~-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 async function loadRessources(locale: Locale): Promise<RessourcesData> {
   try {
     const data = loadRessourcesData(locale) as Partial<RessourcesData> & {
@@ -195,10 +185,9 @@ export default async function RessourcesPage(
       ),
     }))
     .filter((category) => category.articles.length > 0);
-  const faqItems = ressources.FAQ?.Items || [];
 
   return (
-    <main className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8">
+    <div className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8">
       <script
         type="application/ld+json"
         nonce={nonce}
@@ -223,26 +212,7 @@ export default async function RessourcesPage(
           }),
         }}
       />
-      {faqItems.length > 0 && (
-        <script
-          type="application/ld+json"
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
-                "@type": "Question",
-                name: stripMarkdown(item.q),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: stripMarkdown(item.a),
-                },
-              })),
-            }),
-          }}
-        />
-      )}
+      {/* FAQPage JSON-LD: emitted once, by FAQSection, next to the visible questions. */}
       <nav aria-label="Breadcrumb" className="mt-8 mb-8">
         <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
           <li>
@@ -254,7 +224,7 @@ export default async function RessourcesPage(
             </a>
           </li>
           <li className="flex items-center gap-1">
-            <span className="text-muted-foreground/60">/</span>
+            <span className="text-muted-foreground">/</span>
             <span aria-current="page" className="font-medium text-foreground">
               {resourcesLabel}
             </span>
@@ -375,7 +345,7 @@ export default async function RessourcesPage(
         }
         placement="ressources_index"
       />
-    </main>
+    </div>
   );
 }
 

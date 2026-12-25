@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   recordAttributionPage,
   syncAttributionStorage,
+  forgetAttribution,
 } from "@/src/lib/attribution";
 import { readConsentChoice } from "@/src/lib/consent-mode";
 
@@ -17,12 +18,16 @@ export default function AttributionTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // After "Refuser" nothing is recorded, not even in memory.
+    if (readConsentChoice() === "refused") return forgetAttribution();
     recordAttributionPage(pathname || "/", readConsentChoice() === "accepted");
   }, [pathname]);
 
   useEffect(() => {
-    const onChange = () =>
+    const onChange = () => {
+      if (readConsentChoice() === "refused") return forgetAttribution();
       syncAttributionStorage(readConsentChoice() === "accepted");
+    };
     window.addEventListener("cookie-consent-changed", onChange);
     return () => window.removeEventListener("cookie-consent-changed", onChange);
   }, []);

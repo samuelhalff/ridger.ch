@@ -16,6 +16,8 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
+import { buildInternalUrl } from "@/src/lib/paths";
+import type { Locale } from "@/src/lib/i18n-locales";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import { cn } from "@/src/lib/utils";
 import { trackEvent } from "@/src/lib/analytics";
@@ -37,7 +39,7 @@ const MobileMenuToggleIcon = ({
 );
 
 const rowClass =
-  "flex min-h-11 items-center border-b px-2 py-3 text-md font-bold transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-accent";
+  "flex min-h-11 items-center border-b px-2 py-3 text-md font-bold transition-colors hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-brand-hover";
 
 const MobileMenu = ({
   locale,
@@ -52,6 +54,8 @@ const MobileMenu = ({
     setOpen(false);
   };
   const localePrefix = locale ? `/${locale}` : "/fr";
+  // Localized slug (/fr/approche/), the canonical URL: never the English route directory.
+  const approachHref = buildInternalUrl("/approach", (locale || "fr") as Locale);
   const pathname = normalizePath(usePathname() || "");
   const isCurrent = (href: string) => normalizePath(href) === pathname;
 
@@ -111,7 +115,7 @@ const MobileMenu = ({
             <Button
               type="button"
               variant="ghost"
-              className="ml-2 p-2 text-primary transition-colors hover:text-primary/90"
+              className="ml-2 p-2 text-primary transition-colors hover:text-primary"
               aria-label="Close menu"
             >
               <MobileMenuToggleIcon open className="scale-90" />
@@ -149,11 +153,11 @@ const MobileMenu = ({
               />
               <li>
                 <Link
-                  href={`${localePrefix}/approach/`}
+                  href={approachHref}
                   onClick={handleLinkClick}
                   prefetch={false}
                   locale={locale}
-                  aria-current={isCurrent(`${localePrefix}/approach/`) ? "page" : undefined}
+                  aria-current={isCurrent(approachHref) ? "page" : undefined}
                   className={rowClass}
                 >
                   {navData.labels.approach}
@@ -193,7 +197,7 @@ const MobileMenu = ({
                 prefetch={false}
                 locale={locale}
                 aria-current={isCurrent(`${localePrefix}/contact/`) ? "page" : undefined}
-                className="flex min-h-11 items-center px-2 py-2 text-md font-bold text-accent transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-h-11 items-center px-2 py-2 text-md font-bold text-brand-hover transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {navData.labels.contact}
               </TrackedLink>

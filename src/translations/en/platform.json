@@ -115,7 +115,7 @@
       { "label": "Cumulative bank fees", "value": "CHF 41'820" },
       { "label": "Retrocessions identified and returned", "value": "CHF 12'400" }
     ],
-    "feesTotal": "Full fee transparency — CHF 248'900 saved since 2024"
+    "feesTotal": "Fee transparency: explicit and implicit fees per bank"
   },
   "Faq": {
     "Title": "Frequently asked questions",

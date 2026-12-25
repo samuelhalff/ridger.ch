@@ -115,7 +115,7 @@
       { "label": "Gastos bancarios acumulados", "value": "CHF 41'820" },
       { "label": "Retrocesiones identificadas y restituidas", "value": "CHF 12'400" }
     ],
-    "feesTotal": "Transparencia total de comisiones — CHF 248'900 ahorrados desde 2024"
+    "feesTotal": "Transparencia de comisiones: costes explícitos e implícitos por banco"
   },
   "Faq": {
     "Title": "Preguntas frecuentes",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { buildInternalUrl } from "@/src/lib/paths";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { tidyTitle } from "@/src/lib/typography";
+import { bentoSpans } from "@/src/lib/bento";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
 import { ArrowUpRight as ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
@@ -11,7 +12,7 @@ interface ServicesProps {
   showSubtitle?: boolean;
   showHeading?: boolean; // controls rendering of the internal heading block
   locale?: string;
-  /** Also list the extended services (services hub); the home bento keeps the core seven. */
+  /** Also list the extended services (services hub); the home bento keeps the core services. */
   includeExtended?: boolean;
 }
 
@@ -24,7 +25,12 @@ const Services = async ({
   const currentLocale = (locale || "fr") as Locale;
   const tHome = await getTranslations(currentLocale, "home");
   const tItems = await getTranslations(currentLocale, "servicesItems");
+  const tNav = await getTranslations(currentLocale, "navbar");
+  // Without the section heading (services hub, right under the h1) cards are h2.
+  const CardHeading = showHeading ? "h3" : "h2";
   const coreServices = services.filter((service) => !service.extended);
+  // No empty column on large screens, whatever the number of core services.
+  const coreSpans = bentoSpans(coreServices.length);
   const extendedServices = includeExtended
     ? services.filter((service) => service.extended)
     : [];
@@ -60,7 +66,6 @@ const Services = async ({
           locale={locale}
           data-service-card
           className={`relative flex h-full min-h-[220px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:p-6 ${surfaceClass} ${hoverClass}`}
-          aria-labelledby={headingId}
         >
           <span className="flex items-start justify-between gap-4">
             <span
@@ -85,7 +90,7 @@ const Services = async ({
             </span>
           </span>
           <div className="mt-8 sm:mt-10">
-            <h3
+            <CardHeading
               id={headingId}
               className={`text-balance font-semibold leading-[1.08] tracking-tight ${
                 isHero
@@ -94,12 +99,12 @@ const Services = async ({
               }`}
             >
               {tItems(service.titleKey)}
-            </h3>
+            </CardHeading>
             <p
               className={`mt-4 line-clamp-3 max-w-[42ch] text-sm leading-6 transition-colors duration-200 ${
                 isHero
-                  ? "text-white/75 dark:text-foreground/80"
-                  : "text-foreground/80"
+                  ? "text-muted-inverse"
+                  : "text-muted-foreground"
               }`}
             >
               {description}
@@ -133,12 +138,7 @@ const Services = async ({
         )}
         <div className="mt-8 grid w-full grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(180px,auto)]">
           {coreServices.map((service, index) =>
-            renderCard(
-              service,
-              index,
-              index === 0,
-              index === 0 ? "lg:col-span-3 lg:row-span-2" : "lg:col-span-2",
-            ),
+            renderCard(service, index, index === 0, coreSpans[index] ?? ""),
           )}
         </div>
         {extendedServices.length > 0 ? (
@@ -147,6 +147,17 @@ const Services = async ({
               renderCard(service, coreServices.length + index, false, ""),
             )}
           </div>
+        ) : null}
+        {showHeading ? (
+          <p className="mt-8">
+            <Link
+              href={buildInternalUrl("/services", currentLocale)}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 hover:text-brand-hover"
+            >
+              {tNav("AllServices") as string}
+              <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+            </Link>
+          </p>
         ) : null}
       </div>
     </section>

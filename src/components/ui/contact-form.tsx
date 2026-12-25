@@ -4,6 +4,9 @@ import { FC, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/src/lib/utils";
 import { getGaClientId, trackEvent } from "@/src/lib/analytics";
 import { currentPageUrl, getAttributionPayload } from "@/src/lib/attribution";
+import { readConsentChoice } from "@/src/lib/consent-mode";
+import { useHydrated } from "@/src/lib/use-hydrated";
+import { HydrationPending } from "@/src/components/ui/hydration-pending";
 import { Card, CardContent } from "@/src/components/ui/card";
 import {
   Form,
@@ -21,7 +24,7 @@ import { Button } from "@/src/components/ui/button";
 import { Checkbox } from "@/src/components/ui/checkbox";
 import { Textarea } from "@/src/components/ui/textarea";
 import { toast, Toaster } from "sonner";
-import { useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import React from "react";
 import { CaretDown as ChevronDownIcon, CircleNotch } from "@phosphor-icons/react";
 
@@ -171,6 +174,8 @@ interface ContactFormProps {
       sending: string;
       /** One-line notice about the attribution sent with the message. */
       attributionNotice?: string;
+      /** Text of the link to the privacy policy, under the consent box. */
+      privacyLink?: string;
     };
     placeholders: {
       name: string;
@@ -197,7 +202,6 @@ interface ContactFormProps {
     serviceInterests?: Array<{ label: string; value: string }>;
   };
   locale?: string;
-  redirectPath?: string; // locale-aware redirect after success
   /** Additional classes merged into the inner Card element */
   cardClassName?: string;
   /** Hidden form type sent with the lead (e.g. "introducer" on /advisers/). */
@@ -209,12 +213,31 @@ const ContactForm: FC<ContactFormProps> = ({
   showSubtitle = true,
   strings,
   locale,
-  redirectPath = "/",
   cardClassName,
   formType = "consultation",
 }) => {
-  const router = useRouter();
+  const hydrated = useHydrated();
+  const params = useParams();
+  const pageLocale = (typeof params?.locale === "string" ? params.locale : locale) || "fr";
+  const privacyHref = `/${pageLocale}/legal/privacy/`;
+  // After "Refuser" no attribution is sent, so its notice is not shown either.
+  const [refused, setRefused] = React.useState(false);
+  useEffect(() => {
+    const sync = () => setRefused(readConsentChoice() === "refused");
+    sync();
+    window.addEventListener("cookie-consent-changed", sync);
+    return () => window.removeEventListener("cookie-consent-changed", sync);
+  }, []);
   const [sending, setSending] = React.useState(false);
+  // Durable confirmation, shown only after the server confirmed the lead store accepted it.
+  const [sent, setSent] = React.useState(false);
+  const confirmationRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (sent) {
+      confirmationRef.current?.focus({ preventScroll: true });
+      confirmationRef.current?.scrollIntoView({ block: "center" });
+    }
+  }, [sent]);
   const [subjectOpen, setSubjectOpen] = React.useState(false);
   const [openSelect, setOpenSelect] = React.useState<string | null>(null);
   const eventLocale = locale || "";
@@ -246,11 +269,10 @@ const ContactForm: FC<ContactFormProps> = ({
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setSending(true);
     let errorType = "network";
-    const goHome = () => {
-      router.push(redirectPath);
-    };
     try {
-      const attribution = getAttributionPayload();
+      // After "Refuser": no attribution, no GA client id (getGaClientId reads the same choice).
+      const consented = readConsentChoice() !== "refused";
+      const attribution = getAttributionPayload(consented);
       const res = await fetch("/api/contact/", {
         method: "POST",
         headers: {
@@ -271,6 +293,12 @@ const ContactForm: FC<ContactFormProps> = ({
         errorType = res.status >= 500 ? "http_5xx" : "http_4xx";
         throw new Error("Network response was not ok");
       }
+      // Success only when the API confirms the lead store accepted the request.
+      const body = (await res.json().catch(() => null)) as { ok?: unknown } | null;
+      if (!body || body.ok !== true) {
+        errorType = "unconfirmed";
+        throw new Error("Lead not confirmed");
+      }
       const eventParams = {
         form_id: "consultation",
       form_type: formType,
@@ -282,12 +310,7 @@ const ContactForm: FC<ContactFormProps> = ({
       trackEvent("consultation_form_submit_success", eventParams);
       trackEvent("generate_lead", { method: "consultation_form", ...eventParams });
       form.reset(defaultValues);
-      toast.success(strings.toasts.success, {
-        action: { label: "Close", onClick: () => toast.dismiss },
-        duration: 5000,
-        onAutoClose: goHome,
-        onDismiss: goHome,
-      });
+      setSent(true);
     } catch (e) {
       trackEvent("consultation_form_error", {
         form_id: "consultation",
@@ -326,13 +349,25 @@ const ContactForm: FC<ContactFormProps> = ({
               expand={true}
               richColors
             />
+            {sent ? (
+              <div
+                ref={confirmationRef}
+                tabIndex={-1}
+                role="status"
+                data-lead-confirmed=""
+                className="rounded-md border border-border bg-surface-warm p-6 text-base text-foreground focus:outline-none"
+              >
+                {strings.toasts.success}
+              </div>
+            ) : (
             <Form {...form}>
               <form
                 className="flex flex-col gap-6"
                 id="contact-form"
+                method="post"
                 onSubmit={form.handleSubmit(onSubmit)}
                 onFocusCapture={handleFormFocus}
-                aria-busy={sending}
+                aria-busy={sending || !hydrated || undefined}
               >
                 <div className="flex flex-col md:flex-row justify-between gap-4">
                   <FormField
@@ -349,8 +384,11 @@ const ContactForm: FC<ContactFormProps> = ({
                             {...field}
                             type="text"
                             autoComplete="name"
+                            aria-required="true"
                             placeholder={strings.placeholders.name}
                             disabled={sending}
+                            readOnly={!hydrated}
+                            aria-busy={!hydrated || undefined}
                           />
                         </FormControl>
                         <FormMessage className="place-self-start text-primary-red m-1!" />
@@ -373,6 +411,8 @@ const ContactForm: FC<ContactFormProps> = ({
                           autoComplete="organization"
                           placeholder={strings.placeholders.companyName}
                           disabled={sending}
+                          readOnly={!hydrated}
+                          aria-busy={!hydrated || undefined}
                         />
                       </FormControl>
                       <FormMessage className="place-self-start text-primary-red m-1!" />
@@ -394,6 +434,8 @@ const ContactForm: FC<ContactFormProps> = ({
                           autoComplete="tel"
                           placeholder={strings.placeholders.phone}
                           disabled={sending}
+                          readOnly={!hydrated}
+                          aria-busy={!hydrated || undefined}
                         />
                       </FormControl>
                       <FormMessage className="place-self-start text-primary-red m-1!" />
@@ -446,7 +488,8 @@ const ContactForm: FC<ContactFormProps> = ({
                               <div className="relative">
                                 <button
                                   type="button"
-                                  disabled={sending}
+                                  disabled={sending || !hydrated}
+                                  aria-busy={!hydrated || undefined}
                                   aria-haspopup="listbox"
                                   aria-expanded={isOpen}
                                   className="flex h-10 w-full items-center justify-between rounded-md bg-surface-warm px-3 py-2 text-left text-sm text-foreground shadow-[inset_0_0_0_1px_rgba(20,16,14,0.06),0_1px_2px_rgba(20,16,14,0.04)] transition-[background-color,box-shadow] hover:bg-surface-warm/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 dark:bg-card dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.22)]"
@@ -526,7 +569,8 @@ const ContactForm: FC<ContactFormProps> = ({
                             <div className="relative">
                               <button
                                 type="button"
-                                disabled={sending}
+                                disabled={sending || !hydrated}
+                                aria-busy={!hydrated || undefined}
                                 aria-haspopup="listbox"
                                 aria-expanded={subjectOpen}
                                 className="flex h-10 w-full items-center justify-between rounded-md bg-surface-warm px-3 py-2 text-left text-sm text-foreground shadow-[inset_0_0_0_1px_rgba(20,16,14,0.06),0_1px_2px_rgba(20,16,14,0.04)] transition-[background-color,box-shadow] hover:bg-surface-warm/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 dark:bg-card dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.22)]"
@@ -594,8 +638,11 @@ const ContactForm: FC<ContactFormProps> = ({
                           {...field}
                           type="email"
                           autoComplete="email"
+                          aria-required="true"
                           placeholder={strings.placeholders.email}
                           disabled={sending}
+                          readOnly={!hydrated}
+                          aria-busy={!hydrated || undefined}
                         />
                       </FormControl>
                       <FormMessage className="place-self-start text-primary-red m-1!" />
@@ -615,8 +662,11 @@ const ContactForm: FC<ContactFormProps> = ({
                         <Textarea
                           {...field}
                           rows={8}
+                          aria-required="true"
                           placeholder={strings.placeholders.message}
                           disabled={sending}
+                          readOnly={!hydrated}
+                          aria-busy={!hydrated || undefined}
                         />
                       </FormControl>
                       <FormMessage className="place-self-start text-primary-red m-1!" />
@@ -633,7 +683,9 @@ const ContactForm: FC<ContactFormProps> = ({
                           <Checkbox
                             checked={field.value}
                             onCheckedChange={field.onChange}
-                            disabled={sending}
+                            aria-required="true"
+                            disabled={sending || !hydrated}
+                            aria-busy={!hydrated || undefined}
                             className="h-4 w-4 rounded-sm bg-background text-brand-hover focus-visible:ring-2 focus-visible:ring-brand dark:bg-muted"
                           />
                         </FormControl>
@@ -646,17 +698,25 @@ const ContactForm: FC<ContactFormProps> = ({
                     </FormItem>
                   )}
                 />
-                {strings.labels.attributionNotice ? (
+                {/* Attribution notice only when attribution is actually sent (not after "Refuser"). */}
+                {strings.labels.attributionNotice && !refused ? (
+                  <p className="text-xs text-muted-foreground">{strings.labels.attributionNotice}</p>
+                ) : null}
+                {strings.labels.privacyLink ? (
                   <p className="text-xs text-muted-foreground">
-                    {strings.labels.attributionNotice}
+                    <a href={privacyHref} className="underline underline-offset-2 hover:text-foreground">
+                      {strings.labels.privacyLink}
+                    </a>
                   </p>
                 ) : null}
                 <Button
                   type="submit"
                   name="submit"
-                  disabled={sending}
+                  disabled={sending || !hydrated}
+                  aria-busy={sending || !hydrated || undefined}
                   style={{ cursor: "pointer" }}
                 >
+                  <HydrationPending hydrated={hydrated} />
                   {sending ? (
                     <span className="inline-flex items-center gap-2">
                       <CircleNotch className="size-4 animate-spin" aria-hidden />
@@ -669,6 +729,7 @@ const ContactForm: FC<ContactFormProps> = ({
               </form>
               <div ref={turnstileRef} className="min-h-0" aria-hidden="true" />
             </Form>
+            )}
           </CardContent>
         </Card>
       </div>

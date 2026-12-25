@@ -8,7 +8,6 @@ import { buildBreadcrumbList } from "@/src/lib/structuredData";
 import { FaqSection } from "@/src/components/site/page-faq";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { generateMetadataForPage } from "@/src/lib/metadata";
-import Defer from "@/src/components/Defer";
 
 export const revalidate = false; // fully static; updates on redeploy
 
@@ -76,9 +75,11 @@ export default async function ServicesPage(
   // BreadcrumbList for /services with absolute URL
   const baseUrl = "https://ridger.ch";
   const localePrefix = locale ? `/${locale}` : "/fr";
+  // Same trail as the visible breadcrumb: Home > Services.
   const breadcrumbJsonLd = buildBreadcrumbList([
+    { name: (tNav("Home") as string) || "Home", item: `${baseUrl}${localePrefix}/` },
     {
-      name: (tHome("Services.Title") as string) || "Services",
+      name: (tNav("Services") as string) || "Services",
       item: `${baseUrl}${localePrefix}/services/`,
     },
   ]);
@@ -98,6 +99,7 @@ export default async function ServicesPage(
       submit: (t("Form.Submit") as string) || "Submit",
       sending: (t("Form.Sending") as string) || "Sending...",
       attributionNotice: t("Form.AttributionNotice") as string,
+      privacyLink: t("Form.PrivacyLink") as string,
     },
     placeholders: {
       name: (t("Form.Placeholders.Name") as string) || "Your name",
@@ -122,13 +124,12 @@ export default async function ServicesPage(
   } as const;
 
   return (
-    <main
+    <div
       className="mx-auto w-full max-w-[1240px] px-5 pb-12 pt-10 sm:px-8 md:pt-14"
-      role="main"
     >
       <StructuredData nonce={nonce} data={breadcrumbJsonLd} />
       <header>
-        <h1 className="mb-4 max-w-[14ch] text-balance text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+        <h1 className="mb-4 text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[14ch] sm:text-6xl lg:text-7xl">
           {(tHome("Services.Title") as string) || "Services"}
         </h1>
         <nav aria-label="Breadcrumb" className="mb-6 mt-2">
@@ -139,7 +140,7 @@ export default async function ServicesPage(
               </a>
             </li>
             <li className="flex items-center gap-1">
-              <span className="text-muted-foreground/60">/</span>
+              <span className="text-muted-foreground">/</span>
               <span aria-current="page" className="font-medium text-foreground">
                 {(tHome("Services.Title") as string) || "Services"}
               </span>
@@ -199,12 +200,7 @@ export default async function ServicesPage(
         </p>
       </div>
       <FaqSection title={faq.Title || "FAQ"} entries={faqEntries} nonce={nonce} />
-      <Defer rootMargin="0px" idle={200} placeholder={null}>
-        <ContactForm
-          strings={contactStrings}
-          redirectPath={`${localePrefix}/`}
-        />
-      </Defer>
-    </main>
+      <ContactForm strings={contactStrings} />
+    </div>
   );
 }

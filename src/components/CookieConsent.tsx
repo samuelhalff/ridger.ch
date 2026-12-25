@@ -56,9 +56,11 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   const pathname = usePathname();
   const hideManageButton = /(^|\/)agent(\/|$)/.test(pathname || "");
   // 44px hit area (button) around a 36px neutral disc (span), bottom-left so it
-  // never sits on the WhatsApp/chat bubbles or the sticky CTA.
+  // never sits on the WhatsApp/chat bubbles or the sticky CTA. Hidden below
+  // 640px, where a fixed disc covers text: the footer "Cookies" link opens the
+  // same settings there.
   const cookieButtonPositionClasses =
-    "fixed left-3 bottom-[var(--floating-whatsapp-bottom)] z-40 sm:left-5";
+    "fixed left-3 bottom-[var(--floating-whatsapp-bottom)] z-40 max-sm:hidden sm:left-5";
   const cookieButtonLayoutClasses =
     "group flex size-11 items-center justify-center rounded-full";
   const cookieButtonFocusClasses =

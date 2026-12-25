@@ -211,7 +211,7 @@ function OverviewPane({ s }: { s: PlatformStrings["overview"] }) {
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="rule-label text-[#9a7b4f]">{s.netWorthLabel}</p>
+          <p className="rule-label text-[#7a6038]">{s.netWorthLabel}</p>
           <div className="mt-2 flex items-center gap-3">
             <span className="num-display text-3xl text-[#1a1a18] sm:text-4xl">{s.netWorthValue}</span>
             <span className="inline-flex items-center rounded-full border border-[#d9d2c5] px-2 py-0.5 text-xs text-[#1e3a32]">
@@ -219,7 +219,7 @@ function OverviewPane({ s }: { s: PlatformStrings["overview"] }) {
             </span>
           </div>
         </div>
-        <div className={`flex items-center gap-4 text-xs ${num}`} role="tablist" aria-label={s.chartTitle}>
+        <div className={`flex items-center gap-4 text-xs ${num}`} role="group" aria-label={s.chartTitle}>
           {s.periods.map((p) => {
             const active = p === period;
             return (
@@ -247,7 +247,7 @@ function OverviewPane({ s }: { s: PlatformStrings["overview"] }) {
       </div>
 
       <div>
-        <p className="rule-label mb-1 text-[#9a7b4f]">{s.activityTitle}</p>
+        <p className="rule-label mb-1 text-[#7a6038]">{s.activityTitle}</p>
         <ul className="m-0 list-none p-0">
           {s.activity.map((a) => (
             <li
@@ -337,7 +337,7 @@ function RealEstatePane({ s }: { s: PlatformStrings["realEstate"] }) {
         <article key={c.address} className="border border-[#d9d2c5] p-4">
           <h3 className="font-display text-lg text-[#1a1a18]">{c.address}</h3>
           <div className="mt-3 flex items-baseline justify-between">
-            <span className="rule-label border-t-0 p-0 text-[#9a7b4f]">{s.estimatedLabel}</span>
+            <span className="rule-label border-t-0 p-0 text-[#7a6038]">{s.estimatedLabel}</span>
             <span className={`text-sm text-[#1a1a18] ${num}`}>{c.value}</span>
           </div>
           <p className="mt-1 text-sm text-[#6e6a62]">{c.note}</p>
@@ -391,7 +391,7 @@ function ReportingPane({ s }: { s: PlatformStrings["reporting"] }) {
   return (
     <div className="space-y-8">
       <div>
-        <p className="rule-label mb-1 text-[#9a7b4f]">{s.reportsTitle}</p>
+        <p className="rule-label mb-1 text-[#7a6038]">{s.reportsTitle}</p>
         <ul className="m-0 list-none p-0">
           {s.reports.map((r) => (
             <li key={r.name} className="flex items-center justify-between gap-4 border-t border-[#d9d2c5] py-3 text-sm">
@@ -411,7 +411,7 @@ function ReportingPane({ s }: { s: PlatformStrings["reporting"] }) {
       </div>
 
       <div>
-        <p className="rule-label mb-1 text-[#9a7b4f]">{s.feesTitle}</p>
+        <p className="rule-label mb-1 text-[#7a6038]">{s.feesTitle}</p>
         <ul className="m-0 list-none p-0">
           {s.fees.map((f) => (
             <li key={f.label} className="flex items-center justify-between gap-4 border-t border-[#d9d2c5] py-3 text-sm">
@@ -438,7 +438,7 @@ export default function DashboardMockup({ strings }: { strings: PlatformStrings 
       <div className="overflow-hidden rounded-xl border border-[#d9d2c5] bg-[#faf7f2]">
         <div
           className="flex items-center gap-2 border-b border-[#d9d2c5] bg-[#f1ece3] px-4 py-2.5"
-          aria-label={strings.frame.browserLabel}
+          aria-hidden="true"
         >
           <span className="size-2.5 rounded-full bg-[#d9d2c5]" aria-hidden />
           <span className="size-2.5 rounded-full bg-[#d9d2c5]" aria-hidden />

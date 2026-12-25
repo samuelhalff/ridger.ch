@@ -23,6 +23,7 @@ export async function buildContactFormStrings(
       submit: s("Form.Submit", "Submit"),
       sending: s("Form.Sending", "Sending..."),
       attributionNotice: s("Form.AttributionNotice", ""),
+      privacyLink: s("Form.PrivacyLink", ""),
     },
     placeholders: {
       name: s("Form.Placeholders.Name", "Your name"),

@@ -117,7 +117,7 @@ export default async function LocationPage(props: {
                 </Link>
               </li>
               <li className="flex items-center gap-1">
-                <span className="text-muted-foreground/60">/</span>
+                <span className="text-muted-foreground">/</span>
                 <span aria-current="page" className="font-medium text-foreground">
                   {c("Name") as string}
                 </span>
@@ -127,7 +127,7 @@ export default async function LocationPage(props: {
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8f5f4a] dark:text-[#e1a488]">
             {t("Common.Eyebrow") as string}
           </p>
-          <h1 className="mt-4 max-w-[22ch] text-balance text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl">
+          <h1 className="mt-4 text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[22ch] sm:text-6xl">
             {tidyTitle(title)}
           </h1>
           {subtitle ? (
@@ -138,7 +138,7 @@ export default async function LocationPage(props: {
           <p className="mt-7 max-w-[62ch] text-base leading-8 text-muted-foreground sm:text-lg">
             {description}
           </p>
-          <p className="mt-4 max-w-[62ch] text-sm leading-7 text-muted-foreground/90">
+          <p className="mt-4 max-w-[62ch] text-sm leading-7 text-muted-foreground">
             {t("Common.BasedInGeneva") as string}
           </p>
           <div className="mt-10">

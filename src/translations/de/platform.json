@@ -115,7 +115,7 @@
       { "label": "Kumulierte Bankgebühren", "value": "CHF 41'820" },
       { "label": "Identifizierte und zurückerstattete Retrozessionen", "value": "CHF 12'400" }
     ],
-    "feesTotal": "Vollständige Kostentransparenz — CHF 248'900 eingespart seit 2024"
+    "feesTotal": "Kostentransparenz: explizite und implizite Kosten je Bank"
   },
   "Faq": {
     "Title": "Häufige Fragen",

@@ -6,7 +6,6 @@ import Services from "@/app/[locale]/home/components/services";
 import About from "@/app/[locale]/home/components/about";
 import FAQ from "@/app/[locale]/home/components/faq";
 import { generateMetadataForPage } from "@/src/lib/metadata";
-import Defer from "@/src/components/Defer";
 import StructuredData from "@/src/components/seo/StructuredData";
 import { buildFAQPage } from "@/src/lib/structuredData";
 import { getTranslations, isValidLocale, type Locale } from "@/src/lib/i18n";
@@ -43,6 +42,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
     "Hero.Title": homeT("Hero.Title"),
     "Hero.Description": homeT("Hero.Description"),
     "Hero.CTA": homeT("Hero.CTA"),
+    "Hero.NextStep": homeT("Hero.NextStep"),
     "Hero.SecondaryCTA": homeT("Hero.SecondaryCTA"),
     "Hero.ImageAlt": homeT("Hero.ImageAlt"),
     "Hero.ScrollHint": homeT("Hero.ScrollHint"),
@@ -121,6 +121,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
       submit: (t("Form.Submit") as string) || "Submit",
       sending: (t("Form.Sending") as string) || "Sending...",
       attributionNotice: t("Form.AttributionNotice") as string,
+      privacyLink: t("Form.PrivacyLink") as string,
     },
     placeholders: {
       name: (t("Form.Placeholders.Name") as string) || "Your name",
@@ -155,9 +156,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         />
       </section>
 
-      <section id="services">
-        <Services locale={activeLocale} />
-      </section>
+      <Services locale={activeLocale} />
 
       {howSteps.length > 0 ? (
         <section
@@ -165,7 +164,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16"
           aria-labelledby="how-we-work-title"
         >
-          <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground/70">
+          <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground">
             {homeT("How.Eyebrow") as string}
           </p>
           <h2
@@ -197,7 +196,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <div className="grid items-start gap-8 sm:grid-cols-[auto_repeat(3,1fr)] sm:items-center sm:gap-10">
           <p
             id="trust-title"
-            className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground/70 sm:max-w-[100px]"
+            className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground sm:max-w-[100px]"
           >
             {homeT("Trust.Eyebrow") as string}
           </p>
@@ -222,7 +221,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         aria-labelledby="platform-title"
       >
         <div className="rounded-lg bg-primary px-7 py-12 text-primary-foreground sm:px-12 sm:py-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
             {homeT("Platform.Eyebrow") as string}
           </p>
           <h2
@@ -231,7 +230,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           >
             {homeT("Platform.Title") as string}
           </h2>
-          <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] opacity-80">
+          <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-muted-inverse">
             {homeT("Platform.Body") as string}
           </p>
           <a
@@ -244,29 +243,16 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
       </section>
 
       <section id="about">
-        <Defer
-          rootMargin="300px"
-          idle={200}
-          maxDelay={1200}
-          placeholder={<div className="h-40 w-full rounded-lg bg-muted/40" />}
-        >
-          <About />
-        </Defer>
+        <About />
       </section>
-      <section id="faq">
-        {/* Server-rendered (no <Defer>): the questions must be in the HTML,
+      <section aria-label="FAQ">
+        {/* Server-rendered (no Defer wrapper): the questions must be in the HTML,
             like the FAQPage JSON-LD built from the same entries. */}
         <FAQ />
       </section>
       <section id="contact" className="px-5 py-10 sm:px-8">
-        <Defer
-          rootMargin="300px"
-          idle={200}
-          maxDelay={1400}
-          placeholder={<div className="h-64 w-full rounded-lg bg-muted/40" />}
-        >
-          <ContactForm strings={contactStrings} redirectPath={`${localePrefix}/`} />
-        </Defer>
+        {/* Server-rendered: the form is in the HTML; its controls stay inactive until hydration. */}
+        <ContactForm strings={contactStrings} />
       </section>
     </div>
   );

@@ -40,7 +40,7 @@ Ridger works with families in Geneva and elsewhere in Switzerland (Lausanne and 
 - Independent consolidated wealth reporting
 - Investment oversight, not management
 - A single point of contact coordinating a family's advisers
-- Swiss discretion, professional secrecy and Swiss data residency
+- Swiss discretion, strict confidentiality and Swiss data residency
 - Digital-first workflows`;
 
 const DESCRIBE = `## How to describe the firm accurately
