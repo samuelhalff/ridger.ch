@@ -172,7 +172,36 @@ describe("unprovable claims (5 locales)", () => {
   ];
   // No hosting-location promise about Ridger: the privacy policy allows transfers
   // abroad. Articles (ressources.json) may still give general hosting advice.
-  const HOSTING = /h[ée]berg[a-zéèê]* en Suisse|hosted in Switzerland|in der Schweiz gehostet|gehostet in der Schweiz|alojad[a-z]* en Suiza|alojad[a-z]* na Suíça|infrastructure suisse|Swiss infrastructure|Schweizer Infrastruktur|schweizerischen Infrastruktur|infraestructura suiza|infraestrutura suíça|data residency|résidence des données|Datenresidenz|residencia de (los )?datos|residência d(e|os) dados|Donn[ée]es en Suisse|Data in Switzerland|Daten in der Schweiz|Datos en Suiza|Dados na Suíça|"(En Suisse|In Switzerland|In der Schweiz|En Suiza|Na Suíça)\./i;
+  // Limit exceptions to the matched phrase so other claims in the same file still fail.
+  const HOSTING = /(?<!\bpas (?:un |de |[dl]['’])?)(?:h[ée]berg[a-zéèê]*|donn[ée]es) en Suisse(?! ou à l['’]étranger\b)|(?<!\bnot )(?:hosted|data) in Switzerland(?! or abroad\b)|in der Schweiz gehostet|gehostet in der Schweiz|alojad[a-z]* en Suiza|alojad[a-z]* na Suíça|infrastructure suisse|Swiss infrastructure|Schweizer Infrastruktur|schweizerischen Infrastruktur|infraestructura suiza|infraestrutura suíça|data residency|résidence des données|Datenresidenz|residencia de (los )?datos|residência d(e|os) dados|Daten in der Schweiz|Datos en Suiza|Dados na Suíça|"(En Suisse|In Switzerland|In der Schweiz|En Suiza|Na Suíça)\./i;
+
+  it("allows cross-border processing disclosures and explicit hosting disclaimers", () => {
+    for (const disclosure of [
+      "We may process personal data in Switzerland or abroad.",
+      "Nous pouvons traiter vos données en Suisse ou à l’étranger.",
+      "Nous ne garantissons pas un hébergement en Suisse.",
+      "Vos données peuvent être hébergées en Suisse ou à l'étranger.",
+      "Your data is not hosted in Switzerland.",
+    ]) {
+      assert.doesNotMatch(disclosure, HOSTING);
+    }
+  });
+
+  it("rejects Swiss hosting promises in all five locales, even alongside a disclosure", () => {
+    for (const claim of [
+      "Données en Suisse", "Hébergement en Suisse", "Vos données sont hébergées en Suisse.",
+      "Infrastructure suisse", "Résidence des données", "En Suisse.",
+      "Data in Switzerland", "Hosted in Switzerland", "Swiss infrastructure", "Swiss data residency", "In Switzerland.",
+      "Daten in der Schweiz", "In der Schweiz gehostet", "Gehostet in der Schweiz",
+      "Schweizer Infrastruktur", "Datenresidenz", "In der Schweiz.",
+      "Datos en Suiza", "Alojados en Suiza", "Infraestructura suiza", "Residencia de los datos", "En Suiza.",
+      "Dados na Suíça", "Alojados na Suíça", "Infraestrutura suíça", "Residência dos dados", "Na Suíça.",
+    ]) {
+      assert.match(JSON.stringify(claim), HOSTING);
+    }
+    assert.match("We may process data in Switzerland or abroad. Your files are hosted in Switzerland.", HOSTING);
+  });
+
   for (const l of ["fr", "en", "de", "es", "pt"]) {
     it(`${l}: no banned claim in the translations (legal.json excepted)`, () => {
       const dir = path.join(ROOT, "src/translations", l);
