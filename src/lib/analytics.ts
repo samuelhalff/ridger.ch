@@ -1,6 +1,6 @@
 "use client";
 
-import { gaClientIdFromCookies, readConsentChoice } from "./consent-mode";
+import { gaClientIdFromCookies, readGoogleConsentChoice } from "./consent-mode";
 
 /**
  * Safe GA4 event helper.
@@ -16,7 +16,7 @@ export type AnalyticsParams = Record<string, string | number | boolean>;
 export function trackEvent(name: string, params?: AnalyticsParams) {
   try {
     if (typeof window === "undefined") return;
-    const choice = readConsentChoice();
+    const choice = readGoogleConsentChoice();
     if (choice === "refused") return;
     if (name === "generate_lead" && choice === "accepted") mirrorToGtm(name, params);
     const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
@@ -49,7 +49,7 @@ function mirrorToGtm(name: string, params?: AnalyticsParams) {
 export function getGaClientId(): string | undefined {
   try {
     if (typeof document === "undefined") return undefined;
-    return gaClientIdFromCookies(document.cookie, readConsentChoice());
+    return gaClientIdFromCookies(document.cookie, readGoogleConsentChoice());
   } catch {
     return undefined;
   }

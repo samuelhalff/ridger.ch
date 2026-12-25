@@ -50,7 +50,7 @@ test("a running container cannot send via native transports after cross-tab refu
   const hits = [];
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    if (url.href === origin + "/") {
+    if (url.origin === origin && ["/", "/next"].includes(url.pathname)) {
       return route.fulfill({
         contentType: "text/html",
         headers: { "Content-Security-Policy": "script-src 'nonce-dGVzdA==' 'strict-dynamic'" },
@@ -63,7 +63,7 @@ test("a running container cannot send via native transports after cross-tab refu
               tag.src = "${containerUrl}";
               document.head.appendChild(tag);
             }
-          </script></head>`,
+          </script></head><body><textarea></textarea></body>`,
       });
     }
     if (url.origin === origin) return route.fulfill({ status: 200, body: "ok" });
@@ -98,14 +98,19 @@ test("a running container cannot send via native transports after cross-tab refu
   await send();
   assert.deepEqual(hits, []);
 
-  await Promise.all([
-    page.waitForEvent("load"),
-    page.evaluate(() => {
-      document.cookie = "cookieConsent=accepted; Path=/";
-      localStorage.setItem("cookieConsent", "accepted");
-      window.__ridgerGoogleConsent("accepted");
-    }),
-  ]);
+  const draft = page.locator("textarea");
+  await draft.fill("Unsent message");
+  await page.evaluate(() => {
+    document.cookie = "cookieConsent=accepted; Path=/";
+    localStorage.setItem("cookieConsent", "accepted");
+    window.__ridgerGoogleConsent("accepted");
+  });
+  await send();
+  assert.deepEqual(hits, []);
+  assert.equal(await draft.inputValue(), "Unsent message");
+  assert.ok(await draft.evaluate((el) => el === document.activeElement));
+
+  await page.goto(origin + "/next");
   await send();
   assert.deepEqual(hits.sort(), expected);
 });

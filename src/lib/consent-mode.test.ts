@@ -221,7 +221,7 @@ for (const legacy of ["minimal", "declined"]) {
   });
 }
 
-test("refusal cancels the load, timer and already scheduled idle paths", () => {
+test("refusal cancels pending loads even after re-acceptance on the same page", () => {
   for (const phase of ["loading", "timer", "idle"]) {
     const run = runBootstrap({ readyState: "loading", hold: true });
     if (phase !== "loading") run.fireLoad();
@@ -236,8 +236,10 @@ test("refusal cancels the load, timer and already scheduled idle paths", () => {
     assert.deepEqual(run.scripts, []);
     run.change("accepted");
     run.flushIdle();
-    assert.equal(run.scripts.length, 1);
-    assert.equal(run.calls.filter(([cmd]) => cmd === "config").length, 1);
+    assert.equal(run.reloads, 0);
+    assert.deepEqual(run.scripts, []);
+    assert.deepEqual(run.calls, []);
+    assert.equal(runBootstrap({ cookie: run.document.cookie }).scripts.length, 1);
   }
 });
 
@@ -313,10 +315,19 @@ test("refusal silences both loaded tags and cached transports until a fresh docu
   await fetch("https://example.org/?dest=google.com");
   assert.deepEqual(requests, ["/api/contact", "https://google-analytics.com.example.org/collect", "https://example.org/?dest=google.com"]);
 
+  requests.length = 0;
   run.change("accepted");
-  assert.equal(run.reloads, 1);
-  assert.equal(win["ga-disable-G-TEST1234"], true, "guard stays up through unload");
+  assert.equal(run.reloads, 0);
+  assert.equal(win["ga-disable-G-TEST1234"], true);
+  gtag("event", "page_view");
+  gtm.push({ event: "generate_lead" });
+  assert.deepEqual(hits, []);
+  await fetch(url);
+  sendBeacon(url);
+  assert.deepEqual(requests, []);
+
   const next = runBootstrap({ cookie: run.document.cookie });
+  assert.ok(next.calls.some(([cmd, action]) => cmd === "consent" && action === "update"));
   assert.equal(next.scripts.length, 1);
   assert.deepEqual(next.policies, []);
   await next.win.fetch(url);
@@ -351,7 +362,8 @@ test("trackEvent skips both Google layers after refusal even if a tag replaced g
   const g = globalThis as Record<string, unknown>;
   const calls: unknown[] = [];
   const gtmDataLayer: unknown[] = [];
-  g.window = { gtag: (...args: unknown[]) => calls.push(args), gtmDataLayer };
+  const win = { gtag: (...args: unknown[]) => calls.push(args), gtmDataLayer, __ridgerGoogleStopped: false };
+  g.window = win;
   const doc = { cookie: "" };
   g.document = doc;
   try {
@@ -361,6 +373,9 @@ test("trackEvent skips both Google layers after refusal even if a tag replaced g
     doc.cookie = "cookieConsent=minimal";
     trackEvent("generate_lead");
     trackEvent("page_view");
+    doc.cookie = "cookieConsent=accepted";
+    win.__ridgerGoogleStopped = true;
+    trackEvent("generate_lead");
     assert.equal(calls.length, 2);
     assert.equal(gtmDataLayer.length, 1);
   } finally {

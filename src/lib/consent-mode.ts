@@ -116,11 +116,24 @@ export function readConsentChoice(): ConsentChoice | null {
   return normaliseStoredConsent(readStoredConsentValue() ?? pageChoice);
 }
 
+type GoogleConsentWindow = Window & {
+  __ridgerGoogleConsent?: (choice: ConsentChoice) => void;
+  __ridgerGoogleStopped?: boolean;
+};
+
+/** A refusal on this page keeps Google off until the next document loads. */
+export function readGoogleConsentChoice(): ConsentChoice | null {
+  if (typeof window !== "undefined" && (window as GoogleConsentWindow).__ridgerGoogleStopped) {
+    return "refused";
+  }
+  return readConsentChoice();
+}
+
 /** A denied Consent Mode update can itself send a ping. Stop the tags instead. */
 export function updateConsentMode(choice: ConsentChoice) {
   try {
     if (typeof window === "undefined") return;
-    const google = window as { __ridgerGoogleConsent?: (choice: ConsentChoice) => void };
+    const google = window as GoogleConsentWindow;
     google.__ridgerGoogleConsent?.(choice);
   } catch {
     // Analytics must never surface errors to users.
@@ -197,7 +210,7 @@ export function buildConsentBootstrap(measurementId: string | null): string {
     }
     function refused(v){return v==='minimal'||v==='declined';}
 
-    var blocked=false, restricted=false, restore=[], configured=false, pending=false, injected=false;
+    var blocked=false, restore=[], configured=false, pending=false, injected=false;
     function blockRequest(input){
       if(!blocked) return false;
       try{
@@ -237,13 +250,15 @@ export function buildConsentBootstrap(measurementId: string | null): string {
         "script-src-elem 'self' 'unsafe-inline' https://challenges.cloudflare.com; "+
         "frame-src 'self' https://www.google.com/maps https://challenges.cloudflare.com";
       document.head.appendChild(policy);
-      restricted=true;
     }
-    function stop(){
+    function stop(initial){
       if(blocked) return;
       blocked=true;
+      // Only a refusal carried over from a previous page can be reversed here.
+      var tagsLoaded=injected||!!window.gtmDataLayer;
+      if(!initial||tagsLoaded) window.__ridgerGoogleStopped=true;
       if(id) window['ga-disable-'+id]=true;
-      if(injected||window.gtmDataLayer) restrictNetwork();
+      if(tagsLoaded) restrictNetwork();
       mute(window.dataLayer);
       mute(window.gtmDataLayer);
       configured=false;
@@ -292,14 +307,9 @@ export function buildConsentBootstrap(measurementId: string | null): string {
       window.setTimeout(schedule,6000);
     }
 
-    window.__ridgerGoogleConsent=function(choice,remote){
+    window.__ridgerGoogleConsent=function(choice){
       if(choice==='refused') return stop();
-      // CSP cannot be relaxed in place. Only reload for a saved, explicit
-      // acceptance here. Other tabs may contain unsaved work.
-      if(restricted){
-        if(!remote&&stored()==='accepted') window.location.reload();
-        return;
-      }
+      if(window.__ridgerGoogleStopped) return;
       var resume=blocked;
       if(resume){
         blocked=false;
@@ -316,13 +326,13 @@ export function buildConsentBootstrap(measurementId: string | null): string {
       if(event.key!==${key}) return;
       var value=stored(true);
       if(refused(value)) stop();
-      else if(value==='accepted') window.__ridgerGoogleConsent('accepted',true);
+      else if(value==='accepted') window.__ridgerGoogleConsent('accepted');
     });
     window.addEventListener('pageshow',function(){
       if(refused(stored())) stop();
     });
     var c=stored();
-    if(refused(c)) return stop();
+    if(refused(c)) return stop(true);
     if(!id) return;
     start(c==='accepted');
     if(document.readyState==='complete') arm();

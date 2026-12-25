@@ -16,7 +16,7 @@
 import { useEffect, useState } from "react";
 import {
   CONSENT_KEY,
-  readConsentChoice,
+  readGoogleConsentChoice,
   readStoredConsentValue,
   type StoredConsent,
 } from "@/src/lib/consent-mode";
@@ -70,7 +70,7 @@ export default function ConsentAnalytics({
     if (hasGtm) return;
     let cancelled = false;
     const inject = () => {
-      if (cancelled || readConsentChoice() !== "accepted") return;
+      if (cancelled || readGoogleConsentChoice() !== "accepted") return;
       if (Array.from(document.scripts).some((s) => s.src.includes("googletagmanager.com/gtm.js"))) return;
       const layer = (window[GTM_DATA_LAYER] = window[GTM_DATA_LAYER] || []);
       layer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
