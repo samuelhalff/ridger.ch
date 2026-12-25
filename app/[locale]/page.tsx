@@ -111,7 +111,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   const contactStrings = await buildContactFormStrings(activeLocale);
 
   return (
-    <div className="mx-auto w-full pb-4">
+    <div className="mx-auto w-full">
       <StructuredData nonce={nonce} data={faqJsonLd} />
       <section id="hero">
         <Hero
@@ -124,84 +124,61 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
       <Services locale={activeLocale} />
 
       {howSteps.length > 0 ? (
-        <section
-          id="how-we-work"
-          className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16"
-          aria-labelledby="how-we-work-title"
-        >
-          <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground">
-            {homeT("How.Eyebrow") as string}
-          </p>
-          <h2
-            id="how-we-work-title"
-            className="mt-3 max-w-[20ch] text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl"
-          >
-            {homeT("How.Title") as string}
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {howSteps.map((step, index) => (
-              <div key={index} className="flex flex-col gap-2">
-                <p className="text-[17px] font-semibold tracking-[-0.02em] leading-tight text-foreground">
-                  {step.Title}
-                </p>
-                <p className="text-[13.5px] leading-[1.55] text-muted-foreground">
-                  {step.Body}
-                </p>
-              </div>
-            ))}
+        <section id="how-we-work" className="d-paper2 d-block" aria-labelledby="how-we-work-title">
+          <div className="d-frame d-split">
+            <div>
+              <span aria-hidden="true" className="d-rule" />
+              <h2 id="how-we-work-title" className="d-h2 mt-4 max-w-[16ch] text-foreground">
+                {homeT("How.Title") as string}
+              </h2>
+            </div>
+            <ol className="ledger">
+              {howSteps.map((step, index) => (
+                <li key={index} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 py-6 sm:grid-cols-[3rem_minmax(0,4fr)_minmax(0,7fr)] sm:gap-x-6">
+                  <span aria-hidden="true" className="d-h3 d-num text-brand-hover">{index + 1}</span>
+                  <p className="d-h3 text-foreground">{step.Title}</p>
+                  <p className="col-start-2 mt-1 max-w-[56ch] text-[15.5px] leading-[1.6] text-muted-foreground sm:col-start-3 sm:mt-0">
+                    {step.Body}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       ) : null}
 
-      <section
-        id="trust"
-        className="mx-auto w-full max-w-[1240px] border-y border-border/50 px-5 py-8 sm:px-8 sm:py-10"
-        aria-labelledby="trust-title"
-      >
-        <div className="grid items-start gap-8 sm:grid-cols-[auto_repeat(3,1fr)] sm:items-center sm:gap-10">
-          <p
-            id="trust-title"
-            className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground sm:max-w-[100px]"
-          >
-            {homeT("Trust.Eyebrow") as string}
-          </p>
-          <ul className="sm:col-span-3 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+      <section id="trust" className="d-block" aria-labelledby="trust-title">
+        <div className="d-frame d-split">
+          <div>
+            <span aria-hidden="true" className="d-rule" />
+            <h2 id="trust-title" className="d-h2 mt-4 text-foreground">
+              {homeT("Trust.Eyebrow") as string}
+            </h2>
+          </div>
+          <dl className="ledger">
             {trustItems.map((item) => (
-              <li key={item.title} className="flex flex-col gap-1.5">
-                <p className="text-[17px] font-semibold tracking-[-0.02em] leading-tight text-foreground">
-                  {item.title}
-                </p>
-                <p className="text-[13px] leading-[1.55] text-muted-foreground">
-                  {item.description}
-                </p>
-              </li>
+              <div key={item.title} className="grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+                <dt className="d-h3 text-foreground">{item.title}</dt>
+                <dd className="max-w-[56ch] text-[15.5px] leading-[1.6] text-muted-foreground">{item.description}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
-      <section
-        id="platform"
-        className="mx-auto my-14 w-full max-w-[1240px] px-5 sm:px-8"
-        aria-labelledby="platform-title"
-      >
-        <div className="grid items-center gap-8 rounded-2xl bg-primary px-5 py-8 text-primary-foreground sm:px-12 sm:py-12 lg:grid-cols-[1.2fr_1fr]">
+      <section id="platform" className="d-ink d-block" aria-labelledby="platform-title">
+        <div className="d-frame grid items-center gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
-              {homeT("Platform.Eyebrow") as string}
-            </p>
-            <h2
-              id="platform-title"
-              className="font-display mt-3 max-w-[560px] text-[28px] font-light leading-[1.15] tracking-[-0.01em] sm:text-[34px]"
-            >
+            <span aria-hidden="true" className="d-rule" />
+            <h2 id="platform-title" className="d-h2 mt-4 max-w-[18ch]">
               {homeT("Platform.Title") as string}
             </h2>
-            <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-muted-inverse">
+            <p className="d-lede mt-5 max-w-[52ch] text-[oklch(0.84_0.015_250)]">
               {homeT("Platform.Body") as string}
             </p>
             <a
               href={`${localePrefix}/platform/`}
-              className="mt-7 inline-block border-b border-current pb-0.5 font-mono text-[12px] uppercase tracking-[0.1em] transition-opacity hover:opacity-70"
+              className="d-link mt-8 inline-flex min-h-12 items-center text-[16px] font-medium"
             >
               {homeT("Platform.CTA") as string}
             </a>
@@ -218,7 +195,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
             like the FAQPage JSON-LD built from the same entries. */}
         <FAQ />
       </section>
-      <section id="contact" className="px-5 py-10 sm:px-8">
+      <section id="contact" className="d-paper2 px-5 d-block sm:px-8">
         {/* Server-rendered: the form is in the HTML; its controls stay inactive until hydration. */}
         <ContactForm strings={contactStrings} />
       </section>

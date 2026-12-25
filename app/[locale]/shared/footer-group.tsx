@@ -6,6 +6,8 @@ export default function FooterGroup({ title, children }: { title: string; childr
   const group = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
+    // Open in the server HTML (links visible before hydration and without JS);
+    // folded on mobile once the script runs.
     const desktop = window.matchMedia("(min-width: 640px)");
     const sync = () => {
       if (group.current) group.current.open = desktop.matches;
@@ -17,8 +19,8 @@ export default function FooterGroup({ title, children }: { title: string; childr
 
   return (
     <nav aria-label={title} className="min-w-0 break-words">
-      <details ref={group} className="border-b border-border sm:border-none">
-        <summary className="cursor-pointer py-3 text-sm font-semibold uppercase tracking-wider text-[#8f5f4a] dark:text-[#e1a488]">
+      <details ref={group} open className="border-b border-border sm:border-none">
+        <summary className="flex min-h-12 cursor-pointer items-center py-3 text-[15px] font-semibold text-foreground sm:min-h-0">
           {title}
         </summary>
         {children}

@@ -205,7 +205,7 @@ export function CtaBanner({
         {eyebrow ? (
           <p
             className={cn(
-              "font-mono text-[0.72rem] font-semibold uppercase tracking-[0.18em]",
+              "text-[14px] font-medium",
               bannerEyebrowClasses[variant],
             )}
           >

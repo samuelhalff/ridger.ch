@@ -79,7 +79,7 @@ export default async function AiProfilePage(
       </nav>
 
       <header className="space-y-5 border-b border-border/60 pb-8">
-        <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground">
+        <p className="text-[14px] font-medium text-muted-foreground">
           Ridger
         </p>
         <h1 className="text-balance text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">

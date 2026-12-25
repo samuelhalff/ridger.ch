@@ -15,6 +15,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/SourceSerif4-vf-latin.woff2") format("woff2");
+  font-weight: 380 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: "IBM Plex Mono";
   src: url("/fonts/IBMPlexMono-400-latin.woff2") format("woff2");
   font-weight: 400;
@@ -36,36 +43,37 @@
   :root {
     --font-instrument-sans: "Instrument Sans";
     --font-ibm-plex-mono: "IBM Plex Mono";
-    --font-fraunces: "Instrument Sans";
+    --font-fraunces: "Source Serif 4";
+    --font-serif: "Source Serif 4";
     /* Ridger design system — light mode (white, ark-aligned neutrals) */
     /* background: #faf7f2  oklch(0.977 0.006 85) */
-    --background: 1 0 0;
+    --background: 0.985 0.004 240;
     /* foreground/ink: #1a1a18  oklch(0.22 0.005 100) */
-    --foreground: 0.145 0 0;
+    --foreground: 0.25 0.03 250;
     /* surface/raised: #f1ece3  oklch(0.94 0.012 85) */
-    --card: 0.97 0 0;
-    --card-foreground: 0.145 0 0;
-    --popover: 0.97 0 0;
-    --popover-foreground: 0.145 0 0;
+    --card: 0.958 0.007 240;
+    --card-foreground: 0.25 0.03 250;
+    --popover: 0.985 0.004 240;
+    --popover-foreground: 0.25 0.03 250;
     /* primary = deep pine: #1e3a32  oklch(0.205 0 0) */
-    --primary: 0.205 0 0;
-    --primary-foreground: 0.985 0 0;
-    --secondary: 0.97 0 0;
-    --secondary-foreground: 0.145 0 0;
+    --primary: 0.25 0.03 250;
+    --primary-foreground: 0.985 0.004 240;
+    --secondary: 0.958 0.007 240;
+    --secondary-foreground: 0.25 0.03 250;
     /* muted text: #6e6a62  oklch(0.52 0.012 80) */
-    --muted: 0.97 0 0;
-    --muted-foreground: 0.42 0 0;
+    --muted: 0.958 0.007 240;
+    --muted-foreground: 0.45 0.02 250;
     /* secondary text on inverse (dark) surfaces: opaque token, never text opacity */
-    --muted-inverse: 0.82 0 0;
+    --muted-inverse: 0.84 0.015 250;
     /* accent-2 (bronze, sparing): #9a7b4f  oklch(0.60 0.07 75) */
     --accent: 0.60 0.07 75;
-    --accent-foreground: 0.145 0 0;
+    --accent-foreground: 0.25 0.03 250;
     --destructive: 0.577 0.245 27.325;
     /* hairline/border: #d9d2c5  oklch(0.855 0.012 80) */
-    --border: 0.922 0 0;
-    --input: 0.922 0 0;
+    --border: 0.89 0.01 250;
+    --input: 0.84 0.012 250;
     --ring: 0.60 0.07 75;
-    --radius: 0.625rem;
+    --radius: 0.25rem;
     --breakpoint-xl: 1200px;
     /* brand = bronze */
     --brand: 0.60 0.07 75;
@@ -73,7 +81,7 @@
     --brand-soft: 0.95 0.02 80;
     --brand-on-dark: 0.72 0.07 78;
     /* surface-warm = raised card surface */
-    --surface-warm: 0.97 0 0;
+    --surface-warm: 0.958 0.007 240;
   }
 
   /* GPU acceleration: apply selectively to heavy animations only */
@@ -83,35 +91,35 @@
   .dark {
     /* Dark mode: deep ink background, pine surfaces, paper-toned text */
     /* background: #12120f  oklch(0.13 0.004 100) */
-    --background: 0.145 0 0;
+    --background: 0.2 0.025 250;
     /* foreground: paper-toned  oklch(0.92 0.006 85) */
-    --foreground: 0.985 0 0;
+    --foreground: 0.96 0.005 240;
     /* card/surface: pine-shifted dark  oklch(0.21 0.018 170) */
-    --card: 0.205 0 0;
-    --card-foreground: 0.985 0 0;
-    --popover: 0.205 0 0;
-    --popover-foreground: 0.985 0 0;
+    --card: 0.25 0.03 250;
+    --card-foreground: 0.96 0.005 240;
+    --popover: 0.25 0.03 250;
+    --popover-foreground: 0.96 0.005 240;
     /* primary in dark = paper text color */
-    --primary: 0.922 0 0;
-    --primary-foreground: 0.205 0 0;
-    --secondary: 0.269 0 0;
-    --secondary-foreground: 0.985 0 0;
-    --muted: 0.269 0 0;
-    --muted-foreground: 0.72 0 0;
-    --muted-inverse: 0.36 0 0;
+    --primary: 0.96 0.005 240;
+    --primary-foreground: 0.25 0.03 250;
+    --secondary: 0.29 0.03 250;
+    --secondary-foreground: 0.96 0.005 240;
+    --muted: 0.29 0.03 250;
+    --muted-foreground: 0.76 0.015 250;
+    --muted-inverse: 0.4 0.02 250;
     /* accent = lighter bronze in dark */
     --accent: 0.70 0.075 78;
     --accent-foreground: 0.145 0 0;
     --destructive: 0.704 0.191 22.216;
-    --border: 0.269 0 0; /* opaque: Tailwind appends its own alpha, so a token with "/ a" breaks border-border */
-    --input: 0.32 0 0;
+    --border: 0.34 0.03 250; /* opaque: Tailwind appends its own alpha, so a token with "/ a" breaks border-border */
+    --input: 0.38 0.03 250;
     --ring: 0.70 0.075 78;
     /* brand in dark = lightened pine for legibility */
     --brand: 0.70 0.075 78;
     --brand-hover: 0.76 0.075 78;
     --brand-soft: 0.25 0.02 80;
     --brand-on-dark: 0.72 0.07 78;
-    --surface-warm: 0.269 0 0;
+    --surface-warm: 0.25 0.03 250;
   }
 
   * {
@@ -154,12 +162,12 @@
   h1,
   h2,
   h3 {
-    /* Trustworthy-minimal: clean sans headings (no display serif). */
-    font-family: var(--font-instrument-sans, "Instrument Sans", system-ui, -apple-system, sans-serif);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    /* Uniform display leading for the sans (serif-era sub-1.0 values collide). */
-    line-height: 1.12;
+    /* DESIGN.md: Source Serif 4 for display and headings (report voice). */
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-optical-sizing: auto;
+    letter-spacing: -0.012em;
+    line-height: 1.1;
   }
 
   code,
@@ -697,4 +705,50 @@ summary.faq-summary::marker {
 
 .animate-testimonials-scroll:hover {
   animation-play-state: paused;
+}
+
+/* ---- DESIGN.md (25.12.2026): statement layout, editorial FAQ, flat buttons ---- */
+@layer components {
+  .font-semibold:is(h1, h2, h3) { font-weight: 500; }
+  .d-display { font-family: var(--font-serif), Georgia, serif; font-size: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 450; }
+  .d-h2 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.875rem, 1.4rem + 2vw, 2.875rem); line-height: 1.1; letter-spacing: -0.015em; font-weight: 450; }
+  .d-h3 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.25; letter-spacing: -0.005em; font-weight: 500; }
+  .d-lede { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); line-height: 1.55; }
+  .d-rule { display: block; width: 40px; height: 2px; background: oklch(var(--brand)); }
+  .d-num { font-variant-numeric: tabular-nums lining-nums; }
+  .d-block { padding-block: 4rem; }
+  @media (min-width: 64rem) { .d-block { padding-block: 7rem; } }
+  .d-frame { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: 1.25rem; }
+  @media (min-width: 40rem) { .d-frame { padding-inline: 2rem; } }
+  .d-split { display: grid; gap: 2rem; }
+  @media (min-width: 64rem) { .d-split { grid-template-columns: 4fr 8fr; gap: 3rem; } }
+  .d-ink { background: oklch(0.25 0.03 250); color: oklch(0.96 0.005 240); }
+  .d-ink .text-muted-foreground { color: oklch(0.8 0.015 250); }
+  .d-paper2 { background: oklch(var(--surface-warm)); }
+  .d-link { text-decoration: underline; text-decoration-color: oklch(var(--brand)); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .d-link:hover { text-decoration-thickness: 2px; }
+
+  /* Ledger rows (services, commitments) */
+  .ledger { border-top: 1px solid oklch(var(--foreground) / 0.18); }
+  .ledger > li, .ledger > div { border-bottom: 1px solid oklch(var(--border)); }
+
+  /* Editorial FAQ accordion: native details, full-width rows, fine rule, +/- */
+  .faq-list { border-top: 1px solid oklch(var(--foreground) / 0.18); }
+  .faq-row { border-bottom: 1px solid oklch(var(--border)); }
+  .faq-row > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.5rem; padding-block: 1rem; cursor: pointer; }
+  .faq-row > summary::-webkit-details-marker { display: none; }
+  .faq-row > summary:hover .faq-q { color: oklch(var(--brand-hover)); }
+  .faq-row > summary:focus-visible { outline: 2px solid oklch(var(--ring)); outline-offset: 2px; }
+  .faq-sign { position: relative; flex: none; width: 14px; height: 14px; }
+  .faq-sign::before, .faq-sign::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: currentColor; }
+  .faq-sign::after { transform: rotate(90deg); }
+  .faq-row[open] .faq-sign::after { display: none; }
+  .faq-a { padding: 0 2.5rem 1.5rem 0; max-width: 68ch; color: oklch(var(--muted-foreground)); line-height: 1.65; }
+
+  /* Flat buttons: ink fill, 4px radius, hover = bronze-dark fill (no wave) */
+  .btn-main-cta, .btn-secondary-cta { border-radius: 4px !important; padding-left: 1.5rem !important; padding-right: 1.5rem !important; min-height: 3rem; }
+  .btn-main-cta::before, .btn-main-cta::after, .btn-secondary-cta::after { display: none !important; }
+  .btn-main-cta:hover, .btn-main-cta:focus-visible { background-color: oklch(0.45 0.07 75) !important; color: #fff !important; transition-delay: 0s !important; }
+  .btn-secondary-cta { box-shadow: inset 0 0 0 1px oklch(var(--foreground) / 0.35) !important; background: transparent !important; }
+  .btn-secondary-cta:hover, .btn-secondary-cta:focus-visible { background: oklch(var(--foreground)) !important; color: oklch(var(--background)) !important; transition-delay: 0s !important; }
 }

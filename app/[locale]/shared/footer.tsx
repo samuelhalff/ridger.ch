@@ -113,7 +113,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
   const tLocations = await getTranslations(currentLocale, "locations");
   return (
     <footer
-      className="mt-12 bg-surface-warm/35 text-foreground xs:mt-20"
+      className="d-paper2 border-t border-foreground/15 text-foreground"
       role="contentinfo"
     >
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-x-6 gap-y-1 px-5 py-8 sm:grid-cols-2 sm:gap-y-8 sm:px-8 lg:grid-cols-[1.3fr_2fr_repeat(3,1fr)]">
@@ -149,11 +149,11 @@ const Footer = async ({ locale }: { locale?: string }) => {
         </Link>
 
         <div
-          className="space-y-3 rounded-2xl bg-surface-warm p-5 text-sm shadow-sm mb-4 sm:col-span-2 lg:col-span-1 lg:mb-0"
+          className="space-y-3 border-t-2 border-brand pt-4 text-[15px] mb-4 sm:col-span-2 lg:col-span-1 lg:mb-0"
           itemScope
           itemType="https://schema.org/PostalAddress"
         >
-          <p className="font-semibold">Ridger</p>
+          <p className="d-h3">Ridger</p>
           <p>
             <span itemProp="streetAddress">26 Boulevard Georges Favon</span>
             <br />
@@ -166,7 +166,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               channel="email"
               placement="footer"
               href="mailto:contact@ridger.ch"
-              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
+              className="text-brand-hover underline decoration-brand/50 underline-offset-4 hover:decoration-2 dark:text-brand"
               itemProp="email"
             >
               contact@ridger.ch
@@ -177,7 +177,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               channel="phone"
               placement="footer"
               href="tel:+41225125050"
-              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
+              className="text-brand-hover underline decoration-brand/50 underline-offset-4 hover:decoration-2 dark:text-brand"
               itemProp="telephone"
               aria-label={`${tContact("CallLabel")} +41 22 512 50 50`}
             >
@@ -191,7 +191,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[#9f4724] hover:underline dark:text-[#f2b294]"
+              className="inline-flex items-center gap-2 text-brand-hover underline decoration-brand/50 underline-offset-4 hover:decoration-2 dark:text-brand"
               aria-label={tContact("WhatsApp.Open") as string}
             >
               <WhatsAppIcon className="size-4 text-[#1f9d55]" />
@@ -203,7 +203,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               href="https://www.google.com/maps/search/?api=1&query=26+Boulevard+Georges-Favon%2C+1204+Gen%C3%A8ve%2C+Suisse"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#9f4724] hover:underline dark:text-[#f2b294]"
+              className="text-brand-hover underline decoration-brand/50 underline-offset-4 hover:decoration-2 dark:text-brand"
             >
               Google Maps
             </a>

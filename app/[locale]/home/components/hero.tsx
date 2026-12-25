@@ -4,7 +4,6 @@ import TrackedLink from "@/src/components/ui/tracked-link";
 // import { useTranslation } from "react-i18next";
 // import "@/src/i18n";
 import { splitTitle } from "@/src/lib/typography";
-import Reveal from "@/src/components/motion/reveal";
 
 interface HeroFact {
   label: string;
@@ -29,29 +28,26 @@ const Hero = ({ locale, heroIndex, translations, facts }: HeroProps) => {
   const { title, subtitle } = splitTitle(rawTitle);
 
   return (
-    <section className="relative w-full bg-background px-5 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-12">
-      <div className="mx-auto w-full max-w-[1240px]">
-        <Reveal className="w-full" from="bottom">
-          <h1 className="text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[22ch] sm:text-6xl lg:text-7xl">
+    <section className="relative w-full bg-background">
+      <div className="d-frame grid gap-10 pb-4 pt-10 sm:pb-16 sm:pt-16 lg:grid-cols-[7fr_5fr] lg:gap-16 lg:pb-24 lg:pt-24">
+        <div className="min-w-0">
+          <span aria-hidden="true" className="d-rule" />
+          <h1 className="d-display mt-6 max-w-[16ch] text-balance hyphens-manual [overflow-wrap:break-word] text-foreground">
             {title}
             {subtitle ? (
               <>
-                <br />
-                <span className="text-brand-hover dark:text-brand">
-                  {subtitle}
-                </span>
+                {" "}
+                <span className="text-brand-hover dark:text-brand">{subtitle}</span>
               </>
             ) : null}
           </h1>
-
-          <p className="mt-5 max-w-[65ch] text-lg leading-8 text-muted-foreground sm:text-xl">
+          <p className="d-lede mt-6 max-w-[54ch] text-foreground">
             {t("Hero.Description")}
           </p>
-
-          <div className="mt-6 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
             <Button asChild
                 size="lg"
-                className="btn-main-cta w-full rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white sm:w-auto"
+                className="btn-main-cta w-full bg-foreground px-6 text-base text-background transition-colors hover:text-white sm:w-auto"
               >
               <TrackedLink
               cta="home_hero_contact"
@@ -65,30 +61,28 @@ const Hero = ({ locale, heroIndex, translations, facts }: HeroProps) => {
             </Button>
           </div>
           {/* Next step next to the first button (same facts as the contact FAQ). */}
-          <p data-next-step="" className="mt-4 max-w-[56ch] text-sm leading-6 text-muted-foreground">
+          <p data-next-step="" className="mt-4 max-w-[56ch] text-[15px] leading-6 text-muted-foreground">
             {t("Hero.NextStep")}
           </p>
-
-          {facts && facts.length > 0 && (
-            <div className="mt-8 border-t border-border/50 pt-6 grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-10">
-              {facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col gap-2">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {fact.label}
-                  </p>
-                  <p className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-foreground sm:text-[32px]">
-                    {fact.value}
-                  </p>
-                  <p className="text-[13.5px] leading-[1.55] text-muted-foreground">
-                    {fact.sub}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </Reveal>
+        </div>
+        {facts && facts.length > 0 && (
+          <dl className="ledger self-end">
+            {facts.map((fact) => (
+              <div key={fact.label} className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-5 gap-y-1 py-5">
+                <dt className="text-[14px] leading-6 text-muted-foreground">
+                  {fact.label.replace(/^\/\/\s*/, "")}
+                </dt>
+                <dd className="min-w-0">
+                  <span className="d-h3 block text-foreground">{fact.value}</span>
+                  <span className="mt-1 block text-[14.5px] leading-[1.55] text-muted-foreground">{fact.sub}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
     </section>
   );
 };
+
 export default Hero;
