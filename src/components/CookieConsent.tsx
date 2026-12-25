@@ -52,6 +52,15 @@ function setConsent(value: ConsentValue) {
   rememberConsentChoice(value);
 }
 
+function currentLocalConsent(): StoredConsent | null {
+  try {
+    const v = localStorage.getItem(CONSENT_KEY);
+    return normaliseStoredConsent(v) ? (v as StoredConsent) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function CookieConsent({ locale = "fr", labels }: Props) {
   const [consent, setConsentState] = useState<ConsentValue | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -101,10 +110,9 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== CONSENT_KEY) return;
       // The other tab may have stored it in localStorage only (cookie write
-      // refused): take the event's value, kept in memory if unreadable here.
-      const value =
-        getStoredConsent() ??
-        (normaliseStoredConsent(e.newValue) ? (e.newValue as StoredConsent) : null);
+      // refused): read the current localStorage value (never the event's,
+      // which can be stale), kept in memory if unreadable here.
+      const value = getStoredConsent() ?? currentLocalConsent();
       if (!value) return;
       rememberConsentChoice(value);
       setConsentState(value);

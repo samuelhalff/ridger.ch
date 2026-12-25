@@ -301,6 +301,7 @@ test("an unstored acceptance gives way to a refusal stored later by another tab"
 
 test("a choice made in another tab is applied from the storage event, even when unreadable here", () => {
   const src = readFileSync(new URL("../components/CookieConsent.tsx", import.meta.url), "utf8");
-  assert.match(src, /getStoredConsent\(\) \?\?\s*\(normaliseStoredConsent\(e\.newValue\)/);
+  assert.match(src, /const value = getStoredConsent\(\) \?\? currentLocalConsent\(\);/);
+  assert.doesNotMatch(src, /e\.newValue/); // a queued event can be stale
   assert.match(src, /if \(!value\) return;\s*rememberConsentChoice\(value\);/);
 });
