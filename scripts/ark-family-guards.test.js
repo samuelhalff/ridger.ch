@@ -172,7 +172,7 @@ describe("unprovable claims (5 locales)", () => {
   ];
   // No hosting-location promise about Ridger: the privacy policy allows transfers
   // abroad. Articles (ressources.json) may still give general hosting advice.
-  const HOSTING = /(donn[ée]es|documents|coffre|plateforme)[^."]{0,40}h[ée]berg[ée]+s? en Suisse|hosted in Switzerland|in der Schweiz gehostet|data residency|alojad[oa]s? en Suiza|alojad[oa]s? na Suíça/i;
+  const HOSTING = /h[ée]berg[a-zéèê]* en Suisse|hosted in Switzerland|in der Schweiz gehostet|gehostet in der Schweiz|alojad[a-z]* en Suiza|alojad[a-z]* na Suíça|infrastructure suisse|Swiss infrastructure|Schweizer Infrastruktur|schweizerischen Infrastruktur|infraestructura suiza|infraestrutura suíça|data residency|résidence des données|Datenresidenz|residencia de (los )?datos|residência d(e|os) dados|Donn[ée]es en Suisse|Data in Switzerland|Daten in der Schweiz|Datos en Suiza|Dados na Suíça|"(En Suisse|In Switzerland|In der Schweiz|En Suiza|Na Suíça)\./i;
   for (const l of ["fr", "en", "de", "es", "pt"]) {
     it(`${l}: no banned claim in the translations (legal.json excepted)`, () => {
       const dir = path.join(ROOT, "src/translations", l);
