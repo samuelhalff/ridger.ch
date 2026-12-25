@@ -14,7 +14,6 @@ import dynamicImport from "next/dynamic";
 import Defer from "@/src/components/Defer";
 import {
   buildInternalUrl,
-  localizePath,
   normalizeInternalHref,
 } from "@/src/lib/paths";
 import { getCategoryServicePath } from "@/src/lib/articleCta";
@@ -127,16 +126,6 @@ function normalizeArticleUiLabels(content: string, labels?: ArticleUiLabels) {
   return normalized;
 }
 
-function getArticleImageUrl(article: ResourceArticle, locale: Locale) {
-  if (article.image) {
-    const image = article.image.startsWith("/")
-      ? article.image
-      : `/assets/${article.image}`;
-    return `https://ridger.ch${image}`;
-  }
-  return `https://ridger.ch/assets/og/og-${locale}.webp`;
-}
-
 function getArticleSection(
   article: ResourceArticle,
   labels?: ResourceCategoryLabels,
@@ -151,11 +140,7 @@ function getArticleSection(
 
 function getArticleStructuredDataContext(
   article: ResourceArticle,
-  locale: Locale,
 ) {
-  const serviceLocaleUrl = (path: string) =>
-    `https://ridger.ch/${locale}${localizePath(path, locale)}/`;
-
   if (article.category === "odoo") {
     return {
       schemaType: "TechArticle" as const,
@@ -164,10 +149,6 @@ function getArticleStructuredDataContext(
         { "@type": "Thing", name: "Consolidated reporting" },
         { "@type": "Thing", name: "Swiss family office" },
       ],
-      isPartOf: {
-        "@type": "WebPage",
-        "@id": serviceLocaleUrl("/services/consolidated-reporting"),
-      },
     };
   }
 
@@ -179,10 +160,6 @@ function getArticleStructuredDataContext(
     return {
       schemaType: "BlogPosting" as const,
       about: [{ "@id": getArkServiceEntityId("tax-administration") }],
-      isPartOf: {
-        "@type": "WebPage",
-        "@id": serviceLocaleUrl("/services/tax-administration"),
-      },
     };
   }
 
@@ -190,15 +167,11 @@ function getArticleStructuredDataContext(
     return {
       schemaType: "BlogPosting" as const,
       about: [{ "@id": getArkServiceEntityId("governance-succession") }],
-      isPartOf: {
-        "@type": "WebPage",
-        "@id": serviceLocaleUrl("/services/governance-succession"),
-      },
     };
   }
 
   // Ridger categories: the article is "about" the matching service entity
-  // (plus its researched primary keyword) and part of that service's page.
+  // (plus its researched primary keyword).
   const ridgerService = article.category
     ? ridgerCategoryService[article.category]
     : undefined;
@@ -210,17 +183,12 @@ function getArticleStructuredDataContext(
         { "@id": getArkServiceEntityId(ridgerService) },
         ...(primary ? [{ "@type": "Thing", name: primary }] : []),
       ],
-      isPartOf: {
-        "@type": "WebPage",
-        "@id": serviceLocaleUrl(`/services/${ridgerService}`),
-      },
     };
   }
 
   return {
     schemaType: "BlogPosting" as const,
     about: [],
-    isPartOf: undefined,
   };
 }
 
@@ -267,21 +235,16 @@ export default async function ArticlePage(props: Params) {
       item: `${baseUrl}/${locale}/`,
     },
     {
-      name: ressources.IntroTitle || "Resources",
+      name: ressources.IntroShort || "Resources",
       item: `${baseUrl}/${locale}/ressources/`,
-    },
-    {
-      name: ressources.ArticlesTitle || "Articles",
-      item: `${baseUrl}/${locale}/ressources/articles/`,
     },
     {
       name: article.title,
       item: articleUrl,
     },
   ]);
-  const imageUrl = getArticleImageUrl(article, locale);
   const fullContent = normalizeArticleUiLabels(
-    article.content ?? "",
+    locale === "fr" ? (article.content ?? "").replace(/ (?=[:;!?])/g, "\u202f") : article.content ?? "",
     ressources.ArticleUiLabels,
   );
   const reading = estimateReadingTime(fullContent);
@@ -317,7 +280,11 @@ export default async function ArticlePage(props: Params) {
   }
 
   const articleJsonLd = buildArticleSchema({
-    ...getArticleStructuredDataContext(article, locale),
+    ...getArticleStructuredDataContext(article),
+    isPartOf: {
+      "@type": "CollectionPage",
+      "@id": `${baseUrl}/${locale}/ressources/`,
+    },
     headline: article.title,
     description: article.description,
     author: article.author,
@@ -326,8 +293,8 @@ export default async function ArticlePage(props: Params) {
     dateModified: article.updated ?? article.date,
     url: articleUrl,
     locale,
-    image: imageUrl,
-    imageCaption: article.imageAlt,
+    image: `${articleUrl}opengraph-image`,
+    imageCaption: article.title,
     keywords: buildArticleKeywordList(article.keywords, article.tags),
     section: getArticleSection(article, ressources.Categories),
     timeRequired: reading?.timeRequiredISO,
@@ -365,6 +332,7 @@ export default async function ArticlePage(props: Params) {
       <Breadcrumbs
         className="mb-6"
         baseLabel={ressources.IntroShort || "Resources"}
+        ariaLabel={tNav("Breadcrumb")}
         rootLabel={(tNav("Home") as string) || "Home"}
         segments={[
           {
@@ -373,14 +341,14 @@ export default async function ArticlePage(props: Params) {
           },
           {
             segment: "articles",
-            label: ressources.ArticlesShort || "Articles",
+            skip: true,
           },
           { segment: params.slug, label: article.title },
         ]}
         hideRootWhenDuplicate={false}
       />
       <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-center">
-        {article.title}
+        {locale === "fr" ? article.title.replace(/ (?=[:;!?])/g, "\u202f") : article.title}
       </h1>
       {/* Feature image intentionally not displayed to keep layout compact */}
       <p className="text-lg mb-8 text-center">{article.description}</p>

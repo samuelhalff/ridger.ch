@@ -22,5 +22,10 @@
     "Light": "Light",
     "Dark": "Dark",
     "System": "System"
-  }
+  },
+  "Primary": "Main navigation",
+  "OpenMenu": "Open menu",
+  "Skip": "Skip to content",
+  "Profile": "Ridger profile",
+  "Breadcrumb": "Breadcrumb"
 }

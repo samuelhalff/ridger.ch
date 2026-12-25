@@ -45,12 +45,19 @@ test("formulaire de contact : champs texte en lecture seule et listes/case désa
     assert.match(tag, /readOnly=\{!hydrated\}/, tag);
     assert.match(tag, /aria-busy=\{!hydrated \|\| undefined\}/, tag);
   }
-  // Custom list boxes (trigger buttons with aria-haspopup) and the consent checkbox.
+  // Native selects share one template and receive their label ID directly.
+  assert.match(form, /<FormControl>\s*<select\s/);
+  assert.doesNotMatch(form, /aria-haspopup="listbox"/);
+  assert.match(form, /name="firstName"[\s\S]*name="email"[\s\S]*name="message"[\s\S]*<details/);
+  for (const name of ["serviceInterest", "aumBand", "horizon"]) {
+    assert.ok(form.includes(`name: "${name}"`));
+  }
+  assert.match(form, /<details[\s\S]*name="companyName"[\s\S]*<select[\s\S]*<\/details>/);
   const others = [
-    ...fieldTags(form, "button").filter((t) => t.includes('aria-haspopup="listbox"')),
+    ...fieldTags(form, "select"),
     ...fieldTags(form, "Checkbox"),
   ];
-  assert.equal(others.length, 3);
+  assert.equal(others.length, 2);
   for (const tag of others) {
     assert.match(tag, /disabled=\{sending \|\| !hydrated\}/, tag);
     assert.match(tag, /aria-busy=\{!hydrated \|\| undefined\}/, tag);

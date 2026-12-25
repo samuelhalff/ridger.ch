@@ -5,6 +5,7 @@ export async function buildContactFormStrings(
   locale: Locale,
   overrides: { title?: string; subtitle?: string; messagePlaceholder?: string } = {},
 ) {
+  const home = await getTranslations(locale, "home");
   const t = await getTranslations(locale, "contact");
   const s = (key: string, fallback: string) => {
     const value = t(key);
@@ -13,7 +14,9 @@ export async function buildContactFormStrings(
   return {
     title: overrides.title || s("Title", "Get in touch"),
     subtitle: overrides.subtitle || s("Subtitle", ""),
+    meeting: home("Hero.NextStep") as string,
     labels: {
+      optional: s("Form.Optional", "Optional details"),
       name: s("Form.Name", "Name"),
       companyName: s("Form.CompanyName", "Company name (optional)"),
       phone: s("Form.Phone", "Phone number (optional)"),

@@ -88,7 +88,7 @@ export default function NavbarClient({
 
           {/* Desktop primary navigation (server-rendered) */}
           <div className="relative hidden min-w-0 flex-1 md:block">
-            <nav aria-label="Primary">
+            <nav aria-label={navData.labels.primary}>
               <ul className="flex min-w-0 items-center justify-end gap-1">
                 <li>
                   <Link
@@ -176,7 +176,7 @@ export default function NavbarClient({
                   </TrackedLink>
                 </li>
                 <li className="site-header-controls ml-1">
-              <HeaderControls />
+              <HeaderControls labels={navData.labels} />
                 </li>
               </ul>
             </nav>

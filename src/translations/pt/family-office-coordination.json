@@ -75,5 +75,22 @@
         "Answer": "Sim. Ajudamos a planear e a coordenar a sua criação com os seus advogados e consultores, que asseguram a estruturação jurídica."
       }
     ]
+  },
+  "Example": {
+    "Title": "Exemplo de acompanhamento de um prazo fiscal",
+    "Steps": [
+      {
+        "Title": "Antes do prazo",
+        "Body": "A Ridger recolhe junto dos bancos os documentos em falta."
+      },
+      {
+        "Title": "Para aprovação",
+        "Body": "O consultor fiscal prepara a declaração. A família revê e aprova."
+      },
+      {
+        "Title": "Após a entrega",
+        "Body": "A Ridger arquiva o comprovativo e acompanha o prazo seguinte."
+      }
+    ]
   }
 }

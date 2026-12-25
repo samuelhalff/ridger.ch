@@ -1,6 +1,6 @@
 {
   "Title": "Entretien confidentiel",
-  "Subtitle": "Écrivez-nous en toute confidentialité. Nous répondons dans un délai d'un jour ouvré, avec la plus stricte discrétion.",
+  "Subtitle": "Indiquez simplement votre priorité, sans joindre de document. Nous vous répondons en toute confidentialité sous un jour ouvré pour convenir d’un premier échange.",
   "BookingButton": "Réserver un appel",
   "BookingDescription": "Idéal pour un échange planifié avec notre équipe.",
   "OrContactUs": "Écrivez-nous",
@@ -70,7 +70,8 @@
     "Success": "Message envoyé. Nous vous répondons sous un jour ouvré.",
     "Error": "Échec de l'envoi du message. Veuillez réessayer.",
     "AttributionNotice": "Avec votre message, nous transmettons aussi la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite).",
-    "PrivacyLink": "Détails dans notre politique de confidentialité"
+    "PrivacyLink": "Détails dans notre politique de confidentialité",
+    "Optional": "Informations complémentaires (facultatif)"
   },
   "Errors": {
     "Required": "Ce champ est obligatoire",
@@ -82,7 +83,7 @@
     "CompanyName": "Ridger",
     "Email": "Email: contact@ridger.ch",
     "Phone": "Téléphone: +41 22 512 50 50",
-    "Address": "Address: 26 Boulevard Georges Favon, 1204 Geneva",
+    "Address": "Adresse à Genève, 26 boulevard Georges-Favon, 1204 Genève",
     "Commitment": "Nous nous engageons à maintenir les normes les plus élevées de service professionnel et de satisfaction client."
   },
   "MapTitle": "Notre localisation à Genève",

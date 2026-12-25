@@ -56,7 +56,7 @@
     },
     "/services/family-office-coordination": {
       "title": "Family-Office-Koordination | Ridger",
-      "description": "Koordination in Genf: ein Ansprechpartner für Ihre Berater und Dienstleister, Relocation und Bewilligungen (B, C, G) sowie die Verwaltung Ihrer Residenzen.",
+      "description": "Koordination in Genf: ein Ansprechpartner für Ihre Berater und Dienstleister, Relocation und Bewilligungen (B, C, G, L) sowie die Verwaltung Ihrer Residenzen.",
       "keywords": "Family Office Koordination Genf, zentraler Ansprechpartner, Relocation Genf, Bewilligung B C G, in die Schweiz ziehen, Anmeldung Behörden, Grenzgänger, Verwaltung von Häusern, Koordination Dienstleister"
     },
     "/services/governance-succession": {
@@ -146,7 +146,7 @@
     },
     "/platform": {
       "title": "Die Plattform | Ridger",
-      "description": "Ein einziger, sicherer Raum, um Ihr gesamtes Vermögen zu verfolgen: Konsolidierung, Immobilien, Dokumente und Reporting — in der Schweiz gehostet.",
+      "description": "Die sichere Ridger-Plattform für Wertschriften, Immobilien, Dokumente und Berichte wird in der Schweiz gehostet. Vorschau mit Beispieldaten.",
       "keywords": "Family-Office-Plattform, Vermögensübersicht, konsolidiertes Reporting, sicheres Dokumentenarchiv, Schweiz"
     }
   },

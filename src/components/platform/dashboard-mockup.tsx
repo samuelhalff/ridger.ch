@@ -15,6 +15,7 @@ type Report = { name: string; date: string };
 type Fee = { label: string; value: string };
 
 export type PlatformStrings = {
+  hero: { illustration: string };
   frame: { browserLabel: string };
   sidebar: {
     wordmark: string;
@@ -28,7 +29,7 @@ export type PlatformStrings = {
     netWorthLabel: string;
     netWorthValue: string;
     netWorthDelta: string;
-    periods: string[];
+    chartNote: string;
     chartTitle: string;
     chartAria: string;
     allocationTitle: string;
@@ -91,9 +92,11 @@ function LockGlyph({ label }: { label: string }) {
   );
 }
 
-/* 12-month net-worth line, single 1.5px pine stroke, hairline baseline, dot on last point */
-function NetWorthChart({ title, aria }: { title: string; aria: string }) {
-  const pts = [42, 44, 43, 46, 48, 47, 50, 53, 55, 58, 60, 63];
+/* Keep the existing illustrative path, indexed to the displayed change in net worth. */
+function NetWorthChart({ s }: { s: PlatformStrings["overview"] }) {
+  const delta = Number.parseFloat(s.netWorthDelta);
+  const path = [42, 44, 43, 46, 48, 47, 50, 53, 55, 58, 60, 63];
+  const pts = path.map((v) => 100 + delta * (v - path[0]) / (path[path.length - 1] - path[0]));
   const w = 320;
   const h = 96;
   const pad = 6;
@@ -104,12 +107,12 @@ function NetWorthChart({ title, aria }: { title: string; aria: string }) {
   const coords = pts.map((v, i) => [pad + i * stepX, y(v)] as const);
   const d = coords.map(([x, yy], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${yy.toFixed(1)}`).join(" ");
   const [lx, ly] = coords[coords.length - 1];
-  const yLabels = ["32M", "28M", "24M"];
+  const yLabels = [max, (max + min) / 2, min].map((value) => value.toFixed(1));
   return (
     <figure className="m-0">
-      <figcaption className="rule-label mb-3">{title}</figcaption>
+      <figcaption className="rule-label mb-3">{s.chartTitle}</figcaption>
       <div className="flex items-stretch gap-3">
-        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={aria} className="min-w-0 flex-1">
+        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${s.chartAria}, 100 → ${max.toFixed(1)}`} className="min-w-0 flex-1">
           <line x1={pad} y1={h - pad} x2={w - pad} y2={h - pad} stroke="#d9d2c5" strokeWidth="1" />
           <path d={d} fill="none" stroke={PINE} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
           <circle cx={lx} cy={ly} r="2.5" fill={PINE} />
@@ -120,6 +123,7 @@ function NetWorthChart({ title, aria }: { title: string; aria: string }) {
           ))}
         </div>
       </div>
+      <p className="mt-3 text-xs leading-5 text-[#57554e]">{s.chartNote}</p>
     </figure>
   );
 }
@@ -159,20 +163,6 @@ function Allocation({ title, aria, segs }: { title: string; aria: string; segs: 
   );
 }
 
-function SkeletonRow({ cols }: { cols: number }) {
-  return (
-    <div className="flex items-center gap-4 border-t border-[#d9d2c5] py-3" aria-hidden>
-      {Array.from({ length: cols }).map((_, i) => (
-        <span
-          key={i}
-          className="platform-shimmer h-3 rounded"
-          style={{ width: i === 0 ? "40%" : "16%" }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function Sparkline({ up, aria }: { up: boolean; aria: string }) {
   const pts = up ? [8, 6, 7, 5, 4, 3, 2] : [3, 4, 3, 5, 6, 5, 7];
   const w = 40;
@@ -206,43 +196,22 @@ function LtvBar({ ltv, label, aria }: { ltv: number; label: string; aria: string
 /* ---- Panes ---- */
 
 function OverviewPane({ s }: { s: PlatformStrings["overview"] }) {
-  const [period, setPeriod] = useState("YTD");
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="rule-label text-[#7a6038]">{s.netWorthLabel}</p>
-          <div className="mt-2 flex items-center gap-3">
+          <div className="mt-2 flex flex-wrap items-center gap-3">
             <span className="num-display text-3xl text-[#1a1a18] sm:text-4xl">{s.netWorthValue}</span>
             <span className="inline-flex items-center rounded-full border border-[#d9d2c5] px-2 py-0.5 text-xs text-[#1e3a32]">
               {s.netWorthDelta}
             </span>
           </div>
         </div>
-        <div className={`flex items-center gap-4 text-xs ${num}`} role="group" aria-label={s.chartTitle}>
-          {s.periods.map((p) => {
-            const active = p === period;
-            return (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setPeriod(p)}
-                aria-pressed={active}
-                className={`pb-0.5 transition-colors ${
-                  active
-                    ? "border-b border-[#1e3a32] text-[#1e3a32]"
-                    : "border-b border-transparent text-[#6e6a62] hover:text-[#1a1a18]"
-                }`}
-              >
-                {p}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       <div className="grid gap-8 md:grid-cols-2">
-        <NetWorthChart title={s.chartTitle} aria={s.chartAria} />
+        <NetWorthChart s={s} />
         <Allocation title={s.allocationTitle} aria={s.allocationAria} segs={s.allocation} />
       </div>
 
@@ -252,21 +221,15 @@ function OverviewPane({ s }: { s: PlatformStrings["overview"] }) {
           {s.activity.map((a) => (
             <li
               key={a.label}
-              className="flex items-center justify-between gap-4 border-t border-[#d9d2c5] py-3 text-sm"
+              className="flex flex-wrap items-center justify-between gap-1 border-t border-[#d9d2c5] py-3 text-sm"
             >
               <span className="text-[#1a1a18]">{a.label}</span>
-              <span className="flex items-center gap-4">
-                <span className={`${num}`} style={{ color: a.positive ? PINE : NEG }}>
+              <span className="flex w-full items-center justify-between gap-3 whitespace-nowrap sm:w-auto">
+                <span className={num} style={{ color: a.positive ? PINE : NEG }}>
                   {a.amount}
                 </span>
                 <span className={`w-[80px] text-right text-[#6e6a62] ${num}`}>{a.date}</span>
               </span>
-            </li>
-          ))}
-          {[0, 1].map((i) => (
-            <li key={`sk-${i}`} className="flex items-center justify-between gap-4 border-t border-[#d9d2c5] py-3" aria-hidden>
-              <span className="platform-shimmer h-3 w-[45%] rounded" />
-              <span className="platform-shimmer h-3 w-[20%] rounded" />
             </li>
           ))}
         </ul>
@@ -316,14 +279,6 @@ function PositionsPane({ s }: { s: PlatformStrings["positions"] }) {
               ))}
             </Fragment>
           ))}
-          {[0, 1, 2].map((i) => (
-            <tr key={`sk-${i}`} className="border-t border-[#d9d2c5]/60" aria-hidden>
-              <td className="py-2.5"><span className="platform-shimmer block h-3 w-[55%] rounded" /></td>
-              <td className="py-2.5"><span className="platform-shimmer ml-auto block h-3 w-[50%] rounded" /></td>
-              <td className="py-2.5"><span className="platform-shimmer ml-auto block h-3 w-[60%] rounded" /></td>
-              <td className="py-2.5"><span className="platform-shimmer ml-auto block h-3 w-[40%] rounded" /></td>
-            </tr>
-          ))}
         </tbody>
       </table>
     </div>
@@ -346,16 +301,6 @@ function RealEstatePane({ s }: { s: PlatformStrings["realEstate"] }) {
           </div>
         </article>
       ))}
-      {/* fully skeleton card */}
-      <article className="border border-[#d9d2c5] p-4" aria-hidden>
-        <span className="platform-shimmer block h-5 w-[70%] rounded" />
-        <div className="mt-3 flex items-center justify-between">
-          <span className="platform-shimmer h-3 w-[30%] rounded" />
-          <span className="platform-shimmer h-3 w-[25%] rounded" />
-        </div>
-        <span className="platform-shimmer mt-3 block h-3 w-[40%] rounded" />
-        <span className="platform-shimmer mt-5 block h-1.5 w-full rounded" />
-      </article>
     </div>
   );
 }
@@ -365,17 +310,11 @@ function DocumentsPane({ s }: { s: PlatformStrings["documents"] }) {
     <div>
       <ul className="m-0 list-none p-0">
         {s.items.map((d) => (
-          <li key={d.name} className="flex items-center gap-4 border-t border-[#d9d2c5] py-3 text-sm">
+          <li key={d.name} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#d9d2c5] py-3 text-sm">
             <LockGlyph label={s.lockAria} />
             <span className={`w-[92px] shrink-0 text-[#6e6a62] ${num}`}>{d.date}</span>
-            <span className="min-w-0 flex-1 truncate text-[#1a1a18]">{d.name}</span>
+            <span className="order-last w-full break-words text-[#1a1a18] sm:order-none sm:min-w-0 sm:flex-1">{d.name}</span>
             <span className={`shrink-0 text-[#6e6a62] ${num}`}>{d.meta}</span>
-          </li>
-        ))}
-        {[0, 1, 2].map((i) => (
-          <li key={`sk-${i}`} className="flex items-center gap-4 border-t border-[#d9d2c5] py-3" aria-hidden>
-            <span className="platform-shimmer size-3 rounded" />
-            <span className="platform-shimmer h-3 w-[70%] rounded" />
           </li>
         ))}
       </ul>
@@ -394,17 +333,11 @@ function ReportingPane({ s }: { s: PlatformStrings["reporting"] }) {
         <p className="rule-label mb-1 text-[#7a6038]">{s.reportsTitle}</p>
         <ul className="m-0 list-none p-0">
           {s.reports.map((r) => (
-            <li key={r.name} className="flex items-center justify-between gap-4 border-t border-[#d9d2c5] py-3 text-sm">
+            <li key={r.name} className="flex flex-wrap items-center justify-between gap-1 border-t border-[#d9d2c5] py-3 text-sm">
               <span className="flex items-center gap-4">
                 <span className={`w-[92px] shrink-0 text-[#6e6a62] ${num}`}>{r.date}</span>
                 <span className="text-[#1a1a18]">{r.name}</span>
               </span>
-              <button
-                type="button"
-                className="text-[#1e3a32] underline decoration-[#1e3a32]/40 underline-offset-4 transition-colors hover:decoration-[#1e3a32]"
-              >
-                {s.downloadLabel}
-              </button>
             </li>
           ))}
         </ul>
@@ -414,7 +347,7 @@ function ReportingPane({ s }: { s: PlatformStrings["reporting"] }) {
         <p className="rule-label mb-1 text-[#7a6038]">{s.feesTitle}</p>
         <ul className="m-0 list-none p-0">
           {s.fees.map((f) => (
-            <li key={f.label} className="flex items-center justify-between gap-4 border-t border-[#d9d2c5] py-3 text-sm">
+            <li key={f.label} className="flex flex-wrap items-center justify-between gap-1 border-t border-[#d9d2c5] py-3 text-sm">
               <span className="text-[#1a1a18]">{f.label}</span>
               <span className={`${num} text-[#1a1a18]`}>{f.value}</span>
             </li>
@@ -490,37 +423,25 @@ export default function DashboardMockup({ strings }: { strings: PlatformStrings 
             </div>
           </aside>
 
-          {/* Mobile top tab row */}
-          <nav
-            className="border-b border-[#d9d2c5] md:hidden"
-            aria-label={strings.sidebar.mobileNavLabel}
-          >
-            <ul className="m-0 flex list-none gap-1 overflow-x-auto p-3">
-              {NAV_ORDER.map((key) => {
-                const isActive = key === active;
-                return (
-                  <li key={key} className="shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setActive(key)}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`whitespace-nowrap border-b-2 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
-                        isActive ? "border-[#9a7b4f] text-[#1e3a32]" : "border-transparent text-[#6e6a62]"
-                      }`}
-                    >
-                      {strings.sidebar.nav[key]}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+          <label className="block border-b border-[#d9d2c5] p-4 text-sm text-[#1e3a32] md:hidden">
+            {strings.sidebar.mobileNavLabel}
+            <select
+              className="mt-1 min-h-11 w-full rounded-md border border-[#9a7b4f] bg-white px-3 text-base"
+              value={active}
+              aria-controls={panelId}
+              onChange={(event) => setActive(event.target.value as NavKey)}
+            >
+              {NAV_ORDER.map((key) => (
+                <option key={key} value={key}>{strings.sidebar.nav[key]}</option>
+              ))}
+            </select>
+          </label>
 
           {/* Main pane */}
           {/* All panes share one grid cell, so the frame always takes the
               tallest pane's height and never jumps when switching tabs.
-              Inactive panes keep their layout but are hidden and inert. */}
-          <div id={panelId} role="region" aria-live="polite" className="grid min-w-0 flex-1 p-5 sm:p-7">
+              CSS visibility hides the inactive panes and prevents keyboard focus. */}
+          <div id={panelId} role="region" aria-label={strings.sidebar.nav[active]} aria-live="polite" className="grid min-w-0 flex-1 p-5 sm:p-7">
             {(
               [
                 ["overview", <OverviewPane key="overview" s={strings.overview} />],
@@ -534,7 +455,6 @@ export default function DashboardMockup({ strings }: { strings: PlatformStrings 
                 key={key}
                 className={`col-start-1 row-start-1 min-w-0 ${active === key ? "" : "invisible"}`}
                 aria-hidden={active !== key}
-                inert={active !== key}
               >
                 {pane}
               </div>
@@ -543,21 +463,6 @@ export default function DashboardMockup({ strings }: { strings: PlatformStrings 
         </div>
       </div>
 
-      {/* shimmer keyframes, scoped */}
-      <style>{`
-        .platform-shimmer {
-          background: linear-gradient(90deg, #f1ece3 25%, #e6e0d6 37%, #f1ece3 63%);
-          background-size: 400% 100%;
-          animation: platform-shimmer 1.4s ease infinite;
-        }
-        @keyframes platform-shimmer {
-          0% { background-position: 100% 0; }
-          100% { background-position: 0 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .platform-shimmer { animation: none; }
-        }
-      `}</style>
     </div>
   );
 }

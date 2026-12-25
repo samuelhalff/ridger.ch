@@ -14,7 +14,8 @@ interface BreadcrumbsProps {
   /** Optional label for the root (locale) landing page. Defaults to "Home". */
   rootLabel?: string;
   /** Optional override labels for specific path segments */
-  segments?: { segment: string; label?: string }[];
+  segments?: { segment: string; label?: string; skip?: boolean }[];
+  ariaLabel?: string;
   className?: string;
   /** When true, if first crumb label === rootLabel, the root link is hidden to avoid duplication. */
   hideRootWhenDuplicate?: boolean;
@@ -29,6 +30,7 @@ function fallbackLabel(part: string) {
 }
 
 export default function Breadcrumbs({
+  ariaLabel = "Breadcrumb",
   baseLabel = "Home",
   rootLabel = "Home",
   segments,
@@ -55,7 +57,9 @@ export default function Breadcrumbs({
 
     dynamicParts.forEach((part, idx) => {
       cumulative += `/${part}`;
-      const override = segments?.find((s) => s.segment === part)?.label;
+      const segment = segments?.find((s) => s.segment === part);
+      if (segment?.skip) return;
+      const override = segment?.label;
       acc.push({
         label:
           override ||
@@ -73,7 +77,7 @@ export default function Breadcrumbs({
   const showRoot = !hideRootWhenDuplicate || crumbs[0].label !== rootLabel;
 
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label={ariaLabel} className={className}>
       <ol
         className="flex flex-wrap items-center gap-x-1 gap-y-0.5 px-1 text-sm text-muted-foreground"
       >

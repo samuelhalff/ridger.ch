@@ -27,7 +27,9 @@ const PROFILE = `Ridger supports families with:
 - Property management: administrative management of family real estate, leases, rents, charges, works and steering of managing agents
 - Digital vault: an encrypted document vault with Swiss data residency and controlled sharing
 
-Execution, custody and asset management remain with the client's regulated banks and asset managers. Ridger provides consolidation, reporting, coordination and administrative oversight only. Ridger publishes no prices; families reach Ridger through the contact form or WhatsApp.
+Execution, custody and asset management remain with the client's regulated banks and asset managers. Ridger provides consolidation, reporting, coordination and administrative oversight only. Ridger publishes no prices. The family alone pays fees agreed at the initial meeting according to scope. Ridger receives no commissions or retrocessions from banks or managers.
+
+Suitability depends on complexity, usually involving several million Swiss francs across banks, properties or family structures. A first conversation in Geneva or remotely is confidential and carries no obligation. Ridger replies within one business day. Use the contact form, book a call on the contact page, email contact@ridger.ch or call or WhatsApp +41 22 512 50 50.
 
 ## Where Ridger operates
 

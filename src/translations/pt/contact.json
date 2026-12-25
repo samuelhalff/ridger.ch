@@ -1,6 +1,6 @@
 {
   "Title": "Entrevista confidencial",
-  "Subtitle": "Escreva-nos com toda a confidencialidade. Respondemos no prazo de um dia útil, com a mais estrita discrição.",
+  "Subtitle": "Indique a sua prioridade em poucas palavras. Não precisa de enviar documentos. Respondemos em confidencialidade no prazo de um dia útil para combinar uma primeira conversa.",
   "BookingButton": "Marcar uma chamada",
   "BookingDescription": "Ideal para uma conversa agendada com a nossa equipa.",
   "OrContactUs": "Escreva-nos",
@@ -70,7 +70,8 @@
     "Success": "Mensagem enviada. Respondemos no prazo de um dia útil.",
     "Error": "Falha no envio da mensagem. Tente novamente.",
     "AttributionNotice": "Junto com sua mensagem, enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita).",
-    "PrivacyLink": "Detalhes na nossa política de privacidade"
+    "PrivacyLink": "Detalhes na nossa política de privacidade",
+    "Optional": "Informações adicionais (opcional)"
   },
   "Errors": {
     "Required": "Este campo é obrigatório",

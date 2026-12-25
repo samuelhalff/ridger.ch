@@ -1,3 +1,4 @@
+import ReportPreview from "@/src/components/platform/report-preview";
 import services from "@/app/[locale]/home/components/services-items";
 import Link from "next/link";
 import { buildInternalUrl } from "@/src/lib/paths";
@@ -65,7 +66,7 @@ const Services = async ({
           prefetch={false}
           locale={locale}
           data-service-card
-          className={`relative flex h-full min-h-[220px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:p-6 ${surfaceClass} ${hoverClass}`}
+          className={`relative flex h-full min-h-[180px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:p-6 ${surfaceClass} ${hoverClass}`}
         >
           <span className="flex items-start justify-between gap-4">
             <span
@@ -89,7 +90,8 @@ const Services = async ({
               <ArrowUpRightIcon className="h-4 w-4" />
             </span>
           </span>
-          <div className="mt-8 sm:mt-10">
+          {isHero && <ReportPreview locale={currentLocale} compact />}
+          <div className="mt-5 sm:mt-8">
             <CardHeading
               id={headingId}
               className={`text-balance font-semibold leading-[1.08] tracking-tight ${
@@ -116,7 +118,7 @@ const Services = async ({
   };
 
   return (
-    <section id="services" className="w-full px-5 py-16 sm:px-8 lg:py-20">
+    <section id="services" className={showHeading ? "w-full px-5 py-10 sm:px-8 lg:py-14" : "w-full pb-10"}>
       <div className="mx-auto w-full max-w-[1240px]">
         {showHeading && (
           <Reveal className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.7fr)] md:items-end">

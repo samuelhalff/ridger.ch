@@ -5,6 +5,7 @@
  */
 
 import type { Locale } from "./i18n-locales";
+import { WHATSAPP_URL } from "./whatsapp";
 import { localizePath } from "./paths";
 
 export interface FAQEntry {
@@ -151,6 +152,7 @@ export const arkOrganization = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
+    url: WHATSAPP_URL,
     telephone: "+41 22 512 50 50",
     email: "contact@ridger.ch",
     availableLanguage: ["fr", "en", "de", "es", "pt"],

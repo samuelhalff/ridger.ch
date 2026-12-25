@@ -72,7 +72,7 @@ const MobileMenu = ({
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="mobile-menu-panel"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? navData.labels.closeMenu : navData.labels.openMenu}
         >
           <MobileMenuToggleIcon open={open} />
         </Button>
@@ -82,7 +82,7 @@ const MobileMenu = ({
         className="w-full max-w-[100vw] h-[100svh] sm:h-full overflow-hidden p-0 data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right"
         hideClose
         id="mobile-menu-panel"
-        aria-label="Mobile navigation"
+        aria-label={navData.labels.mobileNavigation}
         role="dialog"
       >
         <SheetTitle className="sr-only">
@@ -116,7 +116,7 @@ const MobileMenu = ({
               type="button"
               variant="ghost"
               className="ml-2 p-2 text-primary transition-colors hover:text-primary"
-              aria-label="Close menu"
+              aria-label={navData.labels.closeMenu}
             >
               <MobileMenuToggleIcon open className="scale-90" />
             </Button>
@@ -215,7 +215,7 @@ const MobileMenu = ({
               </a>
             </div>
             <div className="mt-6 flex flex-col gap-3 border-t pt-4">
-              <ThemeToggleMobile />
+              <ThemeToggleMobile labels={navData.labels} />
               <Suspense fallback={null}>
                 <LangSwitchMobile onLocaleChange={handleLinkClick} />
               </Suspense>

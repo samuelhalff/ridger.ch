@@ -36,7 +36,7 @@
     },
     "/platform": {
       "title": "La plateforme | Ridger",
-      "description": "La plateforme Ridger : un espace sécurisé pour suivre titres, immobilier, documents et reporting de votre patrimoine. Illustration, données fictives.",
+      "description": "Suivez titres, immobilier, documents et rapports sur la plateforme sécurisée de Ridger, hébergée en Suisse. Aperçu avec données fictives.",
       "keywords": "plateforme family office, reporting patrimonial, coffre-fort numérique, suivi de fortune"
     },
     "/ressources": {
@@ -61,7 +61,7 @@
     },
     "/services/family-office-coordination": {
       "title": "Coordination family office | Ridger",
-      "description": "Coordination à Genève : un interlocuteur unique pour vos conseillers, la relocation et les permis (B, C, G), et l'intendance de vos résidences.",
+      "description": "Coordination à Genève : un interlocuteur unique pour vos conseillers, la relocation et les permis (B, C, G, L), et l'intendance de vos résidences.",
       "keywords": "coordination family office genève, interlocuteur unique, relocation genève, permis B C G, s'installer en suisse, démarches OCPM, frontalier, intendance de maisons, coordination prestataires"
     },
     "/services/governance-succession": {

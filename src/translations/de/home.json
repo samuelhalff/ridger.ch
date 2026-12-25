@@ -5,9 +5,9 @@
   },
   "Hero": {
     "Title": "Ein Family Office neuer Generation",
-    "Description": "Ridger vereint Ihr Vermögen in einer einzigen Übersicht, koordiniert Ihre Berater und überwacht Ihre Administration — mit schweizerischer Diskretion und Sorgfalt. Wir verwalten Ihre Vermögenswerte nicht; wir wachen über das Ganze.",
+    "Description": "Ridger ist ein Genfer Multi Family Office, das für Familien und ihre Strukturen koordiniert, konsolidiert und berichtet, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen.",
     "CTA": "Vertrauliches Gespräch anfragen",
-    "NextStep": "Ein erstes vertrauliches und unverbindliches Gespräch, in Genf oder aus der Ferne.",
+    "NextStep": "Vertrauliches, unverbindliches Erstgespräch in Genf oder online. Nur die Familie zahlt unser Honorar. Wir erhalten keine Provisionen oder Retrozessionen von Banken oder Vermögensverwaltern.",
     "SecondaryCTA": "Vertrauliches Gespräch anfragen",
     "Badge": "Genf",
     "BadgeTwo": "Digital First",
@@ -54,19 +54,19 @@
   },
   "How": {
     "Eyebrow": "Unsere Arbeitsweise",
-    "Title": "Digital First, menschlich vor allem.",
+    "Title": "Vom Erstgespräch zum ersten Bericht",
     "Steps": [
       {
-        "Title": "Digital First",
-        "Body": "Eine kontinuierliche Konsolidierung und digitale Arbeitsabläufe für stets aktuelle und sichere Informationen."
+        "Title": "Ihre Prioritäten",
+        "Body": "Sie nennen uns anstehende Entscheidungen und wichtige Fristen."
       },
       {
-        "Title": "Ein einziger Ansprechpartner",
-        "Body": "Eine einzige Adresse für Ihre Anliegen, die die richtigen Kompetenzen zum richtigen Zeitpunkt mobilisiert."
+        "Title": "Bestandsaufnahme",
+        "Body": "Gemeinsam prüfen wir Konten, Mandate und die Aufgaben Ihrer Berater."
       },
       {
-        "Title": "Schweizer Diskretion",
-        "Body": "Die Vertraulichkeit und Sorgfalt eines in der Genfer Tradition verwurzelten Metiers."
+        "Title": "Berichte und Folgeschritte",
+        "Body": "Sie erhalten eine konsolidierte Übersicht. Wir vereinbaren den Berichtszyklus und verfolgen Ihre Beschlüsse."
       }
     ]
   },
@@ -74,9 +74,9 @@
     "Eyebrow": "Warum Ridger",
     "Title": "Ein unabhängiger Blick auf Ihr Vermögen",
     "Content": [
-      "Ridger ist ein Genfer Multi Family Office, das für Familien und ihre Strukturen koordiniert, konsolidiert und berichtet, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen. Als digitales Multi Family Office überwachen wir Ihr Vermögen, ohne die Aufgaben Ihrer Banken und Vermögensverwalter zu übernehmen.",
+      "Als digitales Multi Family Office überwachen wir Ihr Vermögen, ohne die Aufgaben Ihrer Banken und Vermögensverwalter zu übernehmen.",
       "Unsere Unabhängigkeit ist die Voraussetzung für einen objektiven Blick. Wir haben kein Produkt zu platzieren und keine Transaktion herbeizuführen; unsere einzige Aufgabe ist es, Ihnen eine klare Übersicht zu verschaffen und Ihre Berater zu koordinieren.",
-      "Wir beginnen mit einer Bestandsaufnahme Ihrer bestehenden Organisation und richten anschliessend ein konsolidiertes Reporting sowie einen auf Ihre Prioritäten abgestimmten Überwachungsrhythmus ein. Sie behalten die Kontrolle über die Entscheidungen; wir sorgen für deren Vorbereitung und Nachverfolgung.",
+      "Wir bereiten Entscheidungen vor und verfolgen ihre Umsetzung. Sie entscheiden selbst.",
       "Vertraulichkeit und Diskretion leiten jede unserer Handlungen. Ihre Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
     ],
     "Quality": {

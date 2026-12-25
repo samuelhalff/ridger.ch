@@ -5,9 +5,9 @@
   },
   "Hero": {
     "Title": "A new-generation family office",
-    "Description": "Ridger brings your wealth into one view, coordinates your advisors and oversees your administration, with Swiss discretion and rigour. We do not manage your assets; we watch over the whole.",
+    "Description": "Ridger is a Geneva multi-family office that coordinates, consolidates and reports for families and their structures, without managing assets or giving investment advice.",
     "CTA": "Request a confidential consultation",
-    "NextStep": "A first confidential, no-obligation conversation, in Geneva or remotely.",
+    "NextStep": "Meet in confidence in Geneva or remotely, with no obligation. Only the family pays our fees. We receive no commissions or retrocessions from banks or managers.",
     "SecondaryCTA": "Request a confidential consultation",
     "Badge": "Geneva",
     "BadgeTwo": "Digital-first",
@@ -54,19 +54,19 @@
   },
   "How": {
     "Eyebrow": "How we work",
-    "Title": "Digital-first, human above all.",
+    "Title": "From first conversation to first report",
     "Steps": [
       {
-        "Title": "Digital-first",
-        "Body": "Continuous consolidation and digital-first workflows, for information that is always current and secure."
+        "Title": "Your priorities",
+        "Body": "Tell us which decisions and deadlines need attention."
       },
       {
-        "Title": "A single interlocutor",
-        "Body": "One address for your requests, mobilising the right skills at the right time."
+        "Title": "The review",
+        "Body": "Together we review your accounts, mandates and each adviser’s role."
       },
       {
-        "Title": "Swiss discretion",
-        "Body": "The confidentiality and rigour of a craft rooted in the Geneva tradition."
+        "Title": "Ongoing reporting",
+        "Body": "You receive a consolidated overview. We agree how often to report and track the decisions you make."
       }
     ]
   },
@@ -74,9 +74,9 @@
     "Eyebrow": "Why Ridger",
     "Title": "An independent view of your wealth",
     "Content": [
-      "Ridger is a Geneva multi-family office that coordinates, consolidates and reports for families and their structures, without managing assets or giving investment advice. As a digital-first multi-family office, we monitor your wealth without taking over the role of your banks or asset managers.",
+      "As a digital-first multi-family office, we monitor your wealth without taking over the role of your banks or asset managers.",
       "Our independence is the condition for an objective view. We have no product to place and no transaction to prompt; our only mission is to give you a clear picture and coordinate your advisors.",
-      "We begin with an audit of your existing setup, then put in place consolidated reporting and a rhythm of oversight suited to your priorities. You keep control of decisions; we prepare and follow up on them.",
+      "We prepare decisions and track follow-up. You retain control of every choice.",
       "Confidentiality and discretion guide everything we do. Your data is hosted in Switzerland and shared only with the people you designate."
     ],
     "Quality": {

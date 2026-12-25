@@ -75,5 +75,22 @@
         "Answer": "Oui. Nous aidons à planifier et à coordonner sa mise en place avec vos avocats et conseillers, qui en assurent la structuration juridique."
       }
     ]
+  },
+  "Example": {
+    "Title": "Exemple de suivi d’une échéance fiscale",
+    "Steps": [
+      {
+        "Title": "Avant l’échéance",
+        "Body": "Ridger rassemble les pièces manquantes auprès des banques."
+      },
+      {
+        "Title": "Pour validation",
+        "Body": "La fiduciaire prépare la déclaration. La famille la vérifie et la valide."
+      },
+      {
+        "Title": "Après le dépôt",
+        "Body": "Ridger classe le justificatif et suit la prochaine échéance."
+      }
+    ]
   }
 }

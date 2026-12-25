@@ -300,6 +300,14 @@
   }
 
   .btn-main-cta {
+    border-radius: 9999px;
+    min-height: 3rem;
+    height: auto !important;
+    padding-block: 0.75rem;
+    text-align: center;
+    white-space: normal !important;
+    justify-content: center;
+    max-width: 100%;
     /* Hover/focus fill under white text: darker than --brand for 4.5:1 (light and dark). */
     --btn-wave-fill: oklch(0.45 0.07 75);
     position: relative;
@@ -310,6 +318,12 @@
     transition:
       background-color 0.2s ease,
       color 0.2s ease 0.18s !important;
+  }
+
+  @media (width < 40rem) {
+    .btn-main-cta {
+      width: 100%;
+    }
   }
 
   .btn-main-cta::before {

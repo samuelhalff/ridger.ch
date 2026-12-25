@@ -109,7 +109,7 @@ export default async function LocationPage(props: {
 
       <section className="w-full bg-background px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1240px]">
-          <nav aria-label="Breadcrumb" className="mb-6">
+          <nav aria-label={tNav("Breadcrumb")} className="mb-6">
             <ol className="flex items-center gap-1 text-sm text-muted-foreground">
               <li>
                 <Link href={`${localePrefix}/`} className="hover:underline">
@@ -172,7 +172,7 @@ export default async function LocationPage(props: {
             {sections.map((section, index) => (
               <div
                 key={index}
-                className="rounded-2xl bg-surface-warm p-6 shadow-sm"
+                className="border-t border-border pt-5"
               >
                 <h2 className="text-lg font-semibold tracking-tight text-foreground">
                   {section.Title}
@@ -191,18 +191,18 @@ export default async function LocationPage(props: {
           <h2 className="text-2xl font-semibold tracking-tight text-foreground">
             {tidyTitle(t("Common.ServicesTitle") as string)}
           </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <li key={service.href}>
                 <Link
                   href={buildInternalUrl(service.href, locale)}
                   prefetch={false}
-                  className="block rounded-xl border border-border/60 p-4 transition-colors hover:bg-surface-warm"
+                  className="block border-t border-border py-4 transition-colors hover:text-brand-hover"
                 >
                   <span className="block text-sm font-semibold text-foreground">
                     {tItems(service.titleKey) as string}
                   </span>
-                  <span className="mt-1 block text-sm leading-6 text-muted-foreground">
+                  <span className="mt-1 hidden text-sm leading-6 text-muted-foreground sm:block">
                     {tItems(service.descriptionKey) as string}
                   </span>
                 </Link>

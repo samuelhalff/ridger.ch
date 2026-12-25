@@ -1,6 +1,6 @@
 {
   "Title": "Entrevista confidencial",
-  "Subtitle": "Escríbanos con total confidencialidad. Respondemos en un plazo de un día hábil, con la más estricta discreción.",
+  "Subtitle": "Cuéntenos brevemente su prioridad. No hacen falta documentos. Respondemos de forma confidencial en un día hábil para acordar una primera reunión.",
   "BookingButton": "Reservar una llamada",
   "BookingDescription": "Ideal para un intercambio programado con nuestro equipo.",
   "OrContactUs": "Escríbanos",
@@ -70,7 +70,8 @@
     "Success": "Mensaje enviado. Le responderemos en un día hábil.",
     "Error": "No se pudo enviar el mensaje. Inténtelo de nuevo.",
     "AttributionNotice": "Junto con su mensaje enviamos también cómo llegó a nuestro sitio (sitio de origen, campaña, páginas vistas durante esta visita).",
-    "PrivacyLink": "Más detalles en nuestra política de privacidad"
+    "PrivacyLink": "Más detalles en nuestra política de privacidad",
+    "Optional": "Información adicional (opcional)"
   },
   "Errors": {
     "Required": "Este campo es obligatorio",

@@ -26,7 +26,7 @@
     "netWorthLabel": "Fortune nette",
     "netWorthValue": "CHF 31'842'506",
     "netWorthDelta": "+2.4% YTD",
-    "periods": ["1M", "6M", "YTD", "1A", "Tout"],
+    "chartNote": "Variation de la fortune nette, apports et retraits compris. La courbe prend la valeur de début d’année comme base 100. Elle ne mesure pas le rendement des placements.",
     "chartTitle": "Évolution depuis le début de l'année",
     "chartAria": "Courbe de l'évolution de la fortune nette depuis le début de l'année",
     "allocationTitle": "Allocation",

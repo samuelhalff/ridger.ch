@@ -61,6 +61,13 @@ export default async function LocaleLayout(
       platform: tNavbar("Platform"),
       ressources: tNavbar("Ressources"),
       contact: tNavbar("Contact"),
+      primary: tNavbar("Primary"),
+      openMenu: tNavbar("OpenMenu"),
+      closeMenu: tNavbar("CloseMenu"),
+      theme: tNavbar("Theme"),
+      light: tNavbar("Themes.Light"),
+      dark: tNavbar("Themes.Dark"),
+      system: tNavbar("Themes.System"),
       mobileNavigation: tNavbar("MobileNavigation"),
     },
     services: ServicesElements.map((service) => ({

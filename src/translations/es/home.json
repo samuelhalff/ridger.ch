@@ -5,9 +5,9 @@
   },
   "Hero": {
     "Title": "Un family office de nueva generación",
-    "Description": "Ridger reúne su patrimonio en una visión única, coordina a sus asesores y supervisa su administración, con la discreción y el rigor suizos. No gestionamos sus activos; velamos por el conjunto.",
+    "Description": "Ridger es un multi-family office ginebrino que coordina, consolida y rinde cuentas para las familias y sus estructuras, sin gestionar activos ni prestar asesoramiento en inversiones.",
     "CTA": "Solicitar una entrevista confidencial",
-    "NextStep": "Una primera conversación confidencial y sin compromiso, en Ginebra o a distancia.",
+    "NextStep": "Primera reunión confidencial y sin compromiso en Ginebra o a distancia. Solo la familia paga nuestros honorarios. No recibimos comisiones ni retrocesiones de bancos o gestores.",
     "SecondaryCTA": "Solicitar una entrevista confidencial",
     "Badge": "Ginebra",
     "BadgeTwo": "Digital primero",
@@ -54,19 +54,19 @@
   },
   "How": {
     "Eyebrow": "Nuestra forma de trabajar",
-    "Title": "Digital primero, humano ante todo.",
+    "Title": "De la primera reunión al primer informe",
     "Steps": [
       {
-        "Title": "Digital primero",
-        "Body": "Una consolidación continua y flujos de trabajo digitales, para una información siempre actualizada y segura."
+        "Title": "Sus prioridades",
+        "Body": "Indíquenos qué decisiones y plazos requieren atención."
       },
       {
-        "Title": "Un interlocutor único",
-        "Body": "Una sola dirección para sus solicitudes, que moviliza las competencias adecuadas en el momento oportuno."
+        "Title": "Revisión inicial",
+        "Body": "Revisamos juntos las cuentas, los mandatos y la función de cada asesor."
       },
       {
-        "Title": "Discreción suiza",
-        "Body": "La confidencialidad y el rigor de un oficio arraigado en la tradición ginebrina."
+        "Title": "Seguimiento",
+        "Body": "Recibe una visión consolidada. Acordamos la frecuencia de los informes y seguimos sus decisiones."
       }
     ]
   },
@@ -74,9 +74,9 @@
     "Eyebrow": "Por qué Ridger",
     "Title": "Una mirada independiente sobre su patrimonio",
     "Content": [
-      "Ridger es un multi-family office ginebrino que coordina, consolida y rinde cuentas para las familias y sus estructuras, sin gestionar activos ni prestar asesoramiento en inversiones. Como multi family office digital, supervisamos su patrimonio sin sustituir a sus bancos ni a sus gestores.",
+      "Como multi family office digital, supervisamos su patrimonio sin sustituir a sus bancos ni a sus gestores.",
       "Nuestra independencia es la condición de una mirada objetiva. No tenemos ningún producto que colocar ni ninguna transacción que provocar; nuestra única misión es ofrecerle una visión clara y coordinar a sus asesores.",
-      "Comenzamos con una auditoría de su organización existente y luego implementamos un reporting consolidado y un ritmo de supervisión adaptado a sus prioridades. Usted mantiene el control de las decisiones; nosotros aseguramos su preparación y su seguimiento.",
+      "Preparamos las decisiones y hacemos el seguimiento. Usted conserva el control de cada elección.",
       "La confidencialidad y la discreción guían cada uno de nuestros actos. Sus datos se alojan en Suiza y solo se comparten con las personas que usted designe."
     ],
     "Quality": {

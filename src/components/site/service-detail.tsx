@@ -1,3 +1,4 @@
+import ReportPreview from "@/src/components/platform/report-preview";
 import PageFaq from "@/src/components/site/page-faq";
 import Link from "next/link";
 import Image from "next/image";
@@ -51,6 +52,7 @@ const ServiceDetail = async ({
   const heroDescription = (t("Hero.Description") as string) || "";
   const cta = (t("Hero.CTA") as string) || (currentLocale === "fr" ? "Demander un entretien confidentiel" : "Request a confidential consultation");
 
+  const example = namespace === "family-office-coordination" ? t("Example") as { Title: string; Steps: Pillar[] } : null;
   const intro = Array.isArray(t("Intro") as unknown)
     ? (t("Intro") as unknown as string[])
     : [];
@@ -117,12 +119,18 @@ const ServiceDetail = async ({
       {
         "@type": "ListItem",
         position: 1,
+        name: tNav("Home"),
+        item: `${baseUrl}${localePrefix}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
         name: (tNav("Services") as string) || "Services",
         item: `${baseUrl}${localePrefix}/services/`,
       },
       {
         "@type": "ListItem",
-        position: 2,
+        position: 3,
         name: title || rawTitle,
         item: canonicalUrl,
       },
@@ -136,8 +144,8 @@ const ServiceDetail = async ({
       <section className="relative w-full bg-background px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="mx-auto grid w-full max-w-[1240px] gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.8fr)] lg:items-center">
           <div className="min-w-0 max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-1 text-sm text-muted-foreground">
+            <nav aria-label={tNav("Breadcrumb")} className="mb-6">
+              <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
                 <li>
                   <Link href={`${localePrefix}/`} className="hover:underline">
                     {(tNav("Home") as string) || "Home"}
@@ -151,6 +159,9 @@ const ServiceDetail = async ({
                   >
                     {(tNav("Services") as string) || "Services"}
                   </Link>
+                </li>
+                <li aria-current="page" className="flex items-center gap-1">
+                  <span aria-hidden>/</span> {title || rawTitle}
                 </li>
               </ol>
             </nav>
@@ -185,18 +196,35 @@ const ServiceDetail = async ({
               </p>
             </div>
           </div>
-          <div className="relative min-h-[320px] w-full overflow-hidden rounded-[28px] bg-muted/30 shadow-sm sm:min-h-[420px] lg:min-h-[520px]">
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              className="object-cover"
-              sizes="(min-width:1024px) 520px, 90vw"
-              priority
-              fetchPriority="high"
-              quality={60}
-              fill
-            />
-          </div>
+          {namespace === "consolidated-reporting" ? (
+            <ReportPreview locale={currentLocale} />
+          ) : example ? (
+            <figure className="rounded-2xl bg-surface-warm p-6 sm:p-8">
+              <figcaption className="text-xl font-semibold">{example.Title}</figcaption>
+              <ol className="mt-6 space-y-5 border-l border-border pl-5">
+                {example.Steps.map((step) => (
+                  <li key={step.Title} className="relative">
+                    <span aria-hidden className="absolute -left-[25px] top-2 size-2 rounded-full bg-brand-hover" />
+                    <p className="font-semibold">{step.Title}</p>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">{step.Body}</p>
+                  </li>
+                ))}
+              </ol>
+            </figure>
+          ) : (
+            <div className="relative min-h-[320px] w-full overflow-hidden rounded-[28px] bg-muted/30 shadow-sm sm:min-h-[420px] lg:min-h-[520px]">
+              <Image
+                src={imageSrc}
+                alt={imageAlt}
+                className="object-cover"
+                sizes="(min-width:1024px) 520px, 90vw"
+                priority
+                fetchPriority="high"
+                quality={60}
+                fill
+              />
+            </div>
+          )}
         </div>
       </section>
 

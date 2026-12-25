@@ -26,7 +26,7 @@
     "netWorthLabel": "Net worth",
     "netWorthValue": "CHF 31'842'506",
     "netWorthDelta": "+2.4% YTD",
-    "periods": ["1M", "6M", "YTD", "1Y", "All"],
+    "chartNote": "Change in net worth including deposits and withdrawals. The chart starts at 100 at the beginning of the year. It does not measure investment returns.",
     "chartTitle": "Year-to-date evolution",
     "chartAria": "Line chart of net worth evolution year to date",
     "allocationTitle": "Allocation",

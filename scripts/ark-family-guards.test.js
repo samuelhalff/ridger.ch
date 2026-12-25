@@ -286,10 +286,15 @@ describe("service descriptions shown in full", () => {
 });
 
 describe("platform illustration coherence", () => {
-  it("the chart title matches the selected default period (YTD)", () => {
-    assert.match(read("src/components/platform/dashboard-mockup.tsx"), /useState\("YTD"\)/);
+  it("the fixed YTD chart matches the net worth change and has no inactive period controls", () => {
+    const dashboard = read("src/components/platform/dashboard-mockup.tsx");
+    assert.doesNotMatch(dashboard, /setPeriod|s\.periods/);
+    assert.match(dashboard, /Number\.parseFloat\(s.netWorthDelta\)/);
+    assert.match(dashboard, /s\.chartNote/);
     for (const l of ["fr", "en", "de", "es", "pt"]) {
       const p = JSON.parse(read(`src/translations/${l}/platform.json`));
+      assert.equal(p.overview.netWorthDelta, "+2.4% YTD");
+      assert.ok(p.overview.chartNote.includes("100"));
       const ytd = { fr: /début de l'année/, en: /[Yy]ear-to-date|year to date/, de: /seit Jahresbeginn/, es: /desde inicio de año/, pt: /desde o início do ano/ }[l];
       for (const k of ["chartTitle", "chartAria"]) {
         assert.match(String(p.overview[k] || ""), ytd, `${l} ${k}: ${p.overview[k]}`);

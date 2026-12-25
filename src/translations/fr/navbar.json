@@ -22,5 +22,10 @@
     "Light": "Clair",
     "Dark": "Sombre",
     "System": "Système"
-  }
+  },
+  "Primary": "Navigation principale",
+  "OpenMenu": "Ouvrir le menu",
+  "Skip": "Aller au contenu",
+  "Profile": "Profil de Ridger",
+  "Breadcrumb": "Fil d’Ariane"
 }

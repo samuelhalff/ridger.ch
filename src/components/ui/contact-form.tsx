@@ -5,7 +5,7 @@ import { cn } from "@/src/lib/utils";
 import { getGaClientId, trackEvent } from "@/src/lib/analytics";
 import { currentPageUrl, getAttributionPayload } from "@/src/lib/attribution";
 import { readConsentChoice } from "@/src/lib/consent-mode";
-import { useHydrated } from "@/src/lib/use-hydrated";
+import { hydrationPendingLabel, useHydrated } from "@/src/lib/use-hydrated";
 import { HydrationPending } from "@/src/components/ui/hydration-pending";
 import { Card, CardContent } from "@/src/components/ui/card";
 import {
@@ -23,10 +23,9 @@ import { Input } from "@/src/components/ui/input";
 import { Button } from "@/src/components/ui/button";
 import { Checkbox } from "@/src/components/ui/checkbox";
 import { Textarea } from "@/src/components/ui/textarea";
-import { toast, Toaster } from "sonner";
 import { useParams } from "next/navigation";
 import React from "react";
-import { CaretDown as ChevronDownIcon, CircleNotch } from "@phosphor-icons/react";
+import { CircleNotch } from "@phosphor-icons/react";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 const TURNSTILE_SRC =
@@ -159,7 +158,9 @@ interface ContactFormProps {
   strings: {
     title: string;
     subtitle: string;
+    meeting: string;
     labels: {
+      optional: string;
       name: string;
       companyName: string;
       phone: string;
@@ -228,6 +229,7 @@ const ContactForm: FC<ContactFormProps> = ({
     window.addEventListener("cookie-consent-changed", sync);
     return () => window.removeEventListener("cookie-consent-changed", sync);
   }, []);
+  const [failed, setFailed] = useState(false);
   const [sending, setSending] = React.useState(false);
   // Durable confirmation, shown only after the server confirmed the lead store accepted it.
   const [sent, setSent] = React.useState(false);
@@ -238,9 +240,7 @@ const ContactForm: FC<ContactFormProps> = ({
       confirmationRef.current?.scrollIntoView({ block: "center" });
     }
   }, [sent]);
-  const [subjectOpen, setSubjectOpen] = React.useState(false);
-  const [openSelect, setOpenSelect] = React.useState<string | null>(null);
-  const eventLocale = locale || "";
+  const eventLocale = pageLocale;
 
   // Memoize schema based on provided error strings
   const formSchema = useMemo(
@@ -267,6 +267,7 @@ const ContactForm: FC<ContactFormProps> = ({
   };
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    setFailed(false);
     setSending(true);
     let errorType = "network";
     try {
@@ -303,7 +304,7 @@ const ContactForm: FC<ContactFormProps> = ({
       }
       const eventParams = {
         form_id: "consultation",
-      form_type: formType,
+        form_type: formType,
         aum_band: data.aumBand || "",
         service_interest: data.serviceInterest || "",
         horizon: data.horizon || "",
@@ -316,11 +317,11 @@ const ContactForm: FC<ContactFormProps> = ({
     } catch (e) {
       trackEvent("consultation_form_error", {
         form_id: "consultation",
-      form_type: formType,
+        form_type: formType,
         error_type: errorType,
         locale: eventLocale,
       });
-      toast.error(strings.toasts.error || "Something went wrong.");
+      setFailed(true);
     } finally {
       setSending(false);
     }
@@ -334,23 +335,16 @@ const ContactForm: FC<ContactFormProps> = ({
         </h2>
       )}
       {showSubtitle ? (
-        <p className="mb-8 w-full text-left text-muted-foreground">
+        <p className="mb-3 w-full text-left text-muted-foreground">
           {strings.subtitle}
         </p>
       ) : null}
+      <p className="mb-4 max-w-[72ch] text-sm leading-6 text-muted-foreground">
+        {strings.meeting}
+      </p>
       <div className="flex items-center justify-center">
-        <Card className={cn("w-full max-w-[1200px] min-w-0 animate-in slide-in-from-bottom-7 duration-500", cardClassName)}>
+        <Card className={cn("w-full max-w-[1200px] min-w-0", cardClassName)}>
           <CardContent>
-            <Toaster
-              position="top-center"
-              toastOptions={{
-                style: {
-                  marginTop: '1rem',
-                },
-              }}
-              expand={true}
-              richColors
-            />
             {sent ? (
               <div
                 ref={confirmationRef}
@@ -364,14 +358,18 @@ const ContactForm: FC<ContactFormProps> = ({
             ) : (
             <Form {...form}>
               <form
-                className="flex flex-col gap-6"
+                className="flex scroll-mt-28 flex-col gap-4"
                 id="contact-form"
                 method="post"
                 onSubmit={form.handleSubmit(onSubmit)}
                 onFocusCapture={handleFormFocus}
                 aria-busy={sending || !hydrated || undefined}
               >
-                <div className="flex flex-col md:flex-row justify-between gap-4">
+                <p className="flex flex-wrap justify-between gap-x-3 text-sm text-muted-foreground">
+                  <a href="mailto:contact@ridger.ch" className="underline underline-offset-2">contact@ridger.ch</a>
+                  <span role="status">{!hydrated && hydrationPendingLabel(pageLocale)}</span>
+                </p>
+                <div className="grid gap-4 md:grid-cols-2">
                   <FormField
                     control={form.control}
                     name="firstName"
@@ -397,260 +395,32 @@ const ContactForm: FC<ContactFormProps> = ({
                       </FormItem>
                     )}
                   />
-                </div>
-                <FormField
-                  control={form.control}
-                  name="companyName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="form-label">
-                        {strings.labels.companyName}
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          type="text"
-                          autoComplete="organization"
-                          placeholder={strings.placeholders.companyName}
-                          disabled={sending}
-                          readOnly={!hydrated}
-                          aria-busy={!hydrated || undefined}
-                        />
-                      </FormControl>
-                      <FormMessage className="place-self-start text-primary-red m-1!" />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="form-label">
-                        {strings.labels.phone}
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          type="tel"
-                          autoComplete="tel"
-                          placeholder={strings.placeholders.phone}
-                          disabled={sending}
-                          readOnly={!hydrated}
-                          aria-busy={!hydrated || undefined}
-                        />
-                      </FormControl>
-                      <FormMessage className="place-self-start text-primary-red m-1!" />
-                    </FormItem>
-                  )}
-                />
-                {(
-                  [
-                    {
-                      name: "serviceInterest" as const,
-                      label: strings.labels.serviceInterest,
-                      options: strings.serviceInterests,
-                      event: "service_interest_select",
-                      param: "service_interest",
-                    },
-                    {
-                      name: "aumBand" as const,
-                      label: strings.labels.aumBand,
-                      options: strings.aumBands,
-                      event: "aum_band_select",
-                      param: "aum_band",
-                    },
-                    {
-                      name: "horizon" as const,
-                      label: strings.labels.horizon,
-                      options: strings.horizons,
-                      event: "",
-                      param: "horizon",
-                    },
-                  ] as const
-                )
-                  .filter((sel) => sel.options?.length)
-                  .map((sel) => (
-                    <FormField
-                      key={sel.name}
-                      control={form.control}
-                      name={sel.name}
-                      render={({ field }) => {
-                        const options = sel.options || [];
-                        const selected = options.find(
-                          (o) => o.value === field.value
-                        );
-                        const isOpen = openSelect === sel.name;
-                        return (
-                          <FormItem>
-                            <FormLabel className="form-label">
-                              {sel.label}
-                            </FormLabel>
-                            <FormControl>
-                              <div className="relative">
-                                <button
-                                  type="button"
-                                  disabled={sending || !hydrated}
-                                  aria-busy={!hydrated || undefined}
-                                  aria-haspopup="listbox"
-                                  aria-expanded={isOpen}
-                                  className="flex h-10 w-full items-center justify-between rounded-md bg-surface-warm px-3 py-2 text-left text-sm text-foreground shadow-[inset_0_0_0_1px_rgba(20,16,14,0.06),0_1px_2px_rgba(20,16,14,0.04)] transition-[background-color,box-shadow] hover:bg-surface-warm/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 dark:bg-card dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.22)]"
-                                  onClick={() =>
-                                    setOpenSelect((cur) =>
-                                      cur === sel.name ? null : sel.name
-                                    )
-                                  }
-                                >
-                                  <span
-                                    className={cn(
-                                      "truncate",
-                                      !selected && "text-muted-foreground"
-                                    )}
-                                  >
-                                    {selected?.label ||
-                                      strings.placeholders.select ||
-                                      "—"}
-                                  </span>
-                                  <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
-                                </button>
-                                {isOpen ? (
-                                  <div
-                                    role="listbox"
-                                    className="absolute z-30 mt-2 max-h-72 w-full overflow-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-lg"
-                                  >
-                                    {options.map((option) => (
-                                      <button
-                                        key={option.value}
-                                        type="button"
-                                        role="option"
-                                        aria-selected={field.value === option.value}
-                                        className={cn(
-                                          "flex w-full rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted",
-                                          field.value === option.value &&
-                                            "bg-brand-soft text-brand-hover dark:bg-brand/15 dark:text-brand"
-                                        )}
-                                        onClick={() => {
-                                          field.onChange(option.value);
-                                          setOpenSelect(null);
-                                          if (sel.event) {
-                                            trackEvent(sel.event, {
-                                              [sel.param]: option.value,
-                                              locale: eventLocale,
-                                            });
-                                          }
-                                        }}
-                                      >
-                                        {option.label}
-                                      </button>
-                                    ))}
-                                  </div>
-                                ) : null}
-                              </div>
-                            </FormControl>
-                            <FormMessage className="place-self-start text-primary-red m-1!" />
-                          </FormItem>
-                        );
-                      }}
-                    />
-                  ))}
-                {strings.subjects?.length ? (
                   <FormField
                     control={form.control}
-                    name="subject"
-                    render={({ field }) => {
-                      const subjects = strings.subjects || [];
-                      const selected = subjects.find(
-                        (subject) => subject.value === field.value
-                      );
-                      return (
-                        <FormItem>
-                          <FormLabel className="form-label">
-                            {strings.labels.subject || "Sujet"}
-                          </FormLabel>
-                          <FormControl>
-                            <div className="relative">
-                              <button
-                                type="button"
-                                disabled={sending || !hydrated}
-                                aria-busy={!hydrated || undefined}
-                                aria-haspopup="listbox"
-                                aria-expanded={subjectOpen}
-                                className="flex h-10 w-full items-center justify-between rounded-md bg-surface-warm px-3 py-2 text-left text-sm text-foreground shadow-[inset_0_0_0_1px_rgba(20,16,14,0.06),0_1px_2px_rgba(20,16,14,0.04)] transition-[background-color,box-shadow] hover:bg-surface-warm/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 dark:bg-card dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.22)]"
-                                onClick={() =>
-                                  setSubjectOpen((current) => !current)
-                                }
-                              >
-                                <span
-                                  className={cn(
-                                    "truncate",
-                                    !selected && "text-muted-foreground"
-                                  )}
-                                >
-                                  {selected?.label ||
-                                    strings.placeholders.subject ||
-                                    "Choisir un sujet"}
-                                </span>
-                                <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
-                              </button>
-                              {subjectOpen ? (
-                                <div
-                                  role="listbox"
-                                  className="absolute z-30 mt-2 max-h-72 w-full overflow-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-lg"
-                                >
-                                  {subjects.map((subject) => (
-                                    <button
-                                      key={subject.value}
-                                      type="button"
-                                      role="option"
-                                      aria-selected={field.value === subject.value}
-                                      className={cn(
-                                        "flex w-full rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted",
-                                        field.value === subject.value &&
-                                          "bg-brand-soft text-brand-hover dark:bg-brand/15 dark:text-brand"
-                                      )}
-                                      onClick={() => {
-                                        field.onChange(subject.value);
-                                        setSubjectOpen(false);
-                                      }}
-                                    >
-                                      {subject.label}
-                                    </button>
-                                  ))}
-                                </div>
-                              ) : null}
-                            </div>
-                          </FormControl>
-                          <FormMessage className="place-self-start text-primary-red m-1!" />
-                        </FormItem>
-                      );
-                    }}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="form-label">
+                          {strings.labels.email}
+                          <span className="text-green-600">*</span>
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            {...field}
+                            type="email"
+                            autoComplete="email"
+                            aria-required="true"
+                            placeholder={strings.placeholders.email}
+                            disabled={sending}
+                            readOnly={!hydrated}
+                            aria-busy={!hydrated || undefined}
+                          />
+                        </FormControl>
+                        <FormMessage className="place-self-start text-primary-red m-1!" />
+                      </FormItem>
+                    )}
                   />
-                ) : null}
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="form-label">
-                        {strings.labels.email}
-                        <span className="text-green-600">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          type="email"
-                          autoComplete="email"
-                          aria-required="true"
-                          placeholder={strings.placeholders.email}
-                          disabled={sending}
-                          readOnly={!hydrated}
-                          aria-busy={!hydrated || undefined}
-                        />
-                      </FormControl>
-                      <FormMessage className="place-self-start text-primary-red m-1!" />
-                    </FormItem>
-                  )}
-                />
+                </div>
                 <FormField
                   control={form.control}
                   name="message"
@@ -663,7 +433,7 @@ const ContactForm: FC<ContactFormProps> = ({
                       <FormControl>
                         <Textarea
                           {...field}
-                          rows={8}
+                          rows={4}
                           aria-required="true"
                           placeholder={strings.placeholders.message}
                           disabled={sending}
@@ -675,6 +445,123 @@ const ContactForm: FC<ContactFormProps> = ({
                     </FormItem>
                   )}
                 />
+                <details className="min-w-0 border-y border-border">
+                  <summary className="cursor-pointer py-3 text-sm font-medium">{strings.labels.optional}</summary>
+                  <div className="grid gap-4 pb-4 sm:grid-cols-2">
+                    <FormField
+                      control={form.control}
+                      name="companyName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="form-label">
+                            {strings.labels.companyName}
+                          </FormLabel>
+                          <FormControl>
+                            <Input
+                              {...field}
+                              type="text"
+                              autoComplete="organization"
+                              placeholder={strings.placeholders.companyName}
+                              disabled={sending}
+                              readOnly={!hydrated}
+                              aria-busy={!hydrated || undefined}
+                            />
+                          </FormControl>
+                          <FormMessage className="place-self-start text-primary-red m-1!" />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="form-label">
+                            {strings.labels.phone}
+                          </FormLabel>
+                          <FormControl>
+                            <Input
+                              {...field}
+                              type="tel"
+                              autoComplete="tel"
+                              placeholder={strings.placeholders.phone}
+                              disabled={sending}
+                              readOnly={!hydrated}
+                              aria-busy={!hydrated || undefined}
+                            />
+                          </FormControl>
+                          <FormMessage className="place-self-start text-primary-red m-1!" />
+                        </FormItem>
+                      )}
+                    />
+                    {(
+                      [
+                        {
+                          name: "subject" as const,
+                          label: strings.labels.subject,
+                          options: strings.subjects,
+                          event: "",
+                          param: "subject",
+                        },
+                        {
+                          name: "serviceInterest" as const,
+                          label: strings.labels.serviceInterest,
+                          options: strings.serviceInterests,
+                          event: "service_interest_select",
+                          param: "service_interest",
+                        },
+                        {
+                          name: "aumBand" as const,
+                          label: strings.labels.aumBand,
+                          options: strings.aumBands,
+                          event: "aum_band_select",
+                          param: "aum_band",
+                        },
+                        {
+                          name: "horizon" as const,
+                          label: strings.labels.horizon,
+                          options: strings.horizons,
+                          event: "",
+                          param: "horizon",
+                        },
+                      ] as const
+                    )
+                      .filter((sel) => sel.options?.length)
+                      .map((sel) => (
+                        <FormField
+                          key={sel.name}
+                          control={form.control}
+                          name={sel.name}
+                          render={({ field }) => (
+                            <FormItem className="min-w-0">
+                              <FormLabel className="form-label">{sel.label}</FormLabel>
+                              <FormControl>
+                                <select
+                                  {...field}
+                                  className="min-h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base"
+                                  disabled={sending || !hydrated}
+                                  aria-busy={!hydrated || undefined}
+                                  onChange={(event) => {
+                                    const value = event.target.value;
+                                    field.onChange(value);
+                                    if (sel.event && value) {
+                                      trackEvent(sel.event, { [sel.param]: value, locale: eventLocale });
+                                    }
+                                  }}
+                                >
+                                  <option value="">{strings.placeholders.select}</option>
+                                  {sel.options?.map(({ value, label }) => (
+                                    <option key={value} value={value}>{label}</option>
+                                  ))}
+                                </select>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      ))}
+                  </div>
+                </details>
                 <FormField
                   control={form.control}
                   name="consent"
@@ -711,12 +598,19 @@ const ContactForm: FC<ContactFormProps> = ({
                     </a>
                   </p>
                 ) : null}
+                <div ref={turnstileRef} className="empty:hidden" />
+                {failed && (
+                  <p role="alert" className="text-sm font-medium">
+                    {strings.toasts.error}{" "}
+                    <a href="mailto:contact@ridger.ch" className="underline">contact@ridger.ch</a>
+                  </p>
+                )}
                 <Button
                   type="submit"
                   name="submit"
                   disabled={sending || !hydrated}
                   aria-busy={sending || !hydrated || undefined}
-                  style={{ cursor: "pointer" }}
+                  className="h-auto min-h-11 cursor-pointer whitespace-normal rounded-full"
                 >
                   <HydrationPending hydrated={hydrated} />
                   {sending ? (
@@ -729,7 +623,6 @@ const ContactForm: FC<ContactFormProps> = ({
                   )}
                 </Button>
               </form>
-              <div ref={turnstileRef} className="min-h-0" aria-hidden="true" />
             </Form>
             )}
           </CardContent>

@@ -57,7 +57,7 @@ export default async function ApproachPage(props: {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-5 py-8 sm:px-8 sm:py-10">
       <StructuredData nonce={nonce} data={breadcrumbJsonLd} />
-      <nav aria-label="Breadcrumb" className="mb-3">
+      <nav aria-label={tNav("Breadcrumb")} className="mb-3">
         <ol className="flex items-center gap-1 text-sm text-muted-foreground">
           <li>
             <Link href={`${localePrefix}/`} className="hover:underline">

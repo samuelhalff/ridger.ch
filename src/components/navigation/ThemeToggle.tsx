@@ -1,4 +1,5 @@
 "use client";
+import type { NavData } from "./types";
 import {
   NavigationMenuItem,
   NavigationMenuContent,
@@ -30,7 +31,7 @@ function ListItem({
   );
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ labels }: { labels: NavData["labels"] }) {
   const { setTheme } = useTheme();
 
   return (
@@ -38,12 +39,12 @@ export default function ThemeToggle() {
       <NavigationMenuTrigger className="theme-toggle-trigger flex items-center gap-1 px-2 min-w-[44px] justify-center">
         <Sun className="h-4 w-4 dark:hidden" aria-hidden="true" />
         <Moon className="h-4 w-4 hidden dark:block" aria-hidden="true" />
-        <span className="sr-only">Toggle theme</span>
+        <span className="sr-only">{labels.theme}</span>
       </NavigationMenuTrigger>
       <NavigationMenuContent>
-        <ListItem onClick={() => setTheme("light")}>Light</ListItem>
-        <ListItem onClick={() => setTheme("dark")}>Dark</ListItem>
-        <ListItem onClick={() => setTheme("system")}>System</ListItem>
+        <ListItem onClick={() => setTheme("light")}>{labels.light}</ListItem>
+        <ListItem onClick={() => setTheme("dark")}>{labels.dark}</ListItem>
+        <ListItem onClick={() => setTheme("system")}>{labels.system}</ListItem>
       </NavigationMenuContent>
     </NavigationMenuItem>
   );

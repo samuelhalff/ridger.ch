@@ -75,5 +75,22 @@
         "Answer": "Ja. Wir helfen, den Aufbau zu planen und mit Ihren Anwälten und Beratern zu koordinieren, die für die rechtliche Strukturierung zuständig sind."
       }
     ]
+  },
+  "Example": {
+    "Title": "Beispiel für die Begleitung einer Steuererklärung",
+    "Steps": [
+      {
+        "Title": "Vor dem Termin",
+        "Body": "Ridger holt fehlende Belege bei den Banken ein."
+      },
+      {
+        "Title": "Zur Freigabe",
+        "Body": "Das Treuhandbüro erstellt die Steuererklärung. Die Familie prüft sie und gibt sie frei."
+      },
+      {
+        "Title": "Nach der Einreichung",
+        "Body": "Ridger legt die Bestätigung ab und überwacht die nächste Frist."
+      }
+    ]
   }
 }

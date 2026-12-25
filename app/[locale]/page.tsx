@@ -1,3 +1,5 @@
+import ReportPreview from "@/src/components/platform/report-preview";
+import { buildContactFormStrings } from "@/src/lib/contactFormStrings";
 import { type Metadata } from "next";
 import { headers } from "next/headers";
 import Hero from "@/app/[locale]/home/components/hero";
@@ -36,7 +38,6 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   const nonce = (await headers()).get("x-nonce") || undefined;
   const requestedLocale = params.locale;
   const activeLocale = isValidLocale(requestedLocale) ? requestedLocale : "fr";
-  const t = await getTranslations(activeLocale, "contact");
   const homeT = await getTranslations(activeLocale, "home");
   const heroTranslations = {
     "Hero.Title": homeT("Hero.Title"),
@@ -107,43 +108,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
     },
   ];
 
-  const contactStrings = {
-    title: (t("Title") as string) || "Get in Touch",
-    subtitle: (t("Subtitle") as string) || "",
-    labels: {
-      name: (t("Form.Name") as string) || "Name",
-      companyName:
-        (t("Form.CompanyName") as string) || "Company Name (Optional)",
-      phone: (t("Form.Phone") as string) || "Phone Number (Optional)",
-      email: (t("Form.Email") as string) || "Email",
-      message: (t("Form.Message") as string) || "Message",
-      consent: (t("Form.Consent") as string) || "I consent to being contacted",
-      submit: (t("Form.Submit") as string) || "Submit",
-      sending: (t("Form.Sending") as string) || "Sending...",
-      attributionNotice: t("Form.AttributionNotice") as string,
-      privacyLink: t("Form.PrivacyLink") as string,
-    },
-    placeholders: {
-      name: (t("Form.Placeholders.Name") as string) || "Your name",
-      companyName:
-        (t("Form.Placeholders.CompanyName") as string) || "Company name",
-      phone: (t("Form.Placeholders.Phone") as string) || "Phone number",
-      email: (t("Form.Placeholders.Email") as string) || "email@example.com",
-      message: (t("Form.Placeholders.Message") as string) || "How can we help?",
-    },
-    errors: {
-      required: (t("Errors.Required") as string) || "This field is required",
-      invalidEmail:
-        (t("Errors.InvalidEmail") as string) || "Invalid email address",
-      maxLength: (t("Errors.MaxLength") as string) || "Message is too long",
-      consent: (t("Errors.Consent") as string) || "Please provide consent",
-    },
-    toasts: {
-      success:
-        (t("Form.Success") as string) || "Thanks! We'll get back to you soon.",
-      error: (t("Form.Error") as string) || "Something went wrong.",
-    },
-  } as const;
+  const contactStrings = await buildContactFormStrings(activeLocale);
 
   return (
     <div className="mx-auto w-full pb-4">
@@ -200,7 +165,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           >
             {homeT("Trust.Eyebrow") as string}
           </p>
-          <ul className="col-span-3 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+          <ul className="sm:col-span-3 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
             {trustItems.map((item) => (
               <li key={item.title} className="flex flex-col gap-1.5">
                 <p className="text-[17px] font-semibold tracking-[-0.02em] leading-tight text-foreground">
@@ -220,25 +185,28 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         className="mx-auto my-14 w-full max-w-[1240px] px-5 sm:px-8"
         aria-labelledby="platform-title"
       >
-        <div className="rounded-lg bg-primary px-7 py-12 text-primary-foreground sm:px-12 sm:py-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
-            {homeT("Platform.Eyebrow") as string}
-          </p>
-          <h2
-            id="platform-title"
-            className="font-display mt-3 max-w-[560px] text-[28px] font-light leading-[1.15] tracking-[-0.01em] sm:text-[34px]"
-          >
-            {homeT("Platform.Title") as string}
-          </h2>
-          <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-muted-inverse">
-            {homeT("Platform.Body") as string}
-          </p>
-          <a
-            href={`${localePrefix}/platform/`}
-            className="mt-7 inline-block border-b border-current pb-0.5 font-mono text-[12px] uppercase tracking-[0.1em] transition-opacity hover:opacity-70"
-          >
-            {homeT("Platform.CTA") as string}
-          </a>
+        <div className="grid items-center gap-8 rounded-2xl bg-primary px-5 py-8 text-primary-foreground sm:px-12 sm:py-12 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
+              {homeT("Platform.Eyebrow") as string}
+            </p>
+            <h2
+              id="platform-title"
+              className="font-display mt-3 max-w-[560px] text-[28px] font-light leading-[1.15] tracking-[-0.01em] sm:text-[34px]"
+            >
+              {homeT("Platform.Title") as string}
+            </h2>
+            <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-muted-inverse">
+              {homeT("Platform.Body") as string}
+            </p>
+            <a
+              href={`${localePrefix}/platform/`}
+              className="mt-7 inline-block border-b border-current pb-0.5 font-mono text-[12px] uppercase tracking-[0.1em] transition-opacity hover:opacity-70"
+            >
+              {homeT("Platform.CTA") as string}
+            </a>
+          </div>
+          <ReportPreview locale={activeLocale} />
         </div>
       </section>
 

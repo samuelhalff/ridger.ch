@@ -22,5 +22,10 @@
     "Light": "Hell",
     "Dark": "Dunkel",
     "System": "System"
-  }
+  },
+  "Primary": "Hauptnavigation",
+  "OpenMenu": "Menü öffnen",
+  "Skip": "Zum Inhalt",
+  "Profile": "Ridger im Überblick",
+  "Breadcrumb": "Brotkrumennavigation"
 }

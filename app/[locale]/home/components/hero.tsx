@@ -29,10 +29,10 @@ const Hero = ({ locale, heroIndex, translations, facts }: HeroProps) => {
   const { title, subtitle } = splitTitle(rawTitle);
 
   return (
-    <section className="relative w-full bg-background px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-16 lg:pt-20">
+    <section className="relative w-full bg-background px-5 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-12">
       <div className="mx-auto w-full max-w-[1240px]">
-        <Reveal className="max-w-5xl" from="bottom">
-          <h1 className="text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[14ch] sm:text-6xl md:text-7xl lg:text-8xl">
+        <Reveal className="w-full" from="bottom">
+          <h1 className="text-balance text-[clamp(2rem,9vw,3rem)] hyphens-manual [overflow-wrap:break-word] font-semibold leading-[1.08] tracking-tight text-foreground sm:max-w-[22ch] sm:text-6xl lg:text-7xl">
             {title}
             {subtitle ? (
               <>
@@ -44,11 +44,11 @@ const Hero = ({ locale, heroIndex, translations, facts }: HeroProps) => {
             ) : null}
           </h1>
 
-          <p className="mt-8 max-w-[56ch] text-lg leading-8 text-muted-foreground sm:text-xl">
+          <p className="mt-5 max-w-[65ch] text-lg leading-8 text-muted-foreground sm:text-xl">
             {t("Hero.Description")}
           </p>
 
-          <div className="mt-10 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="mt-6 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
             <Button asChild
                 size="lg"
                 className="btn-main-cta w-full rounded-full bg-foreground px-6 text-base text-background transition-colors hover:text-white sm:w-auto"
@@ -70,7 +70,7 @@ const Hero = ({ locale, heroIndex, translations, facts }: HeroProps) => {
           </p>
 
           {facts && facts.length > 0 && (
-            <div className="mt-16 border-t border-border/50 pt-10 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-10">
+            <div className="mt-8 border-t border-border/50 pt-6 grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-10">
               {facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col gap-2">
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
