@@ -1,20 +1,13 @@
 "use client";
 import { Button } from "@/src/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@/src/components/ui/sheet";
 import LangSwitchMobile from "@/src/components/navigation/LangSwitchMobile";
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import ThemeToggleMobile from "@/src/components/navigation/ThemeToggleMobile";
 import ServicesMobile, {
   normalizePath,
 } from "@/src/components/navigation/ServicesMobile";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { useState } from "react";
 import Link from "next/link";
 import { buildInternalUrl } from "@/src/lib/paths";
 import type { Locale } from "@/src/lib/i18n-locales";
@@ -50,9 +43,22 @@ const MobileMenu = ({
 }) => {
   const [open, setOpen] = useState(false);
 
-  const handleLinkClick = () => {
-    setOpen(false);
-  };
+  const panel = useRef<HTMLDialogElement>(null);
+  const handleLinkClick = () => panel.current?.close();
+
+  // A modal remains in the browser's top layer even when the mobile
+  // navigation is hidden. Release it at the desktop breakpoint.
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const update = () => {
+      if (desktop.matches) panel.current?.close();
+    };
+    update();
+    desktop.addEventListener("change", update);
+    return () => desktop.removeEventListener("change", update);
+  }, [open]);
+
   const localePrefix = locale ? `/${locale}` : "/fr";
   // Localized slug (/fr/approche/), the canonical URL: never the English route directory.
   const approachHref = buildInternalUrl("/approach", (locale || "fr") as Locale);
@@ -60,34 +66,32 @@ const MobileMenu = ({
   const isCurrent = (href: string) => normalizePath(href) === pathname;
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          className={cn(
-            "p-2 text-foreground transition-colors",
-            open ? "text-primary" : "hover:text-primary",
-          )}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          aria-controls="mobile-menu-panel"
-          aria-label={open ? navData.labels.closeMenu : navData.labels.openMenu}
-        >
-          <MobileMenuToggleIcon open={open} />
-        </Button>
-      </SheetTrigger>
-      <SheetContent
-        side="right"
-        className="w-full max-w-[100vw] h-[100svh] sm:h-full overflow-hidden p-0 data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right"
-        hideClose
+    <>
+      <Button
+        type="button"
+        variant="ghost"
+        className={cn(
+          "min-h-11 min-w-11 p-2 text-foreground transition-colors",
+          open ? "text-primary" : "hover:text-primary",
+        )}
+        onClick={() => {
+          panel.current?.showModal();
+          setOpen(true);
+        }}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="mobile-menu-panel"
+        aria-label={open ? navData.labels.closeMenu : navData.labels.openMenu}
+      >
+        <MobileMenuToggleIcon open={open} />
+      </Button>
+      <dialog
+        ref={panel}
         id="mobile-menu-panel"
         aria-label={navData.labels.mobileNavigation}
-        role="dialog"
+        onClose={() => setOpen(false)}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-background p-0 text-foreground backdrop:bg-black/80 motion-safe:open:animate-in motion-safe:open:slide-in-from-right"
       >
-        <SheetTitle className="sr-only">
-          {navData.labels.mobileNavigation}
-        </SheetTitle>
         <div className="flex h-16 items-center px-4 shadow-[0_10px_24px_rgba(20,16,14,0.05)] dark:shadow-[0_10px_24px_rgba(0,0,0,0.24)]">
           <div className="flex-1 flex justify-start">
             <Image
@@ -111,26 +115,25 @@ const MobileMenu = ({
               sizes="100px"
             />
           </div>
-          <SheetTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              className="ml-2 p-2 text-primary transition-colors hover:text-primary"
-              aria-label={navData.labels.closeMenu}
-            >
-              <MobileMenuToggleIcon open className="scale-90" />
-            </Button>
-          </SheetTrigger>
+          <Button
+            type="button"
+            variant="ghost"
+            className="ml-2 min-h-11 min-w-11 p-2 text-primary transition-colors hover:text-primary"
+            onClick={handleLinkClick}
+            aria-label={navData.labels.closeMenu}
+          >
+            <MobileMenuToggleIcon open className="scale-90" />
+          </Button>
         </div>
         <div
-          className="h-[calc(100svh-64px)] md:h-[calc(100vh-64px)] overflow-y-auto pb-24 [&::-webkit-scrollbar]:w-2
+          className="h-[calc(100%-4rem)] overflow-y-auto overscroll-contain pb-24 [&::-webkit-scrollbar]:w-2
   [&::-webkit-scrollbar-track]:bg-gray-100
   [&::-webkit-scrollbar-thumb]:bg-gray-300
   dark:[&::-webkit-scrollbar-track]:bg-neutral-700
   dark:[&::-webkit-scrollbar-thumb]:bg-neutral-500"
           style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
         >
-          <nav className="flex flex-col px-4 mt-3 pb-10 pt-2">
+          {open && <nav aria-label={navData.labels.mobileNavigation} className="flex flex-col px-4 mt-3 pb-10 pt-2">
             <ul className="flex flex-col border-t">
               <li>
                 <Link
@@ -221,10 +224,10 @@ const MobileMenu = ({
               </Suspense>
             </div>
             {/* Footer is server-rendered in layout; omit here to keep client bundle light */}
-          </nav>
+          </nav>}
         </div>
-      </SheetContent>
-    </Sheet>
+      </dialog>
+    </>
   );
 };
 

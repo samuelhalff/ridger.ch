@@ -70,9 +70,10 @@ const submitFormspark = async (payload: Record<string, unknown>) => {
     }
     return;
   }
-  const res = await runWithTimeout(
-    (signal) =>
-      fetch(FORMSPARK_ACTION_URL, {
+  await runWithTimeout(
+    async (signal) => {
+      const res = await fetch(FORMSPARK_ACTION_URL, {
+        redirect: "error",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -80,13 +81,18 @@ const submitFormspark = async (payload: Record<string, unknown>) => {
         },
         body: JSON.stringify(payload),
         signal,
-      }),
+      });
+      if (res.status !== 200 || res.redirected) {
+        throw new Error(`Formspark contact failed (${res.status})`);
+      }
+      const receipt: unknown = await res.json();
+      if (!receipt || typeof receipt !== "object" || Array.isArray(receipt)) {
+        throw new Error("Missing Formspark confirmation");
+      }
+    },
     FORMSPARK_TIMEOUT_MS,
     "formspark_contact",
   );
-  if (!res.ok) {
-    throw new Error(`Formspark contact failed (${res.status})`);
-  }
 };
 
 // Minimal in-memory IP throttle: the /api matcher bypasses middleware, so the

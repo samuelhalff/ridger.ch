@@ -17,8 +17,8 @@ import {
   FormMessage,
 } from "@/src/components/ui/form";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import type { Resolver } from "react-hook-form";
+import type { FormValues } from "@/src/lib/contact-validation";
 import { Input } from "@/src/components/ui/input";
 import { Button } from "@/src/components/ui/button";
 import { Checkbox } from "@/src/components/ui/checkbox";
@@ -108,11 +108,14 @@ const useTurnstile = () => {
     };
   }, []);
 
-  return { token, containerRef };
+  // A token may already be consumed even when the downstream CRM failed.
+  const renew = () => {
+    setToken("");
+    const id = widgetIdRef.current;
+    if (id !== null) window.turnstile?.reset(id);
+  };
+  return { token, containerRef, renew };
 };
-
-// We keep the types and defaults outside the component
-type FormValues = z.infer<ReturnType<typeof createFormSchema>>;
 
 const defaultValues = {
   firstName: "",
@@ -126,31 +129,6 @@ const defaultValues = {
   horizon: "",
   serviceInterest: "",
 };
-
-// Build the schema from provided error messages (server-supplied)
-const createFormSchema = (errors: {
-  required: string;
-  invalidEmail: string;
-  maxLength: string;
-  consent: string;
-}) =>
-  z.object({
-    firstName: z.string().min(1, { message: errors.required }),
-    email: z.string().email({ message: errors.invalidEmail }),
-    companyName: z.string().optional(),
-    phone: z.string().optional(),
-    subject: z.string().optional(),
-    aumBand: z.string().optional(),
-    horizon: z.string().optional(),
-    serviceInterest: z.string().optional(),
-    message: z
-      .string()
-      .min(1, { message: errors.required })
-      .max(500, { message: errors.maxLength }),
-    consent: z.boolean().refine((val) => val === true, {
-      message: errors.consent,
-    }),
-  });
 
 interface ContactFormProps {
   showTitle?: boolean;
@@ -230,6 +208,14 @@ const ContactForm: FC<ContactFormProps> = ({
     return () => window.removeEventListener("cookie-consent-changed", sync);
   }, []);
   const [failed, setFailed] = useState(false);
+  const failureRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (!failed) return;
+    const alert = failureRef.current;
+    if (document.activeElement === document.body || alert?.closest("form")?.contains(document.activeElement)) {
+      alert?.focus();
+    }
+  }, [failed]);
   const [sending, setSending] = React.useState(false);
   // Durable confirmation, shown only after the server confirmed the lead store accepted it.
   const [sent, setSent] = React.useState(false);
@@ -242,18 +228,27 @@ const ContactForm: FC<ContactFormProps> = ({
   }, [sent]);
   const eventLocale = pageLocale;
 
-  // Memoize schema based on provided error strings
-  const formSchema = useMemo(
-    () => createFormSchema(strings.errors),
-    [strings.errors]
-  );
+  // Keep the form in the initial HTML. Fetch validation on first use.
+  const resolver = useMemo<Resolver<FormValues>>(() => {
+    let validate: Resolver<FormValues> | undefined;
+    return async (...args) => {
+      try {
+        validate ??= (await import("@/src/lib/contact-validation")).contactResolver(strings.errors);
+      } catch {
+        // A registered field error blocks submission even if the chunk is offline.
+        setFailed(true);
+        return { values: {}, errors: { consent: { type: "load" } } };
+      }
+      return validate(...args);
+    };
+  }, [strings.errors]);
 
   const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+    resolver,
     defaultValues,
     mode: "onTouched",
   });
-  const { token: turnstileToken, containerRef: turnstileRef } = useTurnstile();
+  const { token: turnstileToken, containerRef: turnstileRef, renew } = useTurnstile();
 
   const formStartTracked = React.useRef(false);
   const handleFormFocus = () => {
@@ -266,8 +261,15 @@ const ContactForm: FC<ContactFormProps> = ({
     });
   };
 
+  // Lock before validation so concurrent Enter and click cannot reuse a token.
+  const submitting = useRef(false);
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setFailed(false);
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      // Do not reset a challenge that the visitor may be completing.
+      setFailed(true);
+      return;
+    }
     setSending(true);
     let errorType = "network";
     try {
@@ -322,8 +324,20 @@ const ContactForm: FC<ContactFormProps> = ({
         locale: eventLocale,
       });
       setFailed(true);
+      if (turnstileToken) renew();
     } finally {
       setSending(false);
+    }
+  };
+
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!hydrated || submitting.current) return;
+    submitting.current = true;
+    try {
+      await form.handleSubmit(onSubmit)(event);
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -361,7 +375,7 @@ const ContactForm: FC<ContactFormProps> = ({
                 className="flex scroll-mt-28 flex-col gap-4"
                 id="contact-form"
                 method="post"
-                onSubmit={form.handleSubmit(onSubmit)}
+                onSubmit={submit}
                 onFocusCapture={handleFormFocus}
                 aria-busy={sending || !hydrated || undefined}
               >
@@ -384,6 +398,7 @@ const ContactForm: FC<ContactFormProps> = ({
                             {...field}
                             type="text"
                             autoComplete="name"
+                            maxLength={120}
                             aria-required="true"
                             placeholder={strings.placeholders.name}
                             disabled={sending}
@@ -436,6 +451,7 @@ const ContactForm: FC<ContactFormProps> = ({
                           rows={4}
                           aria-required="true"
                           placeholder={strings.placeholders.message}
+                          maxLength={500}
                           disabled={sending}
                           readOnly={!hydrated}
                           aria-busy={!hydrated || undefined}
@@ -461,6 +477,7 @@ const ContactForm: FC<ContactFormProps> = ({
                               {...field}
                               type="text"
                               autoComplete="organization"
+                              maxLength={160}
                               placeholder={strings.placeholders.companyName}
                               disabled={sending}
                               readOnly={!hydrated}
@@ -484,6 +501,7 @@ const ContactForm: FC<ContactFormProps> = ({
                               {...field}
                               type="tel"
                               autoComplete="tel"
+                              maxLength={80}
                               placeholder={strings.placeholders.phone}
                               disabled={sending}
                               readOnly={!hydrated}
@@ -600,7 +618,7 @@ const ContactForm: FC<ContactFormProps> = ({
                 ) : null}
                 <div ref={turnstileRef} className="empty:hidden" />
                 {failed && (
-                  <p role="alert" className="text-sm font-medium">
+                  <p ref={failureRef} tabIndex={-1} role="alert" className="scroll-mt-28 text-sm font-medium">
                     {strings.toasts.error}{" "}
                     <a href="mailto:contact@ridger.ch" className="underline">contact@ridger.ch</a>
                   </p>

@@ -5,13 +5,12 @@ import { buildInternalUrl } from "@/src/lib/paths";
 import type { Locale } from "@/src/lib/i18n-locales";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import Image from "next/image";
-import Defer from "@/src/components/Defer";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import ServicesDropdown from "@/src/components/navigation/ServicesDropdown";
 import type { NavData } from "@/src/components/navigation/types";
 import HeaderControls from "@/src/components/navigation/HeaderControls";
-import MobileMenuIsland from "@/src/components/navigation/MobileMenuIsland";
+import MobileMenu from "@/src/components/navigation/MobileMenu";
 
 export default function NavbarClient({
   locale,
@@ -182,16 +181,8 @@ export default function NavbarClient({
             </nav>
           </div>
 
-          {/* Mobile menu (client-only, deferred with safety maxDelay) */}
           <div className="flex md:hidden">
-            <Defer
-              rootMargin="100px"
-              idle={150}
-              maxDelay={1800}
-              placeholder={null}
-            >
-              <MobileMenuIsland locale={locale} navData={navData} />
-            </Defer>
+            <MobileMenu locale={locale} navData={navData} />
           </div>
         </div>
       </nav>
