@@ -281,6 +281,11 @@
   }
 
   /* Header CLS guards: reserve space before client controls hydrate */
+  html:has(#mobile-menu-panel[open]),
+  body:has(#mobile-menu-panel[open]) {
+    overflow: hidden;
+  }
+
   .site-header,
   .site-header-inner {
     min-height: 4rem;

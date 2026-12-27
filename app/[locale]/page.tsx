@@ -117,7 +117,14 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <Hero
           locale={activeLocale}
           translations={heroTranslations}
-          facts={heroFacts}
+          preview={
+            <div className="d-ink border-t-2 border-brand px-5 pb-3 pt-6 sm:px-8 sm:pb-5 sm:pt-8">
+              <ReportPreview locale={activeLocale} statement />
+              <a href={`${localePrefix}/platform/`} className="d-link mt-3 inline-flex min-h-12 items-center gap-2 font-medium">
+                {homeT("Platform.CTA") as string} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          }
         />
       </section>
 
@@ -183,7 +190,17 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
               {homeT("Platform.CTA") as string}
             </a>
           </div>
-          <ReportPreview locale={activeLocale} />
+          <dl className="divide-y divide-white/25 border-y border-white/25">
+            {heroFacts.map((fact) => (
+              <div key={fact.label} className="grid gap-x-4 gap-y-1 py-5 sm:grid-cols-[2fr_3fr]">
+                <dt className="text-sm leading-6 text-muted-foreground">{fact.label.replace(/^\/\/\s*/, "")}</dt>
+                <dd className="min-w-0">
+                  <span className="d-h3 block">{fact.value}</span>
+                  <span className="mt-1 block text-[15px] leading-6 text-muted-foreground">{fact.sub}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

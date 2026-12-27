@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { createFormSchema } from "./contact-validation";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 
@@ -70,4 +71,26 @@ test("formulaire de contact : champs texte en lecture seule et listes/case désa
 test("aucune capture ni rejeu d'événements dans le chargeur différé", () => {
   const loader = src("./defer-next-scripts.ts");
   assert.doesNotMatch(loader, /addEventListener|preventDefault|requestSubmit|dispatchEvent/);
+});
+
+test("contact : verrou avant validation, nouvelle vérification après échec, limites du serveur", () => {
+  const form = src("../components/ui/contact-form.tsx");
+  assert.match(form, /submitting.current = true;\s+try \{\s+await form.handleSubmit/);
+  assert.match(form, /if \(turnstileToken\) renew\(\)/);
+  assert.match(form, /setToken\(""\);[\s\S]{0,130}turnstile\?\.reset\(id\)/);
+  for (const limit of [120, 160, 80, 500]) assert.ok(form.includes(`maxLength={${limit}}`));
+});
+
+test("contact : validation à la demande, champs obligatoires après suppression des espaces", () => {
+  const form = src("../components/ui/contact-form.tsx");
+  assert.ok(form.includes('import("@/src/lib/contact-validation")'));
+  assert.doesNotMatch(form, /from "zod"/);
+  const schema = createFormSchema({ required: "required", invalidEmail: "email", maxLength: "max", consent: "consent" });
+  const valid = { firstName: " Test ", email: " test@example.org ", message: " Message ", consent: true };
+  assert.equal(schema.parse(valid).message, "Message");
+  for (const field of ["firstName", "email", "message"]) {
+    assert.equal(schema.safeParse({ ...valid, [field]: "   " }).success, false);
+  }
+  assert.equal(schema.safeParse({ ...valid, consent: false }).success, false);
+  assert.equal(schema.safeParse({ ...valid, message: "a".repeat(501) }).success, false);
 });
