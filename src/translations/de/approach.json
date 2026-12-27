@@ -3,6 +3,17 @@
     "Title": "Unser Ansatz",
     "Description": "Ridger ist ein unabhängiges Family Office, das auf Ihre Interessen ausgerichtet ist. Wir koordinieren, konsolidieren und überwachen, ohne jemals Ihre Vermögenswerte anstelle Ihrer Banken und Vermögensverwalter zu verwalten."
   },
+  "Fees": {
+      "Title": "Honorare",
+      "Lead": "Nur die Familie zahlt unser Honorar. Wir erhalten keine Provisionen oder Retrozessionen von Banken oder Vermögensverwaltern.",
+      "Intro": "Die Höhe des Honorars hängt ab von:",
+      "Factors": [
+          "der Komplexität und dem Umfang der gewünschten Leistungen",
+          "der Zeit und den Mitteln, die für Ihr Mandat eingesetzt werden",
+          "den marktüblichen Tarifen für vergleichbare Dienstleistungen",
+          "den besonderen Bedingungen Ihrer Dienstleistungsvereinbarung"
+      ]
+  },
   "Sections": [
     {
       "Title": "Unabhängigkeit",

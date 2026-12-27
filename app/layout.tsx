@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ),
   // No title template: every page sets its full title (brand included) via
   // src/translations/<locale>/metadata.json, so a template would double the brand.
-  title: "Ridger - Swiss Multi-Family Office",
+  title: "Ridger - Swiss Multi-family office",
   description:
     "Digital-first Swiss multi-family office. Accounting, tax, payroll, corporate administration and family office coordination for entrepreneurs, families and international companies.",
   keywords:

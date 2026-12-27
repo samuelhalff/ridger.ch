@@ -227,37 +227,35 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
           <div
             ref={dialogRef}
             tabIndex={-1}
-            className="mx-auto mb-4 max-w-4xl rounded-lg border-t border-border bg-card p-4 shadow-lg focus:outline-none"
+            className="w-full border-t border-border bg-card shadow-lg focus:outline-none"
           >
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <div className="text-sm leading-relaxed">
-                <p id="cookie-consent-title" className="font-medium mb-1">
-                  {labels.Title}
-                </p>
-                <p>
-                  {labels.Text}{" "}
-                  <Link
-                    href={legalCookiesHref}
-                    className="underline"
-                    prefetch={false}
-                  >
-                    {labels.LearnMore}
-                  </Link>
-                  .
-                </p>
-              </div>
-              <div className="flex gap-2 shrink-0">
+            <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2 sm:px-8 sm:py-3 md:gap-x-8">
+              <p id="cookie-consent-title" className="text-xs font-medium leading-4 sm:text-sm md:col-start-1 md:row-start-1">
+                {labels.Title}
+              </p>
+              <p className="col-span-2 text-xs leading-[1.35] sm:text-[13px] sm:leading-normal md:col-span-1 md:col-start-1 md:row-start-2">
+                {labels.Text}{" "}
+                <Link
+                  href={legalCookiesHref}
+                  className="underline"
+                  prefetch={false}
+                >
+                  {labels.LearnMore}
+                </Link>
+                .
+              </p>
+              <div className="col-start-2 row-start-1 flex shrink-0 gap-2 md:row-span-2">
                 <button
                   type="button"
                   onClick={enableMinimal}
-                  className="inline-flex items-center justify-center rounded-md bg-surface-warm px-3 py-2 text-sm shadow-sm hover:bg-muted"
+                  className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center rounded-md bg-surface-warm px-3 text-sm shadow-sm hover:bg-muted"
                 >
                   {minimalLabel}
                 </button>
                 <button
                   type="button"
                   onClick={accept}
-                  className="inline-flex items-center justify-center rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:opacity-90"
+                  className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center rounded-md bg-primary px-3 text-sm text-primary-foreground hover:opacity-90"
                 >
                   {fullLabel}
                 </button>

@@ -4,8 +4,8 @@
     "Description": "Family office nouvelle génération à Genève : reporting consolidé, coordination de vos conseillers et discrétion suisse. Ridger ne gère pas d'actifs."
   },
   "Hero": {
-    "Title": "Un family office nouvelle génération",
-    "Description": "Ridger est un multi-family office genevois qui coordonne, consolide et rend compte pour les familles et leurs structures, sans gérer d'actifs ni donner de conseil en placement.",
+    "Title": "Multi-family office indépendant à Genève",
+    "Description": "Ridger coordonne, consolide et rend compte pour les familles et leurs structures, sans gérer d'actifs ni donner de conseil en placement.",
     "CTA": "Demander un entretien confidentiel",
     "NextStep": "Premier entretien confidentiel et sans engagement à Genève ou à distance. Seule la famille nous rémunère, sans commission ni rétrocession des banques ou des gérants.",
     "SecondaryCTA": "Demander un entretien confidentiel",
@@ -29,28 +29,14 @@
         "Value": "Suisse",
         "Sub": "Données hébergées en Suisse, secret professionnel, réponse sous un jour ouvré."
       }
-    }
+    },
+    "FitLink": "Notre approche et nos honoraires"
   },
   "Services": {
     "Eyebrow": "Nos services",
     "Title": "Ce dont votre famille a besoin, sous un seul toit.",
     "Subtitle": "",
     "HubIntro": "Ridger est un multi-family office basé à Genève, qui travaille avec des familles dans toute la Suisse. Nous faisons office de family office externalisé : l'organisation d'un single family office, sans avoir à en créer un. Pour les familles qui envisagent la création d'un single family office, nous aidons à planifier et à coordonner sa mise en place avec leurs avocats et conseillers, qui en assurent la structuration juridique."
-  },
-  "Trust": {
-    "Eyebrow": "Nos engagements",
-    "DataResidency": {
-      "Title": "Données en Suisse",
-      "Description": "Vos documents et vos données sont hébergés en Suisse, partagés uniquement avec les personnes que vous désignez."
-    },
-    "Secrecy": {
-      "Title": "Secret professionnel",
-      "Description": "La confidentialité est au cœur de notre métier, à chaque échange et à chaque étape."
-    },
-    "Response": {
-      "Title": "Réponse sous un jour ouvré",
-      "Description": "Un interlocuteur unique qui connaît vos dossiers et vous répond dans un délai d'un jour ouvré."
-    }
   },
   "How": {
     "Eyebrow": "Notre façon de travailler",
@@ -74,10 +60,9 @@
     "Eyebrow": "Pourquoi Ridger",
     "Title": "Un regard indépendant sur votre patrimoine",
     "Content": [
-      "En tant que multi family office digital, nous suivons votre patrimoine sans nous substituer à vos banques ni à vos gérants.",
+      "En tant que multi-family office digital, nous suivons votre patrimoine sans nous substituer à vos banques ni à vos gérants.",
       "Notre indépendance est la condition d'un regard objectif. Nous n'avons aucun produit à placer, aucune transaction à provoquer ; notre seule mission est de vous donner une vue claire et de coordonner vos conseillers.",
-      "Nous préparons les décisions et en assurons le suivi. Vous gardez la main sur chaque choix.",
-      "La confidentialité et la discrétion guident chacun de nos gestes. Vos données sont hébergées en Suisse et ne sont partagées qu'avec les personnes que vous désignez."
+      "Nous préparons les décisions et en assurons le suivi. Vous gardez la main sur chaque choix."
     ],
     "Quality": {
       "Title": "Transparence sur les frais",
@@ -98,7 +83,7 @@
   "Platform": {
     "Eyebrow": "La plateforme",
     "Title": "Toutes vos affaires, dans un espace unique",
-    "Body": "Fortune consolidée, positions par banque, immobilier, documents et rapports : votre famille suit l'ensemble depuis un espace sécurisé, hébergé en Suisse, mis à jour en continu.",
+    "Body": "Fortune consolidée, positions par banque, immobilier, documents et rapports : votre famille suit l'ensemble depuis un espace sécurisé, mis à jour en continu.",
     "CTA": "Découvrir la plateforme"
   }
 }

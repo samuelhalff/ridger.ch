@@ -1,11 +1,11 @@
 {
   "default": {
     "title": "Ridger | Family Office in Genf",
-    "description": "Digitales Multi Family Office in Genf: konsolidiertes Reporting, Anlageüberwachung, Koordination und administrative Aufsicht. Ohne Vermögensverwaltung.",
-    "keywords": "Family Office Schweiz, Family Office Genf, Multi Family Office, Vermögensberichterstattung, Familiengovernance",
+    "description": "Digitales Multi-Family-Office in Genf: konsolidiertes Reporting, Anlageüberwachung, Koordination und administrative Aufsicht. Ohne Vermögensverwaltung.",
+    "keywords": "Family Office Schweiz, Family Office Genf, Multi-Family-Office, Vermögensberichterstattung, Familiengovernance",
     "topics": [
       "Family Office Genf",
-      "Multi Family Office Schweiz",
+      "Multi-Family-Office Schweiz",
       "konsolidiertes Reporting",
       "Anlageüberwachung",
       "Familiengovernance"
@@ -17,7 +17,7 @@
     "/": {
       "title": "Family Office in Genf | Ridger",
       "description": "Multi-Family-Office mit Sitz in Genf: konsolidiertes Reporting, Koordination Ihrer Berater, ausgelagertes Family Office. Keine Vermögensverwaltung.",
-      "keywords": "Family Office Genf, Multi Family Office Schweiz, Vermögensberichterstattung, Family Office Koordination, ausgelagertes Family Office, Single Family Office gründen"
+      "keywords": "Family Office Genf, Multi-Family-Office Schweiz, Vermögensberichterstattung, Family Office Koordination, ausgelagertes Family Office, Single Family Office gründen"
     },
     "/approach": {
       "title": "Unser Ansatz | Ridger",
@@ -27,7 +27,7 @@
     "/contact": {
       "title": "Vertrauliches Gespräch | Ridger",
       "description": "Fragen Sie ein vertrauliches Gespräch mit Ridger an, Family Office in Genf. Antwort innerhalb eines Werktags, strikte Diskretion.",
-      "keywords": "Kontakt Family Office Genf, vertrauliches Gespräch, Multi Family Office Schweiz"
+      "keywords": "Kontakt Family Office Genf, vertrauliches Gespräch, Multi-Family-Office Schweiz"
     },
     "/advisers": {
       "title": "Family Office für Anwälte und Banker | Ridger",
@@ -42,7 +42,7 @@
     "/services": {
       "title": "Family-Office-Leistungen Genf | Ridger",
       "description": "Ausgelagertes Family Office in Genf: konsolidiertes Reporting, Anlageüberwachung, Koordination, Governance, Steuern, Immobilien und Haushalt.",
-      "keywords": "Family Office Leistungen Genf, konsolidiertes Reporting, Anlageüberwachung, Family Office Koordination, ausgelagertes Family Office, Single Family Office gründen, Multi Family Office Schweiz"
+      "keywords": "Family Office Leistungen Genf, konsolidiertes Reporting, Anlageüberwachung, Family Office Koordination, ausgelagertes Family Office, Single Family Office gründen, Multi-Family-Office Schweiz"
     },
     "/services/consolidated-reporting": {
       "title": "Unabhängiges konsolidiertes Reporting | Ridger",
@@ -142,7 +142,7 @@
     "/ai-profile": {
       "title": "Ridger-Profil für KI-Assistenten",
       "description": "Faktisches Profil von Ridger: Identität, Adresse in Genf, Family-Office-Leistungen, betreute Regionen, Zugehörigkeiten und Grenzen (keine Verwaltung).",
-      "keywords": "Ridger, Family Office Genf, KI-Assistenten, konsolidiertes Reporting, Multi Family Office"
+      "keywords": "Ridger, Family Office Genf, KI-Assistenten, konsolidiertes Reporting, Multi-Family-Office"
     },
     "/platform": {
       "title": "Die Plattform | Ridger",

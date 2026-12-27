@@ -42,7 +42,7 @@ export default function ArticleStructuredData({
     sameAs: ["https://www.linkedin.com/company/ridger-mfo/"],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "26 Boulevard Georges Favon",
+      streetAddress: "boulevard Georges-Favon 26",
       addressLocality: "Genève",
       postalCode: "1204",
       addressCountry: "CH",

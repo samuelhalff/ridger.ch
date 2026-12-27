@@ -1,11 +1,11 @@
 {
   "default": {
     "title": "Ridger | Family office à Genève",
-    "description": "Multi family office digital à Genève : reporting consolidé, surveillance des investissements, coordination et supervision administrative. Sans gestion d'actifs.",
-    "keywords": "family office suisse, family office genève, multi family office, reporting consolidé, gouvernance familiale",
+    "description": "Multi-family office digital à Genève : reporting consolidé, surveillance des investissements, coordination et supervision administrative. Sans gestion d'actifs.",
+    "keywords": "family office suisse, family office genève, multi-family office, reporting consolidé, gouvernance familiale",
     "topics": [
       "family office genève",
-      "multi family office suisse",
+      "multi-family office suisse",
       "reporting consolidé",
       "surveillance des investissements",
       "gouvernance familiale"
@@ -15,9 +15,9 @@
   },
   "pages": {
     "/": {
-      "title": "Multi family office à Genève | Ridger",
+      "title": "Multi-family office à Genève | Ridger",
       "description": "Multi-family office en Suisse, basé à Genève : reporting consolidé, coordination des conseillers, family office externalisé. Ridger ne gère pas d'actifs.",
-      "keywords": "family office genève, multi family office suisse, reporting consolidé, coordination family office, family office externalisé, création single family office"
+      "keywords": "family office genève, multi-family office suisse, reporting consolidé, coordination family office, family office externalisé, création single family office"
     },
     "/approach": {
       "title": "Notre approche | Ridger",
@@ -27,7 +27,7 @@
     "/contact": {
       "title": "Entretien confidentiel | Ridger",
       "description": "Demandez un entretien confidentiel avec Ridger, family office à Genève. Réponse sous un jour ouvré, discrétion stricte.",
-      "keywords": "contact family office genève, entretien confidentiel, multi family office suisse"
+      "keywords": "contact family office genève, entretien confidentiel, multi-family office suisse"
     },
     "/advisers": {
       "title": "Apporteurs d'affaires family office | Ridger",
@@ -147,7 +147,7 @@
     "/ai-profile": {
       "title": "Profil Ridger pour assistants IA",
       "description": "Profil factuel de Ridger : identité, adresse à Genève, services family office, régions servies, affiliations et limites (aucune gestion d'actifs).",
-      "keywords": "Ridger, family office genève, assistants IA, reporting consolidé, multi family office"
+      "keywords": "Ridger, family office genève, assistants IA, reporting consolidé, multi-family office"
     }
   },
   "dynamic": {

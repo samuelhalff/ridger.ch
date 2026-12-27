@@ -3,11 +3,11 @@ import { tidyTitle } from "@/src/lib/typography";
 import SectionHeading from "@/src/components/site/section-heading";
 import { FaqList } from "@/src/components/site/page-faq";
 
-// Questions 1..5 (6..10 are shown on /services), same set as the FAQPage
-// JSON-LD of the home page.
-const faq = Array.from({ length: 5 }).map((_, i) => ({
-  questionKey: `Question${i + 1}`,
-  answerKey: `Answer${i + 1}`,
+// Questions 1..5 (6..10 are shown on /services). Question 4 is answered under
+// the hero, so it is not listed again here; it stays in the page's FAQPage JSON-LD.
+const faq = [1, 2, 3, 5].map((i) => ({
+  questionKey: `Question${i}`,
+  answerKey: `Answer${i}`,
 }));
 
 export default async function FAQ() {

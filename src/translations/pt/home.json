@@ -4,8 +4,8 @@
     "Description": "Family office de nova geração em Genebra: reporting consolidado, coordenação dos seus consultores e discrição suíça. A Ridger não gere ativos."
   },
   "Hero": {
-    "Title": "Um family office de nova geração",
-    "Description": "A Ridger é um multi-family office genebrino que coordena, consolida e presta contas às famílias e às suas estruturas, sem gerir ativos nem prestar aconselhamento em investimentos.",
+    "Title": "Multi-family office independente em Genebra",
+    "Description": "A Ridger coordena, consolida e presta contas às famílias e às suas estruturas, sem gerir ativos nem prestar aconselhamento em investimentos.",
     "CTA": "Solicitar uma entrevista confidencial",
     "NextStep": "Primeira reunião confidencial e sem compromisso em Genebra ou à distância. Só a família paga os nossos honorários. Não recebemos comissões nem retrocessões de bancos ou gestores.",
     "SecondaryCTA": "Solicitar uma entrevista confidencial",
@@ -29,28 +29,14 @@
         "Value": "Suíça",
         "Sub": "Dados alojados na Suíça, sigilo profissional, resposta no prazo de um dia útil."
       }
-    }
+    },
+    "FitLink": "A nossa abordagem e os nossos honorários"
   },
   "Services": {
     "Eyebrow": "Os nossos serviços",
     "Title": "O que a sua família precisa, sob um único teto.",
     "Subtitle": "",
     "HubIntro": "A Ridger é um multi-family office sediado em Genebra, que trabalha com famílias em toda a Suíça. Funcionamos como family office externalizado: a organização de um single family office, sem ter de o criar. Para as famílias que pensam em criar o seu próprio single family office, ajudamos a planear e a coordenar a sua implementação com os seus advogados e consultores, que tratam da estrutura jurídica."
-  },
-  "Trust": {
-    "Eyebrow": "Os nossos compromissos",
-    "DataResidency": {
-      "Title": "Dados na Suíça",
-      "Description": "Os seus documentos e os seus dados são alojados na Suíça, partilhados apenas com as pessoas que designar."
-    },
-    "Secrecy": {
-      "Title": "Sigilo profissional",
-      "Description": "A confidencialidade está no centro do nosso ofício, em cada conversa e em cada etapa."
-    },
-    "Response": {
-      "Title": "Resposta em um dia útil",
-      "Description": "Um interlocutor único que conhece os seus dossiês e lhe responde no prazo de um dia útil."
-    }
   },
   "How": {
     "Eyebrow": "A nossa forma de trabalhar",
@@ -74,10 +60,9 @@
     "Eyebrow": "Porquê a Ridger",
     "Title": "Um olhar independente sobre o seu património",
     "Content": [
-      "Como multi family office digital, acompanhamos o seu património sem substituir os seus bancos nem os seus gestores.",
+      "Como multi-family office digital, acompanhamos o seu património sem substituir os seus bancos nem os seus gestores.",
       "A nossa independência é a condição de um olhar objetivo. Não temos qualquer produto para colocar, nem qualquer transação para provocar; a nossa única missão é dar-lhe uma visão clara e coordenar os seus consultores.",
-      "Preparamos as decisões e acompanhamos a sua execução. A família mantém o controlo de cada escolha.",
-      "A confidencialidade e a discrição orientam cada um dos nossos gestos. Os seus dados são alojados na Suíça e apenas são partilhados com as pessoas que designar."
+      "Preparamos as decisões e acompanhamos a sua execução. A família mantém o controlo de cada escolha."
     ],
     "Quality": {
       "Title": "Transparência sobre os custos",
@@ -98,7 +83,7 @@
   "Platform": {
     "Eyebrow": "A plataforma",
     "Title": "Todos os seus assuntos, num espaço único",
-    "Body": "Património consolidado, posições por banco, imobiliário, documentos e relatórios: a sua família acompanha o conjunto a partir de um espaço seguro, alojado na Suíça, atualizado em contínuo.",
+    "Body": "Património consolidado, posições por banco, imobiliário, documentos e relatórios: a sua família acompanha o conjunto a partir de um espaço seguro, atualizado em contínuo.",
     "CTA": "Descobrir a plataforma"
   }
 }

@@ -3,6 +3,17 @@
     "Title": "A nossa abordagem",
     "Description": "A Ridger é um family office independente, alinhado com os seus interesses. Coordenamos, consolidamos e supervisionamos, sem nunca gerir os seus ativos em substituição dos seus bancos e gestores."
   },
+  "Fees": {
+      "Title": "Honorários",
+      "Lead": "Só a família paga os nossos honorários. Não recebemos comissões nem retrocessões de bancos ou gestores.",
+      "Intro": "O montante dos honorários depende de:",
+      "Factors": [
+          "a complexidade e o âmbito dos serviços solicitados",
+          "o tempo e os recursos dedicados ao seu mandato",
+          "as tarifas de mercado para serviços profissionais comparáveis",
+          "as condições específicas do seu contrato de serviços"
+      ]
+  },
   "Sections": [
     {
       "Title": "Independência",
