@@ -129,7 +129,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               className="hidden dark:block"
               src="/assets/ridger--light.svg"
               width={100}
-              height={40}
+              height={34}
               alt="Logo Ridger"
               sizes="(max-width: 768px) 88px, 100px"
               loading="lazy"
@@ -139,7 +139,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
               className="dark:hidden"
               src="/assets/ridger--color.svg"
               width={100}
-              height={40}
+              height={34}
               alt="Logo Ridger"
               sizes="(max-width: 768px) 88px, 100px"
               loading="lazy"
