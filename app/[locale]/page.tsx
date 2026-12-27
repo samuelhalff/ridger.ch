@@ -1,3 +1,4 @@
+import { buildInternalUrl } from "@/src/lib/paths";
 import ReportPreview from "@/src/components/platform/report-preview";
 import { buildContactFormStrings } from "@/src/lib/contactFormStrings";
 import { type Metadata } from "next";
@@ -128,6 +129,11 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         />
       </section>
 
+      <section className="d-frame border-t border-border py-8" aria-labelledby="fit-title">
+        <h2 id="fit-title" className="d-h3 text-foreground">{faq.Question4}</h2>
+        <p className="mt-3 max-w-[70ch] text-base leading-7 text-muted-foreground">{faq.Answer4}</p>
+        <a href={buildInternalUrl("/approach", activeLocale)} className="mt-3 inline-flex min-h-11 items-center font-medium underline underline-offset-4">{(await getTranslations(activeLocale, "navbar"))("Approach") as string}</a>
+      </section>
       <Services locale={activeLocale} />
 
       {howSteps.length > 0 ? (

@@ -1,3 +1,4 @@
+import { OperatorRegisterLink } from "@/src/components/platform/reporting-guide";
 import PageFaq from "@/src/components/site/page-faq";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -129,6 +130,7 @@ export default async function ApproachPage(props: {
             </a>.
           </p>
           <p className="text-base leading-7 text-muted-foreground">{tLegal("Terms.Contact.Address")}</p>
+          <OperatorRegisterLink locale={locale} />
           <a href="mailto:contact@ridger.ch" className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">contact@ridger.ch</a>
         </div>
       </section>
