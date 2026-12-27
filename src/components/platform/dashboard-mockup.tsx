@@ -426,7 +426,7 @@ export default function DashboardMockup({ strings }: { strings: PlatformStrings 
           <label className="block border-b border-[#d9d2c5] p-4 text-sm text-[#1e3a32] md:hidden">
             {strings.sidebar.mobileNavLabel}
             <select
-              className="mt-1 min-h-11 w-full rounded-md border border-[#9a7b4f] bg-white px-3 text-base"
+              className="select-chevron mt-1 min-h-11 w-full appearance-none rounded-md border border-[#9a7b4f] bg-white pl-3 pr-10 text-base"
               value={active}
               aria-controls={panelId}
               onChange={(event) => setActive(event.target.value as NavKey)}

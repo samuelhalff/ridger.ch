@@ -27,6 +27,7 @@ interface ProgressiveResourceGridProps {
     By?: string;
     Published?: string;
   };
+  categoryFilter: string;
   categoryLabels: ResourceCategoryLabels;
   step?: number;
   loadMoreLabel: string;
@@ -37,6 +38,7 @@ export default function ProgressiveResourceGrid({
   articles,
   locale,
   labels,
+  categoryFilter,
   categoryLabels,
   step = 12,
   loadMoreLabel,
@@ -64,36 +66,43 @@ export default function ProgressiveResourceGrid({
     setVisibleCount(Math.min(step, nextTotal));
   };
 
+  const countOf = (id: string) =>
+    articles.filter((article) => categories.bySlug[article.slug] === id).length;
+  const filters: { id: ResourceCategoryId | "all"; label: string; count: number }[] = [
+    { id: "all", label: categoryLabels.all, count: articles.length },
+    ...categories.items
+      .map(({ id, label }) => ({ id: id as ResourceCategoryId, label, count: countOf(id) }))
+      .sort((a, b) => b.count - a.count),
+  ];
+
   return (
     <>
-      <div className="mb-6 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setFilter("all")}
-          className={cn(
-            "rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] shadow-sm transition-colors",
-            activeCategory === "all"
-              ? "bg-brand text-foreground"
-              : "bg-surface-warm text-muted-foreground hover:text-foreground"
-          )}
-        >
-          {categoryLabels.all}
-        </button>
-        {categories.items.map((category) => (
-          <button
-            key={category.id}
-            type="button"
-            onClick={() => setFilter(category.id)}
-            className={cn(
-              "rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] shadow-sm transition-colors",
-              activeCategory === category.id
-                ? "bg-brand text-foreground"
-                : "bg-surface-warm text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {category.label}
-          </button>
-        ))}
+      {/* Every topic is visible with its size; one row to swipe on phones, wrapped above. */}
+      <div
+        role="group"
+        aria-label={categoryFilter}
+        className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {filters.map(({ id, label, count }) => {
+          const active = id === activeCategory;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(id)}
+              className={cn(
+                "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                !active
+                  ? "border-border bg-background text-foreground hover:border-foreground/40 hover:bg-muted"
+                  : "border-primary bg-primary text-primary-foreground"
+              )}
+            >
+              {label}
+              <span className={cn("tabular-nums", active ? "text-muted-inverse" : "text-muted-foreground")}>{count}</span>
+            </button>
+          );
+        })}
       </div>
       <ResourceGrid
         articles={filteredArticles}

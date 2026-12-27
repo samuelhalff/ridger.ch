@@ -475,7 +475,7 @@ const ContactForm: FC<ContactFormProps> = ({
                   )}
                 />
                 <details open={initialServiceInterest ? true : undefined} className="min-w-0 border-y border-border">
-                  <summary className="cursor-pointer py-3 text-sm font-medium">{strings.labels.optional}</summary>
+                  <summary className="disclosure py-3 text-sm font-medium">{strings.labels.optional}</summary>
                   <div className="grid gap-4 pb-4 sm:grid-cols-2">
                     <FormField
                       control={form.control}
@@ -569,7 +569,7 @@ const ContactForm: FC<ContactFormProps> = ({
                               <FormControl>
                                 <select
                                   {...field}
-                                  className="min-h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base"
+                                  className="select-chevron min-h-11 w-full min-w-0 appearance-none rounded-md border border-input bg-background pl-3 pr-10 text-base outline-none transition-colors hover:border-foreground/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50"
                                   disabled={sending || !hydrated}
                                   aria-busy={!hydrated || undefined}
                                   onChange={(event) => {
@@ -598,7 +598,7 @@ const ContactForm: FC<ContactFormProps> = ({
                   name="consent"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <div className="flex flex-row content-center justify-items-start items-center gap-3">
+                      <div className="flex items-start gap-3">
                         <FormControl>
                           <Checkbox
                             checked={field.value}
@@ -606,10 +606,10 @@ const ContactForm: FC<ContactFormProps> = ({
                             aria-required="true"
                             disabled={sending || !hydrated}
                             aria-busy={!hydrated || undefined}
-                            className="h-4 w-4 rounded-sm bg-background text-brand-hover focus-visible:ring-2 focus-visible:ring-brand dark:bg-muted"
+                            className="mt-1 rounded-sm bg-background text-brand-hover focus-visible:ring-2 focus-visible:ring-brand dark:bg-muted"
                           />
                         </FormControl>
-                        <FormLabel className="mt-0! hover:cursor-pointer">
+                        <FormLabel className="!block !leading-6 hover:cursor-pointer">
                           {strings.labels.consent}
                           <span className="text-green-600">*</span>
                         </FormLabel>
