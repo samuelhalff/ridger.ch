@@ -59,6 +59,7 @@ export async function generateMetadata(
 export default async function ContactPage(
   props: {
     params: Promise<{ locale: string }>;
+    searchParams: Promise<{ service?: string | string[] }>;
   }
 ) {
   const params = await props.params;
@@ -68,6 +69,11 @@ export default async function ContactPage(
   const tFaq = await getTranslations(locale, "faq");
   const formStrings = await buildContactFormStrings(locale);
   const tServices = await getTranslations(locale, "servicesItems");
+  const requestedService = (await props.searchParams).service;
+  const initialServiceInterest = typeof requestedService === "string" &&
+    services.some((service) => service.href === `/services/${requestedService}`)
+    ? requestedService
+    : "";
   const nonce = (await headers()).get("x-nonce") || undefined;
   const baseUrl = "https://ridger.ch";
   const localePrefix = params?.locale ? `/${params.locale}` : "/fr";
@@ -214,6 +220,8 @@ export default async function ContactPage(
         </Reveal>
         <div id="contact-form-section" className="min-w-0 scroll-mt-28 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <ContactForm
+            key={initialServiceInterest}
+            initialServiceInterest={initialServiceInterest}
             showTitle={true}
             showSubtitle={false}
             strings={{
