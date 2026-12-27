@@ -42,7 +42,6 @@ const Services = async ({
           prefetch={false}
           locale={locale}
           data-service-card
-          aria-labelledby={headingId}
           className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 px-1 py-6 transition-colors hover:bg-[oklch(var(--surface-warm))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto] md:items-baseline md:px-3"
         >
           <CardHeading id={headingId} className="d-h3 text-foreground">
