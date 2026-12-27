@@ -17,7 +17,7 @@ import {
   FormMessage,
 } from "@/src/components/ui/form";
 import { SubmitHandler, useForm } from "react-hook-form";
-import type { Resolver } from "react-hook-form";
+import type { FieldErrors, Resolver } from "react-hook-form";
 import type { FormValues } from "@/src/lib/contact-validation";
 import { Input } from "@/src/components/ui/input";
 import { Button } from "@/src/components/ui/button";
@@ -130,6 +130,9 @@ const defaultValues = {
   serviceInterest: "",
 };
 
+// Not a field name, and not "root": react-hook-form drops root errors on submit.
+const VALIDATION_UNAVAILABLE = "validationUnavailable";
+
 interface ContactFormProps {
   showTitle?: boolean;
   showSubtitle?: boolean;
@@ -231,15 +234,17 @@ const ContactForm: FC<ContactFormProps> = ({
   // Keep the form in the initial HTML. Fetch validation on first use.
   const resolver = useMemo<Resolver<FormValues>>(() => {
     let validate: Resolver<FormValues> | undefined;
-    return async (...args) => {
+    return async (current, ...rest) => {
+      // Judge what the visitor submitted, not edits made while the code loads.
+      const values = { ...current };
       try {
         validate ??= (await import("@/src/lib/contact-validation")).contactResolver(strings.errors);
       } catch {
-        // A registered field error blocks submission even if the chunk is offline.
-        setFailed(true);
-        return { values: {}, errors: { consent: { type: "load" } } };
+        // Any error blocks submission; this key marks no field as invalid.
+        // It also runs on blur: only an actual submission reports it (see submit).
+        return { values: {}, errors: { [VALIDATION_UNAVAILABLE]: { type: "load" } } as FieldErrors<FormValues> };
       }
-      return validate(...args);
+      return validate(values, ...rest);
     };
   }, [strings.errors]);
 
@@ -254,6 +259,7 @@ const ContactForm: FC<ContactFormProps> = ({
   const handleFormFocus = () => {
     if (formStartTracked.current) return;
     formStartTracked.current = true;
+    void import("@/src/lib/contact-validation").catch(() => {});
     trackEvent("consultation_form_start", {
       form_id: "consultation",
       form_type: formType,
@@ -335,7 +341,10 @@ const ContactForm: FC<ContactFormProps> = ({
     if (!hydrated || submitting.current) return;
     submitting.current = true;
     try {
-      await form.handleSubmit(onSubmit)(event);
+      await form.handleSubmit(onSubmit, (errors) => {
+        // Field errors have their own message.
+        setFailed(VALIDATION_UNAVAILABLE in errors);
+      })(event);
     } finally {
       submitting.current = false;
     }
@@ -451,7 +460,6 @@ const ContactForm: FC<ContactFormProps> = ({
                           rows={4}
                           aria-required="true"
                           placeholder={strings.placeholders.message}
-                          maxLength={500}
                           disabled={sending}
                           readOnly={!hydrated}
                           aria-busy={!hydrated || undefined}

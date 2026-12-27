@@ -220,7 +220,7 @@ const MobileMenu = ({
             <div className="mt-6 flex flex-col gap-3 border-t pt-4">
               <ThemeToggleMobile labels={navData.labels} />
               <Suspense fallback={null}>
-                <LangSwitchMobile onLocaleChange={handleLinkClick} />
+                <LangSwitchMobile label={navData.labels.language} onLocaleChange={handleLinkClick} />
               </Suspense>
             </div>
             {/* Footer is server-rendered in layout; omit here to keep client bundle light */}

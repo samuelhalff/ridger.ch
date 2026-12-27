@@ -69,6 +69,7 @@ export default async function LocaleLayout(
       dark: tNavbar("Themes.Dark"),
       system: tNavbar("Themes.System"),
       mobileNavigation: tNavbar("MobileNavigation"),
+      language: tNavbar("Language"),
     },
     services: ServicesElements.map((service) => ({
       ...service,
