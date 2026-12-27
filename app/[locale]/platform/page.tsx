@@ -1,3 +1,4 @@
+import { ReportingGuide } from "@/src/components/platform/reporting-guide";
 import PageFaq from "@/src/components/site/page-faq";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -46,6 +47,7 @@ export default async function PlatformPage(props: {
       </header>
 
       <DashboardMockup strings={strings} />
+      <ReportingGuide locale={locale} />
       {/* Next step right after the illustration: the page otherwise ended without a way to act. */}
       <div className="mx-auto mt-10 max-w-[1080px]" data-platform-cta="">
         <Link
