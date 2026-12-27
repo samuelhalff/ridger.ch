@@ -78,13 +78,20 @@ test("contact : verrou avant validation, nouvelle vérification après échec, l
   assert.match(form, /submitting.current = true;\s+try \{\s+await form.handleSubmit/);
   assert.match(form, /if \(turnstileToken\) renew\(\)/);
   assert.match(form, /setToken\(""\);[\s\S]{0,130}turnstile\?\.reset\(id\)/);
-  for (const limit of [120, 160, 80, 500]) assert.ok(form.includes(`maxLength={${limit}}`));
+  for (const limit of [120, 160, 80]) assert.ok(form.includes(`maxLength={${limit}}`));
+  // A pasted message is never cut silently: validation reports the 500 limit.
+  assert.ok(!form.includes("maxLength={500}"));
 });
 
 test("contact : validation à la demande, champs obligatoires après suppression des espaces", () => {
   const form = src("../components/ui/contact-form.tsx");
   assert.ok(form.includes('import("@/src/lib/contact-validation")'));
   assert.doesNotMatch(form, /from "zod"/);
+  // The resolver also runs on blur: it must not raise the send error or move focus.
+  const resolver = form.slice(form.indexOf("const resolver = useMemo"), form.indexOf("const form = useForm"));
+  assert.ok(resolver.includes("[VALIDATION_UNAVAILABLE]") && !resolver.includes("setFailed"));
+  assert.match(resolver, /const values = \{ \.\.\.current \};[\s\S]+validate\(values, \.\.\.rest\)/);
+  assert.match(form, /setFailed\(VALIDATION_UNAVAILABLE in errors\)/);
   const schema = createFormSchema({ required: "required", invalidEmail: "email", maxLength: "max", consent: "consent" });
   const valid = { firstName: " Test ", email: " test@example.org ", message: " Message ", consent: true };
   assert.equal(schema.parse(valid).message, "Message");

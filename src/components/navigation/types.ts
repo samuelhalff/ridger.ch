@@ -15,6 +15,7 @@ export type NavData = {
     dark: string;
     system: string;
     mobileNavigation: string;
+    language: string;
   };
   services: Array<{
     href: string;
