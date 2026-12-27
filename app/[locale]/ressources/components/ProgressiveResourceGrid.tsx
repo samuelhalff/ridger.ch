@@ -93,9 +93,9 @@ export default function ProgressiveResourceGrid({
               onClick={() => setFilter(id)}
               className={cn(
                 "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                active
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-background text-foreground hover:border-foreground/40 hover:bg-muted"
+                !active
+                  ? "border-border bg-background text-foreground hover:border-foreground/40 hover:bg-muted"
+                  : "border-primary bg-primary text-primary-foreground"
               )}
             >
               {label}
