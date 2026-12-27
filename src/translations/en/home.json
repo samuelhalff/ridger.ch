@@ -13,23 +13,6 @@
     "BadgeTwo": "Digital-first",
     "ImageAlt": "Family office in Geneva",
     "ScrollHint": "Discover",
-    "Facts": {
-      "Implantation": {
-        "Label": "// Independence",
-        "Value": "Bank-agnostic",
-        "Sub": "Independent of any bank or manager, aligned with your interests alone."
-      },
-      "Expertises": {
-        "Label": "// Scope",
-        "Value": "One view",
-        "Sub": "Consolidated reporting, oversight, coordination and administrative oversight."
-      },
-      "Solutions": {
-        "Label": "// Discretion",
-        "Value": "Swiss",
-        "Sub": "Data hosted in Switzerland, professional secrecy, reply within one business day."
-      }
-    },
     "FitLink": "Our approach and fees"
   },
   "Services": {
@@ -60,8 +43,7 @@
     "Eyebrow": "Why Ridger",
     "Title": "An independent view of your wealth",
     "Content": [
-      "As a digital-first multi-family office, we monitor your wealth without taking over the role of your banks or asset managers.",
-      "Our independence is the condition for an objective view. We have no product to place and no transaction to prompt; our only mission is to give you a clear picture and coordinate your advisors.",
+      "As a multi-family office, we monitor your wealth without taking over the role of your banks or asset managers.",
       "We prepare decisions and track follow-up. You retain control of every choice."
     ],
     "Quality": {
@@ -84,6 +66,11 @@
     "Eyebrow": "The platform",
     "Title": "All your affairs, in one place",
     "Body": "Consolidated wealth, positions by bank, real estate, documents and reports: your family follows everything from one secure space, continuously updated.",
-    "CTA": "Explore the platform"
+    "CTA": "Explore the platform",
+    "Facts": [
+      "No commissions or retrocessions from banks or managers",
+      "Consolidated reporting, oversight, coordination and administrative oversight",
+      "Data hosted in Switzerland, professional secrecy"
+    ]
   }
 }

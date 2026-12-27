@@ -174,8 +174,8 @@ describe("owner-confirmed claims (5 locales)", () => {
     const load = (file) => JSON.parse(read(path.join(dir, file)));
 
     it(`${l}: home and contact reflect the published commitments`, () => {
-      const summary = load("home.json").Hero.Facts.Solutions.Sub;
-      for (const re of [hosting, secrecy, reply]) assert.match(summary, re);
+      const summary = load("home.json").Platform.Facts.join(". ");
+      for (const re of [hosting, secrecy]) assert.match(summary, re);
       const contact = load("contact.json");
       assert.match(contact.Subtitle, reply);
       assert.match(contact.Form.Success, reply);

@@ -20,3 +20,7 @@ Travail local à partir des trois rapports après la passe v2. Médiane initiale
 | Article sur les dons | La philanthropie structurée en Suisse | /fr/ressources/articles/philanthropie-structuree-suisse-fondation-donatrice-zewo/ | Articles connexes |
 
 Les profils individuels sont exclus par la consigne de confidentialité. Le délai, les engagements et le modèle de rémunération proviennent des textes du propriétaire. Les champs restent protégés jusqu’à l’hydratation pour éviter la perte de saisie. Aucun envoi réel de formulaire. Le budget JavaScript et le score restent à mesurer lors d’une nouvelle revue indépendante.
+
+## Passe du 27 décembre 2026
+
+Cinq langues. Contact : formulaire juste après les canaux directs, réponse sur les honoraires dessous. Accueil : trois phrases complètes dans le bandeau sombre, frais et méthode en tête de la section « Un regard indépendant ». Approche : les trois étapes de l’accueil remplacent le texte « Méthode », bouton de contact dans les honoraires, nouveau titre de page. Descripteur « multi-family office ». Reporting consolidé : illustration identique à l’accueil. Police de repli ajustée.

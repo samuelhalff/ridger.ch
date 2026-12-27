@@ -1,7 +1,7 @@
 {
   "Hero": {
     "Title": "Nuestro enfoque",
-    "Description": "Ridger es un family office independiente, alineado con sus intereses. Coordinamos, consolidamos y supervisamos, sin gestionar jamás sus activos en lugar de sus bancos y sus gestores."
+    "Description": "Ridger es un multi-family office independiente, alineado con sus intereses. Coordinamos, consolidamos y supervisamos, sin gestionar jamás sus activos en lugar de sus bancos y sus gestores."
   },
   "Fees": {
       "Title": "Honorarios",
@@ -20,13 +20,6 @@
       "Body": [
         "No somos ni un banco ni un gestor. Esta independencia es la condición de una mirada objetiva sobre sus relaciones financieras.",
         "Nuestra remuneración es transparente y está alineada con su interés. No tenemos ningún producto que colocar ni ninguna transacción que provocar."
-      ]
-    },
-    {
-      "Title": "Método",
-      "Body": [
-        "Comenzamos con una auditoría de su organización existente: relaciones bancarias, mandatos, estructuras y asesores.",
-        "A continuación implementamos la consolidación de su patrimonio y, después, un ritmo de supervisión y coordinación adaptado a sus prioridades."
       ]
     },
     {

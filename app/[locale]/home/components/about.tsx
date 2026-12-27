@@ -23,11 +23,7 @@ export default async function About() {
         </Reveal>
 
         <div className="w-full space-y-10 text-left">
-          <Reveal>
-            <StructuredCopy paragraphs={content} locale={locale} leadCount={3} />
-          </Reveal>
-
-          <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
             <Reveal className="space-y-4 border-t border-border pt-5">
               <h3 className="d-h3">
                 {tidyTitle(t("About.Quality.Title") as string)}
@@ -53,6 +49,10 @@ export default async function About() {
               </div>
             </Reveal>
           </div>
+
+          <Reveal>
+            <StructuredCopy paragraphs={content} locale={locale} leadCount={2} />
+          </Reveal>
         </div>
       </div>
     </section>

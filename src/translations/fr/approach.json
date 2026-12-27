@@ -1,7 +1,7 @@
 {
   "Hero": {
     "Title": "Notre approche",
-    "Description": "Ridger est un family office indépendant, aligné sur vos intérêts. Nous coordonnons, consolidons et supervisons, sans jamais gérer vos actifs à la place de vos banques et de vos gérants."
+    "Description": "Ridger est un multi-family office indépendant, aligné sur vos intérêts. Nous coordonnons, consolidons et supervisons, sans jamais gérer vos actifs à la place de vos banques et de vos gérants."
   },
   "Fees": {
       "Title": "Honoraires",
@@ -20,13 +20,6 @@
       "Body": [
         "Nous ne sommes ni une banque, ni un gérant. Cette indépendance est la condition d'un regard objectif sur vos relations financières.",
         "Notre rémunération est transparente et alignée sur votre intérêt. Nous n'avons aucun produit à placer, aucune transaction à provoquer."
-      ]
-    },
-    {
-      "Title": "Méthode",
-      "Body": [
-        "Nous commençons par un audit de votre organisation existante : relations bancaires, mandats, structures et conseillers.",
-        "Nous mettons ensuite en place la consolidation de votre patrimoine, puis un rythme de surveillance et de coordination adapté à vos priorités."
       ]
     },
     {

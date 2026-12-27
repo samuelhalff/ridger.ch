@@ -6,18 +6,18 @@
  * content changes (scripts/ark-family-guards.test.js checks the shape).
  */
 export const PAGE_CONTENT_DATES: Record<string, string> = {
-  "/": "2026-12-25", // home, faq
+  "/": "2026-12-27", // home, faq
   "/ai-profile": "2026-12-25", // ai-profile
-  "/approach": "2026-12-25", // approach
+  "/approach": "2026-12-27", // approach
   "/platform": "2026-12-25", // platform
   "/services": "2026-12-25", // services, servicesItems, faq
   "/ressources": "2026-12-25", // ressources
-  "/contact": "2026-12-25", // contact
+  "/contact": "2026-12-27", // contact
   "/advisers": "2026-12-25", // advisers
   "/legal/terms": "2026-10-26", // legal
   "/legal/privacy": "2026-09-18", // privacy
   "/legal/cookies": "2026-10-26", // cookie
-  "/services/consolidated-reporting": "2026-12-25",
+  "/services/consolidated-reporting": "2026-12-27",
   "/services/investment-oversight": "2026-12-25",
   "/services/family-office-coordination": "2026-12-25",
   "/services/governance-succession": "2026-12-25",

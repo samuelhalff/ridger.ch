@@ -13,23 +13,6 @@
     "BadgeTwo": "Digital primero",
     "ImageAlt": "Family office en Ginebra",
     "ScrollHint": "Descubrir",
-    "Facts": {
-      "Implantation": {
-        "Label": "// Independencia",
-        "Value": "Sin banco",
-        "Sub": "Independiente de cualquier banco y de cualquier gestor, alineado únicamente con sus intereses."
-      },
-      "Expertises": {
-        "Label": "// Alcance",
-        "Value": "Visión única",
-        "Sub": "Reporting consolidado, supervisión, coordinación y supervisión administrativa."
-      },
-      "Solutions": {
-        "Label": "// Discreción",
-        "Value": "Suiza",
-        "Sub": "Datos alojados en Suiza, secreto profesional, respuesta en un día hábil."
-      }
-    },
     "FitLink": "Nuestro enfoque y nuestros honorarios"
   },
   "Services": {
@@ -60,8 +43,7 @@
     "Eyebrow": "Por qué Ridger",
     "Title": "Una mirada independiente sobre su patrimonio",
     "Content": [
-      "Como multi-family office digital, supervisamos su patrimonio sin sustituir a sus bancos ni a sus gestores.",
-      "Nuestra independencia es la condición de una mirada objetiva. No tenemos ningún producto que colocar ni ninguna transacción que provocar; nuestra única misión es ofrecerle una visión clara y coordinar a sus asesores.",
+      "Como multi-family office, supervisamos su patrimonio sin sustituir a sus bancos ni a sus gestores.",
       "Preparamos las decisiones y hacemos el seguimiento. Usted conserva el control de cada elección."
     ],
     "Quality": {
@@ -84,6 +66,11 @@
     "Eyebrow": "La plataforma",
     "Title": "Todos sus asuntos, en un espacio único",
     "Body": "Patrimonio consolidado, posiciones por banco, inmobiliario, documentos e informes: su familia sigue el conjunto desde un espacio seguro, actualizado de forma continua.",
-    "CTA": "Descubrir la plataforma"
+    "CTA": "Descubrir la plataforma",
+    "Facts": [
+      "Ninguna comisión ni retrocesión de bancos o gestores",
+      "Reporting consolidado, supervisión, coordinación y supervisión administrativa",
+      "Datos alojados en Suiza, secreto profesional"
+    ]
   }
 }

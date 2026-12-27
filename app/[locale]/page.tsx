@@ -9,6 +9,7 @@ import Services from "@/app/[locale]/home/components/services";
 import About from "@/app/[locale]/home/components/about";
 import FAQ from "@/app/[locale]/home/components/faq";
 import { generateMetadataForPage } from "@/src/lib/metadata";
+import HowSteps from "@/src/components/site/how-steps";
 import StructuredData from "@/src/components/seo/StructuredData";
 import { buildFAQPage } from "@/src/lib/structuredData";
 import { getTranslations, isValidLocale, type Locale } from "@/src/lib/i18n";
@@ -32,8 +33,6 @@ export async function generateMetadata(
 // Redeploy happens every 48h, so cache the page until next deployment window
 export const revalidate = 172800; // 48 hours
 
-type HowStep = { Title?: string; Body?: string };
-
 export default async function Home(props: { params: Promise<{ locale: string }> }) {
   const params = await props.params;
   const nonce = (await headers()).get("x-nonce") || undefined;
@@ -49,23 +48,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
     "Hero.ImageAlt": homeT("Hero.ImageAlt"),
     "Hero.ScrollHint": homeT("Hero.ScrollHint"),
   };
-  const heroFacts = [
-    {
-      label: homeT("Hero.Facts.Implantation.Label") as string,
-      value: homeT("Hero.Facts.Implantation.Value") as string,
-      sub: homeT("Hero.Facts.Implantation.Sub") as string,
-    },
-    {
-      label: homeT("Hero.Facts.Expertises.Label") as string,
-      value: homeT("Hero.Facts.Expertises.Value") as string,
-      sub: homeT("Hero.Facts.Expertises.Sub") as string,
-    },
-    {
-      label: homeT("Hero.Facts.Solutions.Label") as string,
-      value: homeT("Hero.Facts.Solutions.Value") as string,
-      sub: homeT("Hero.Facts.Solutions.Sub") as string,
-    },
-  ];
+  const platformFacts = homeT("Platform.Facts") as unknown as string[];
   const localePrefix = `/${activeLocale}`;
   // Load FAQ texts for JSON-LD
   const loadFaq = async (locale: Locale) => {
@@ -90,11 +73,8 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
     .map((i) => ({ question: faq[`Question${i}`], answer: faq[`Answer${i}`] }));
   const faqJsonLd = buildFAQPage(faqEntries);
 
-  const howSteps = Array.isArray(homeT("How.Steps") as unknown)
-    ? (homeT("How.Steps") as unknown as HowStep[])
-    : [];
-
-  const contactStrings = await buildContactFormStrings(activeLocale);
+  // The meeting line is already under the hero button, so the form does not repeat it.
+  const contactStrings = { ...(await buildContactFormStrings(activeLocale)), meeting: "" };
 
   return (
     <div className="mx-auto w-full">
@@ -104,12 +84,11 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           locale={activeLocale}
           translations={heroTranslations}
           preview={
-            <div className="d-ink border-t-2 border-brand px-5 pb-3 pt-6 sm:px-8 sm:pb-5 sm:pt-8">
-              <ReportPreview locale={activeLocale} statement />
+            <ReportPreview locale={activeLocale}>
               <a href={`${localePrefix}/platform/`} className="d-link mt-3 inline-flex min-h-12 items-center gap-2 font-medium">
                 {homeT("Platform.CTA") as string} <span aria-hidden="true">→</span>
               </a>
-            </div>
+            </ReportPreview>
           }
         />
       </section>
@@ -121,29 +100,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
       </section>
       <Services locale={activeLocale} />
 
-      {howSteps.length > 0 ? (
-        <section id="how-we-work" className="d-paper2 d-block" aria-labelledby="how-we-work-title">
-          <div className="d-frame d-split">
-            <div>
-              <span aria-hidden="true" className="d-rule" />
-              <h2 id="how-we-work-title" className="d-h2 mt-4 max-w-[16ch] text-foreground">
-                {homeT("How.Title") as string}
-              </h2>
-            </div>
-            <ol className="ledger">
-              {howSteps.map((step, index) => (
-                <li key={index} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 py-6 sm:grid-cols-[3rem_minmax(0,4fr)_minmax(0,7fr)] sm:gap-x-6">
-                  <span aria-hidden="true" className="d-h3 d-num text-brand-hover">{index + 1}</span>
-                  <p className="d-h3 text-foreground">{step.Title}</p>
-                  <p className="col-start-2 mt-1 max-w-[56ch] text-[15.5px] leading-[1.6] text-muted-foreground sm:col-start-3 sm:mt-0">
-                    {step.Body}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
+      <HowSteps locale={activeLocale} />
 
       <section id="platform" className="d-ink d-block" aria-labelledby="platform-title">
         <div className="d-frame grid items-center gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">
@@ -162,17 +119,11 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
               {homeT("Platform.CTA") as string}
             </a>
           </div>
-          <dl className="divide-y divide-white/25 border-y border-white/25">
-            {heroFacts.map((fact) => (
-              <div key={fact.label} className="grid gap-x-4 gap-y-1 py-5 sm:grid-cols-[2fr_3fr]">
-                <dt className="text-sm leading-6 text-muted-foreground">{fact.label.replace(/^\/\/\s*/, "")}</dt>
-                <dd className="min-w-0">
-                  <span className="d-h3 block">{fact.value}</span>
-                  <span className="mt-1 block text-[15px] leading-6 text-muted-foreground">{fact.sub}</span>
-                </dd>
-              </div>
+          <ul className="divide-y divide-white/25 border-y border-white/25">
+            {platformFacts.map((fact) => (
+              <li key={fact} className="d-h3 py-5">{fact}</li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
 
