@@ -6,7 +6,6 @@ import { generateMetadataForPage } from "@/src/lib/metadata";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { localizePath } from "@/src/lib/paths";
 import PageHero from "@/src/components/site/page-hero";
-import Reveal from "@/src/components/motion/reveal";
 import StructuredData from "@/src/components/seo/StructuredData";
 import { buildBreadcrumbList } from "@/src/lib/structuredData";
 import { Button } from "@/src/components/ui/button";
@@ -32,6 +31,7 @@ export default async function ApproachPage(props: {
   const nonce = (await headers()).get("x-nonce") || undefined;
   const t = await getTranslations(locale, "approach");
   const tNav = await getTranslations(locale, "navbar");
+  const tLegal = await getTranslations(locale, "legal");
   const localePrefix = `/${locale}`;
   const baseUrl = "https://ridger.ch";
   const canonicalUrl = `${baseUrl}/${locale}${localizePath("/approach", locale)}/`;
@@ -73,7 +73,7 @@ export default async function ApproachPage(props: {
         </ol>
       </nav>
 
-      <Reveal className="mb-16 sm:mb-20">
+      <div className="mb-12 sm:mb-16">
         <PageHero
           eyebrow={(tNav("Approach") as string) || title}
           title={title}
@@ -84,11 +84,11 @@ export default async function ApproachPage(props: {
             {intro}
           </p>
         ) : null}
-      </Reveal>
+      </div>
 
       <div className="grid gap-10 sm:grid-cols-2 lg:gap-x-16">
         {sections.map((section, index) => (
-          <Reveal key={index} className="space-y-4" delay={Math.min(index * 0.05, 0.2)}>
+          <section key={index} className="space-y-4">
             {section.Title ? (
               <h2 className="text-2xl font-semibold tracking-tight text-foreground">
                 {section.Title}
@@ -101,24 +101,37 @@ export default async function ApproachPage(props: {
                 ),
               )}
             </div>
-          </Reveal>
+          </section>
         ))}
       </div>
 
-      {arkNote ? (
-        <p className="mt-16 max-w-3xl border-t border-border/50 pt-8 text-sm leading-7 text-muted-foreground">
-          {arkNote}{" "}
-          <a
-            href="https://ark-fid.ch"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:no-underline"
-          >
-            Ark Fiduciaire SA
-          </a>
-          .
-        </p>
-      ) : null}
+      <section aria-labelledby="mandate-fees-title" className="mt-14 grid gap-8 border-y border-border py-8 sm:grid-cols-2 sm:gap-12 sm:py-10">
+        <div className="space-y-3">
+          <h2 id="mandate-fees-title" className="text-2xl font-semibold tracking-tight text-foreground">
+            {tLegal("Terms.Fees.Title")}
+          </h2>
+          <p className="text-base leading-7 text-muted-foreground">{tLegal("Terms.Fees.Intro")}</p>
+          <ul className="list-disc space-y-2 pl-5 text-base leading-7 text-muted-foreground">
+            {[0, 1, 2, 3].map((factor) => (
+              <li key={factor}>{tLegal(`Terms.Fees.Factors.${factor}`)}</li>
+            ))}
+          </ul>
+          <Link href={`${localePrefix}/legal/terms/`} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
+            {tLegal("Terms.Title")}
+          </Link>
+        </div>
+        <div className="space-y-3 bg-muted/50 p-6 sm:p-8">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">{tNav("CompanyFooter")}</h2>
+          <p className="text-base leading-7 text-muted-foreground">
+            {arkNote}{" "}
+            <a href="https://ark-fid.ch" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4">
+              Ark Fiduciaire SA
+            </a>.
+          </p>
+          <p className="text-base leading-7 text-muted-foreground">{tLegal("Terms.Contact.Address")}</p>
+          <a href="mailto:contact@ridger.ch" className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">contact@ridger.ch</a>
+        </div>
+      </section>
 
       <div className="mt-12">
         <Button asChild
