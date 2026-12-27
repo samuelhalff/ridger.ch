@@ -265,7 +265,7 @@ export default async function RessourcesPage(
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex items-center rounded-full bg-surface-warm px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground shadow-sm transition-colors hover:text-brand-hover"
+                className="inline-block min-h-11 rounded-md border border-border px-4 py-3 text-sm leading-5 first-letter:uppercase font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted"
               >
                 {item.label}
               </a>
@@ -296,6 +296,7 @@ export default async function RessourcesPage(
             articles={gridArticles}
             locale={locale}
             labels={labels}
+            categoryFilter={tRessources("CategoryFilter") as string}
             categoryLabels={categoryLabels}
             step={12}
             loadMoreLabel={ressources.LoadMoreArticles || "Load more articles"}
@@ -327,12 +328,14 @@ export default async function RessourcesPage(
         >
           <div className="grid items-start gap-x-8 md:grid-cols-2 lg:grid-cols-3">
             {articlesByCategory.map((category) => (
-              <details key={category.id} className="border-b border-border py-4">
-                <summary className="cursor-pointer text-base font-semibold">
-                  {category.label ||
-                    categoryLabels[category.id as ResourceCategoryId] ||
-                    fallbackCategoryLabel(category.id)}
-                  {" "}({category.articles.length})
+              <details key={category.id} className="border-b border-border py-2">
+                <summary className="disclosure text-base font-semibold">
+                  <span>
+                    {category.label ||
+                      categoryLabels[category.id as ResourceCategoryId] ||
+                      fallbackCategoryLabel(category.id)}
+                    <span className="ml-2 text-sm font-normal tabular-nums text-muted-foreground">{category.articles.length}</span>
+                  </span>
                 </summary>
                 <ul className="mt-3 space-y-3">
                   {category.articles.map((article) => (

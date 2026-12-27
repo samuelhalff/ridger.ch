@@ -1,4 +1,5 @@
 {
+  "CategoryFilter": "Filter articles by category",
   "Categories": {
     "all": "All",
     "family-office": "Family office",
