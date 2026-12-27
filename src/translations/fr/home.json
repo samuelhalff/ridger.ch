@@ -13,23 +13,6 @@
     "BadgeTwo": "Digital d'abord",
     "ImageAlt": "Family office à Genève",
     "ScrollHint": "Découvrir",
-    "Facts": {
-      "Implantation": {
-        "Label": "// Indépendance",
-        "Value": "Sans banque",
-        "Sub": "Indépendant de toute banque et de tout gérant, aligné sur vos seuls intérêts."
-      },
-      "Expertises": {
-        "Label": "// Périmètre",
-        "Value": "Vue unique",
-        "Sub": "Reporting consolidé, surveillance, coordination et supervision administrative."
-      },
-      "Solutions": {
-        "Label": "// Discrétion",
-        "Value": "Suisse",
-        "Sub": "Données hébergées en Suisse, secret professionnel, réponse sous un jour ouvré."
-      }
-    },
     "FitLink": "Notre approche et nos honoraires"
   },
   "Services": {
@@ -60,8 +43,7 @@
     "Eyebrow": "Pourquoi Ridger",
     "Title": "Un regard indépendant sur votre patrimoine",
     "Content": [
-      "En tant que multi-family office digital, nous suivons votre patrimoine sans nous substituer à vos banques ni à vos gérants.",
-      "Notre indépendance est la condition d'un regard objectif. Nous n'avons aucun produit à placer, aucune transaction à provoquer ; notre seule mission est de vous donner une vue claire et de coordonner vos conseillers.",
+      "En tant que multi-family office, nous suivons votre patrimoine sans nous substituer à vos banques ni à vos gérants.",
       "Nous préparons les décisions et en assurons le suivi. Vous gardez la main sur chaque choix."
     ],
     "Quality": {
@@ -84,6 +66,11 @@
     "Eyebrow": "La plateforme",
     "Title": "Toutes vos affaires, dans un espace unique",
     "Body": "Fortune consolidée, positions par banque, immobilier, documents et rapports : votre famille suit l'ensemble depuis un espace sécurisé, mis à jour en continu.",
-    "CTA": "Découvrir la plateforme"
+    "CTA": "Découvrir la plateforme",
+    "Facts": [
+      "Aucune commission ni rétrocession des banques ou des gérants",
+      "Reporting consolidé, surveillance, coordination et supervision administrative",
+      "Données hébergées en Suisse, secret professionnel"
+    ]
   }
 }

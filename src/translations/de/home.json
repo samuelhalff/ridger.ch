@@ -13,23 +13,6 @@
     "BadgeTwo": "Digital First",
     "ImageAlt": "Family Office in Genf",
     "ScrollHint": "Entdecken",
-    "Facts": {
-      "Implantation": {
-        "Label": "// Unabhängigkeit",
-        "Value": "Ohne Bank",
-        "Sub": "Unabhängig von jeder Bank und jedem Vermögensverwalter, allein auf Ihre Interessen ausgerichtet."
-      },
-      "Expertises": {
-        "Label": "// Umfang",
-        "Value": "Eine Übersicht",
-        "Sub": "Konsolidiertes Reporting, Überwachung, Koordination und administrative Aufsicht."
-      },
-      "Solutions": {
-        "Label": "// Diskretion",
-        "Value": "Schweiz",
-        "Sub": "Daten in der Schweiz gehostet, Berufsgeheimnis, Antwort innerhalb eines Werktags."
-      }
-    },
     "FitLink": "Unser Ansatz und unsere Honorare"
   },
   "Services": {
@@ -60,8 +43,7 @@
     "Eyebrow": "Warum Ridger",
     "Title": "Ein unabhängiger Blick auf Ihr Vermögen",
     "Content": [
-      "Als digitales Multi-Family-Office überwachen wir Ihr Vermögen, ohne die Aufgaben Ihrer Banken und Vermögensverwalter zu übernehmen.",
-      "Unsere Unabhängigkeit ist die Voraussetzung für einen objektiven Blick. Wir haben kein Produkt zu platzieren und keine Transaktion herbeizuführen; unsere einzige Aufgabe ist es, Ihnen eine klare Übersicht zu verschaffen und Ihre Berater zu koordinieren.",
+      "Als Multi-Family-Office überwachen wir Ihr Vermögen, ohne die Aufgaben Ihrer Banken und Vermögensverwalter zu übernehmen.",
       "Wir bereiten Entscheidungen vor und verfolgen ihre Umsetzung. Sie entscheiden selbst."
     ],
     "Quality": {
@@ -84,6 +66,11 @@
     "Eyebrow": "Die Plattform",
     "Title": "Alle Ihre Angelegenheiten in einem einzigen Raum",
     "Body": "Konsolidiertes Vermögen, Positionen nach Bank, Immobilien, Dokumente und Berichte: Ihre Familie verfolgt das Ganze über einen sicheren, laufend aktualisierten Bereich.",
-    "CTA": "Die Plattform entdecken"
+    "CTA": "Die Plattform entdecken",
+    "Facts": [
+      "Keine Provisionen oder Retrozessionen von Banken oder Vermögensverwaltern",
+      "Konsolidiertes Reporting, Überwachung, Koordination und administrative Aufsicht",
+      "Daten in der Schweiz gehostet, Berufsgeheimnis"
+    ]
   }
 }

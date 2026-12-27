@@ -178,7 +178,7 @@ await pool(urls, async (path) => {
     const facts = html.indexOf("data-decision-facts");
     const factsBlock = /<dl[^>]*data-decision-facts=""[^>]*>([\s\S]*?)<\/dl>/.exec(html)?.[1] || "";
     const dds = [...factsBlock.matchAll(/<dd\b[^>]*>([^<]*)<\/dd>/g)].filter((m) => m[1].trim().length >= 20).length;
-    if (facts < 0 || facts > form || dds !== 3) fail(`${path}: fees, suitability and first meeting must come before the form (${dds}/3)`);
+    if (facts < html.indexOf('id="contact-form-section"') || dds !== 1) fail(`${path}: the fees answer must follow the form`);
   }
   if (/^\/[a-z]{2}\/$/.test(path)) {
     if (!/id="contact-form"[^>]*method="post"|method="post"[^>]*id="contact-form"/.test(body)) {

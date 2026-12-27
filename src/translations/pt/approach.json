@@ -1,7 +1,7 @@
 {
   "Hero": {
     "Title": "A nossa abordagem",
-    "Description": "A Ridger é um family office independente, alinhado com os seus interesses. Coordenamos, consolidamos e supervisionamos, sem nunca gerir os seus ativos em substituição dos seus bancos e gestores."
+    "Description": "A Ridger é um multi-family office independente, alinhado com os seus interesses. Coordenamos, consolidamos e supervisionamos, sem nunca gerir os seus ativos em substituição dos seus bancos e gestores."
   },
   "Fees": {
       "Title": "Honorários",
@@ -20,13 +20,6 @@
       "Body": [
         "Não somos nem um banco, nem um gestor. Esta independência é a condição de um olhar objetivo sobre as suas relações financeiras.",
         "A nossa remuneração é transparente e alinhada com o seu interesse. Não temos qualquer produto para colocar, nem qualquer transação para provocar."
-      ]
-    },
-    {
-      "Title": "Método",
-      "Body": [
-        "Começamos por uma auditoria da sua organização existente: relações bancárias, mandatos, estruturas e consultores.",
-        "Em seguida, implementamos a consolidação do seu património e, depois, um ritmo de supervisão e de coordenação adaptado às suas prioridades."
       ]
     },
     {

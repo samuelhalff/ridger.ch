@@ -13,23 +13,6 @@
     "BadgeTwo": "Digital em primeiro lugar",
     "ImageAlt": "Family office em Genebra",
     "ScrollHint": "Descobrir",
-    "Facts": {
-      "Implantation": {
-        "Label": "// Independência",
-        "Value": "Sem banco",
-        "Sub": "Independente de qualquer banco e de qualquer gestor, alinhado unicamente com os seus interesses."
-      },
-      "Expertises": {
-        "Label": "// Perímetro",
-        "Value": "Visão única",
-        "Sub": "Reporting consolidado, supervisão, coordenação e supervisão administrativa."
-      },
-      "Solutions": {
-        "Label": "// Discrição",
-        "Value": "Suíça",
-        "Sub": "Dados alojados na Suíça, sigilo profissional, resposta no prazo de um dia útil."
-      }
-    },
     "FitLink": "A nossa abordagem e os nossos honorários"
   },
   "Services": {
@@ -60,8 +43,7 @@
     "Eyebrow": "Porquê a Ridger",
     "Title": "Um olhar independente sobre o seu património",
     "Content": [
-      "Como multi-family office digital, acompanhamos o seu património sem substituir os seus bancos nem os seus gestores.",
-      "A nossa independência é a condição de um olhar objetivo. Não temos qualquer produto para colocar, nem qualquer transação para provocar; a nossa única missão é dar-lhe uma visão clara e coordenar os seus consultores.",
+      "Como multi-family office, acompanhamos o seu património sem substituir os seus bancos nem os seus gestores.",
       "Preparamos as decisões e acompanhamos a sua execução. A família mantém o controlo de cada escolha."
     ],
     "Quality": {
@@ -84,6 +66,11 @@
     "Eyebrow": "A plataforma",
     "Title": "Todos os seus assuntos, num espaço único",
     "Body": "Património consolidado, posições por banco, imobiliário, documentos e relatórios: a sua família acompanha o conjunto a partir de um espaço seguro, atualizado em contínuo.",
-    "CTA": "Descobrir a plataforma"
+    "CTA": "Descobrir a plataforma",
+    "Facts": [
+      "Sem comissões nem retrocessões de bancos ou gestores",
+      "Reporting consolidado, supervisão, coordenação e supervisão administrativa",
+      "Dados alojados na Suíça, sigilo profissional"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "Hero": {
     "Title": "Unser Ansatz",
-    "Description": "Ridger ist ein unabhängiges Family Office, das auf Ihre Interessen ausgerichtet ist. Wir koordinieren, konsolidieren und überwachen, ohne jemals Ihre Vermögenswerte anstelle Ihrer Banken und Vermögensverwalter zu verwalten."
+    "Description": "Ridger ist ein unabhängiges Multi-Family-Office, das auf Ihre Interessen ausgerichtet ist. Wir koordinieren, konsolidieren und überwachen, ohne jemals Ihre Vermögenswerte anstelle Ihrer Banken und Vermögensverwalter zu verwalten."
   },
   "Fees": {
       "Title": "Honorare",
@@ -20,13 +20,6 @@
       "Body": [
         "Wir sind weder eine Bank noch ein Vermögensverwalter. Diese Unabhängigkeit ist die Voraussetzung für einen objektiven Blick auf Ihre Finanzbeziehungen.",
         "Unsere Vergütung ist transparent und auf Ihr Interesse ausgerichtet. Wir haben kein Produkt zu platzieren und keine Transaktion herbeizuführen."
-      ]
-    },
-    {
-      "Title": "Methode",
-      "Body": [
-        "Wir beginnen mit einer Bestandsaufnahme Ihrer bestehenden Organisation: Bankbeziehungen, Mandate, Strukturen und Berater.",
-        "Anschliessend richten wir die Konsolidierung Ihres Vermögens ein und danach einen Rhythmus der Überwachung und Koordination, der auf Ihre Prioritäten abgestimmt ist."
       ]
     },
     {

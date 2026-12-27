@@ -365,9 +365,11 @@ const ContactForm: FC<ContactFormProps> = ({
           {strings.subtitle}
         </p>
       ) : null}
-      <p className="mb-4 max-w-[72ch] text-sm leading-6 text-muted-foreground">
-        {strings.meeting}
-      </p>
+      {strings.meeting ? (
+        <p className="mb-4 max-w-[72ch] text-sm leading-6 text-muted-foreground">
+          {strings.meeting}
+        </p>
+      ) : null}
       <div className="flex items-center justify-center">
         <Card className={cn("w-full max-w-[1200px] min-w-0 rounded-[4px] border-0 bg-background shadow-none", cardClassName)}>
           <CardContent>

@@ -1,7 +1,7 @@
 {
   "default": {
-    "title": "Ridger | Family Office in Genf",
-    "description": "Digitales Multi-Family-Office in Genf: konsolidiertes Reporting, Anlageüberwachung, Koordination und administrative Aufsicht. Ohne Vermögensverwaltung.",
+    "title": "Ridger | Multi-Family-Office in Genf",
+    "description": "Multi-Family-Office in Genf: konsolidiertes Reporting, Anlageüberwachung, Koordination und administrative Aufsicht. Ohne Vermögensverwaltung.",
     "keywords": "Family Office Schweiz, Family Office Genf, Multi-Family-Office, Vermögensberichterstattung, Familiengovernance",
     "topics": [
       "Family Office Genf",
@@ -15,18 +15,18 @@
   },
   "pages": {
     "/": {
-      "title": "Family Office in Genf | Ridger",
+      "title": "Multi-Family-Office in Genf | Ridger",
       "description": "Multi-Family-Office mit Sitz in Genf: konsolidiertes Reporting, Koordination Ihrer Berater, ausgelagertes Family Office. Keine Vermögensverwaltung.",
       "keywords": "Family Office Genf, Multi-Family-Office Schweiz, Vermögensberichterstattung, Family Office Koordination, ausgelagertes Family Office, Single Family Office gründen"
     },
     "/approach": {
-      "title": "Unser Ansatz | Ridger",
-      "description": "Unabhängigkeit, Kostentransparenz und Schweizer Diskretion. Die Methode eines Family Office, das Ihre Interessen koordiniert und konsolidiert.",
+      "title": "Multi-Family-Office: Ansatz und Honorare | Ridger",
+      "description": "Unabhängigkeit, Kostentransparenz und Schweizer Diskretion. Die Methode eines Multi-Family-Office, das Ihre Interessen koordiniert und konsolidiert.",
       "keywords": "unabhängiges Family Office Genf, Family Office Ansatz, Kostentransparenz, Schweizer Diskretion"
     },
     "/contact": {
       "title": "Vertrauliches Gespräch | Ridger",
-      "description": "Fragen Sie ein vertrauliches Gespräch mit Ridger an, Family Office in Genf. Antwort innerhalb eines Werktags, strikte Diskretion.",
+      "description": "Fragen Sie ein vertrauliches Gespräch mit Ridger an, Multi-Family-Office in Genf. Antwort innerhalb eines Werktags, strikte Diskretion.",
       "keywords": "Kontakt Family Office Genf, vertrauliches Gespräch, Multi-Family-Office Schweiz"
     },
     "/advisers": {

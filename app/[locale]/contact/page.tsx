@@ -208,15 +208,6 @@ export default async function ContactPage(
               description="+41 22 512 50 50"
             />
           </div>
-          {/* Fees, suitability and first meeting, verbatim from the FAQ. */}
-          <dl data-decision-facts="" className="mt-4 divide-y divide-border text-sm leading-6">
-            {["6", "4", "8"].map((id) => (
-              <div key={id} className="py-3">
-                <dt className="font-medium">{tFaq(`Question${id}`)}</dt>
-                <dd className="mt-2 text-muted-foreground">{tFaq(`Answer${id}`)}</dd>
-              </div>
-            ))}
-          </dl>
         </Reveal>
         <div id="contact-form-section" className="min-w-0 scroll-mt-28 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <ContactForm
@@ -234,6 +225,11 @@ export default async function ContactPage(
         </div>
 
         <div className="space-y-3 lg:col-start-2 lg:row-start-2">
+          {/* Fees, verbatim from the FAQ. */}
+          <dl data-decision-facts="" className="border-b border-border pb-3 text-sm leading-6">
+            <dt className="font-medium">{tFaq("Question6")}</dt>
+            <dd className="mt-2 text-muted-foreground">{tFaq("Answer6")}</dd>
+          </dl>
           <p className="text-sm leading-6">{tFaq("Answer10")}</p>
           <address data-contact-address="" className="rounded-[22px] bg-surface-warm p-5 text-sm not-italic leading-6 text-foreground">
             <span className="font-semibold">Ridger</span>
