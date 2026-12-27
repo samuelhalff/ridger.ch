@@ -20,7 +20,7 @@ import services from "@/app/[locale]/home/components/services-items";
 import { ActionCard } from "@/src/components/ui/surface";
 
 const BOOKING_URL =
-  "https://outlook.office.com/bookwithme/user/a21b46e2d9a540cca4c290a48c40119e@ridger.ch/meetingtype/GHNs6ESvEUWN2gUat7rePg2?anonymous&ismsaljsauthenabled&ep=mlink";
+  "https://outlook.office.com/bookwithme/user/a21b46e2d9a540cca4c290a48c40119e@ark-fid.ch/meetingtype/GHNs6ESvEUWN2gUat7rePg2?anonymous&ismsaljsauthenabled&ep=mlink";
 
 const ContactForm = dynamic(() => import("@/src/components/ui/contact-form"), {
   loading: () => (

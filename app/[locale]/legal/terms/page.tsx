@@ -137,7 +137,7 @@ export default async function TermsPage(
             <p>
               {r(
                 "Terms.ProfessionalStandards.Content.0",
-                "We maintain strict confidentiality regarding all client information in accordance with Swiss professional secrecy laws and the Federal Act on Data Protection (FADP)."
+                "We maintain strict confidentiality regarding all client information in accordance with our contractual commitments and the Federal Act on Data Protection (FADP)."
               )}
             </p>
             <p>

@@ -164,6 +164,7 @@ describe("owner-confirmed claims (5 locales)", () => {
   const cost = /fraction (du co[uû]t|of the cost)|Bruchteil der Kosten|fracci[oó]n del coste|fra[cç][aã]o do custo/i;
   const official = /Guide officiel|Offizieller Leitfaden|Gu[ií]a oficial|Guia oficial|official guide/i;
   const secrecy = /secret professionnel|professional secrecy|Berufsgeheimnis|secreto profesional|sigilo profissional/i;
+  const confidentiality = /confidentialité contractuelle|contractual confidentiality|vertragliche Vertraulichkeit|confidencialidad contractual|confidencialidade contratual/i;
   const reply = /un jour ouvré|one business day|eines Werktags|un día hábil|um dia útil/i;
   const hosting = /hébergées en Suisse|hosted in Switzerland|in der Schweiz gehostet|alojados en Suiza|alojados na Suíça/i;
   const donations = "deduction-des-dons-impots-geneve-plafonds-institutions-justificatifs";
@@ -175,7 +176,7 @@ describe("owner-confirmed claims (5 locales)", () => {
 
     it(`${l}: home and contact reflect the published commitments`, () => {
       const summary = load("home.json").Platform.Facts.join(". ");
-      for (const re of [hosting, secrecy]) assert.match(summary, re);
+      for (const re of [hosting, confidentiality]) assert.match(summary, re);
       const contact = load("contact.json");
       assert.match(contact.Subtitle, reply);
       assert.match(contact.Form.Success, reply);
@@ -204,11 +205,18 @@ describe("owner-confirmed claims (5 locales)", () => {
         const text = JSON.stringify(data);
         // Generated articles cannot introduce new service promises.
         const rules = [savings, cost, official];
-        if (f === "ressources.json") rules.push(secrecy, /jour ouvré|business day|Werktag|día hábil|dia útil/i);
+        if (f === "ressources.json") rules.push(/jour ouvré|business day|Werktag|día hábil|dia útil/i);
         for (const re of rules) assert.ok(!re.test(text), `${f}: ${re}`);
       }
     });
   }
+
+  it("never claims statutory professional secrecy, only contractual confidentiality", () => {
+    const files = locales.flatMap((l) => fs.readdirSync(path.join(ROOT, "src/translations", l))
+      .filter((f) => f.endsWith(".json")).map((f) => path.join("src/translations", l, f)));
+    for (const f of [...files, "app/[locale]/legal/terms/page.tsx", "src/lib/llms.ts", "src/lib/llms-full.ts", "src/lib/structuredData.ts"])
+      assert.doesNotMatch(read(f), secrecy, f);
+  });
 
   it("the organization and vault service describe Swiss data residency in each graph", async () => {
     const { arkEntityIds, buildOrganizationGraph } = await import("../src/lib/structuredData.ts");
@@ -224,7 +232,7 @@ describe("owner-confirmed claims (5 locales)", () => {
   });
 
   it("llms retains the published profile and promotional figures stay out of the machine-readable summaries", () => {
-    assert.match(read("src/lib/llms.ts"), /professional secrecy and Swiss data residency/);
+    assert.match(read("src/lib/llms.ts"), /contractual confidentiality and Swiss data residency/);
     assert.match(read("src/lib/llms.ts"), /encrypted document vault with Swiss data residency/);
     for (const f of ["src/lib/llms.ts", "src/lib/llms-full.ts", "src/lib/structuredData.ts"]) {
       for (const re of [savings, cost, official]) assert.doesNotMatch(read(f), re, f);
