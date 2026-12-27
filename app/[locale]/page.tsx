@@ -83,7 +83,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   };
   const faq = await loadFaq(activeLocale);
 
-  // Questions 1..5, the ones the FAQ section shows (6..10 are on /services).
+  // Questions 1..5, all visible on this page (4 under the hero); 6..10 are on /services.
   const faqEntries: FAQEntry[] = Array.from({ length: 5 })
     .map((_, i) => i + 1)
     .filter((i) => faq[`Question${i}`] && faq[`Answer${i}`])
@@ -93,21 +93,6 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   const howSteps = Array.isArray(homeT("How.Steps") as unknown)
     ? (homeT("How.Steps") as unknown as HowStep[])
     : [];
-
-  const trustItems = [
-    {
-      title: homeT("Trust.DataResidency.Title") as string,
-      description: homeT("Trust.DataResidency.Description") as string,
-    },
-    {
-      title: homeT("Trust.Secrecy.Title") as string,
-      description: homeT("Trust.Secrecy.Description") as string,
-    },
-    {
-      title: homeT("Trust.Response.Title") as string,
-      description: homeT("Trust.Response.Description") as string,
-    },
-  ];
 
   const contactStrings = await buildContactFormStrings(activeLocale);
 
@@ -132,7 +117,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
       <section className="d-frame border-t border-border py-8" aria-labelledby="fit-title">
         <h2 id="fit-title" className="d-h3 text-foreground">{faq.Question4}</h2>
         <p className="mt-3 max-w-[70ch] text-base leading-7 text-muted-foreground">{faq.Answer4}</p>
-        <a href={buildInternalUrl("/approach", activeLocale)} className="mt-3 inline-flex min-h-11 items-center font-medium underline underline-offset-4">{(await getTranslations(activeLocale, "navbar"))("Approach") as string}</a>
+        <a href={buildInternalUrl("/approach", activeLocale)} className="mt-3 inline-flex min-h-11 items-center font-medium underline underline-offset-4">{homeT("Hero.FitLink") as string}</a>
       </section>
       <Services locale={activeLocale} />
 
@@ -159,25 +144,6 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           </div>
         </section>
       ) : null}
-
-      <section id="trust" className="d-block" aria-labelledby="trust-title">
-        <div className="d-frame d-split">
-          <div>
-            <span aria-hidden="true" className="d-rule" />
-            <h2 id="trust-title" className="d-h2 mt-4 text-foreground">
-              {homeT("Trust.Eyebrow") as string}
-            </h2>
-          </div>
-          <dl className="ledger">
-            {trustItems.map((item) => (
-              <div key={item.title} className="grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-                <dt className="d-h3 text-foreground">{item.title}</dt>
-                <dd className="max-w-[56ch] text-[15.5px] leading-[1.6] text-muted-foreground">{item.description}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
 
       <section id="platform" className="d-ink d-block" aria-labelledby="platform-title">
         <div className="d-frame grid items-center gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">

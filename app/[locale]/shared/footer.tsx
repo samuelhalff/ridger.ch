@@ -155,7 +155,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
         >
           <p className="d-h3">Ridger</p>
           <p>
-            <span itemProp="streetAddress">26 Boulevard Georges Favon</span>
+            <span itemProp="streetAddress">boulevard Georges-Favon 26</span>
             <br />
             <span itemProp="postalCode">1204</span>{" "}
             <span itemProp="addressLocality">Genève</span>,{" "}
@@ -200,7 +200,7 @@ const Footer = async ({ locale }: { locale?: string }) => {
           </p>
           <p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=26+Boulevard+Georges-Favon%2C+1204+Gen%C3%A8ve%2C+Suisse"
+              href="https://www.google.com/maps/search/?api=1&query=boulevard+Georges-Favon+26%2C+1204+Gen%C3%A8ve%2C+Suisse"
               target="_blank"
               rel="noopener noreferrer"
               className="text-brand-hover underline decoration-brand/50 underline-offset-4 hover:decoration-2 dark:text-brand"

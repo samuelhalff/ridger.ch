@@ -122,7 +122,7 @@ export const arkOrganization = {
   telephone: "+41 22 512 50 50",
   email: "contact@ridger.ch",
   address: {
-    streetAddress: "26 Boulevard Georges Favon",
+    streetAddress: "boulevard Georges-Favon 26",
     postalCode: "1204",
     addressLocality: "Genève",
     addressRegion: "GE",

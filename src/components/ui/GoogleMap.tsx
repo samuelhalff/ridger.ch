@@ -24,7 +24,7 @@ export interface GoogleMapProps {
   };
 }
 
-export const RIDGER_MAP_ADDRESS = "26 Boulevard Georges-Favon, 1204 Genève, Suisse";
+export const RIDGER_MAP_ADDRESS = "boulevard Georges-Favon 26, 1204 Genève, Suisse";
 
 // Server component wrapper (no hooks here)
 export const GoogleMap = async ({

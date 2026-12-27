@@ -4,8 +4,8 @@
     "Description": "Family Office neuer Generation in Genf: konsolidiertes Reporting, Koordination Ihrer Berater und Schweizer Diskretion. Ridger verwaltet keine Vermögenswerte."
   },
   "Hero": {
-    "Title": "Ein Family Office neuer Generation",
-    "Description": "Ridger ist ein Genfer Multi Family Office, das für Familien und ihre Strukturen koordiniert, konsolidiert und berichtet, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen.",
+    "Title": "Unabhängiges Multi-Family-Office in Genf",
+    "Description": "Ridger koordiniert, konsolidiert und berichtet für Familien und ihre Strukturen, ohne Vermögen zu verwalten oder Anlageberatung zu erteilen.",
     "CTA": "Vertrauliches Gespräch anfragen",
     "NextStep": "Vertrauliches, unverbindliches Erstgespräch in Genf oder online. Nur die Familie zahlt unser Honorar. Wir erhalten keine Provisionen oder Retrozessionen von Banken oder Vermögensverwaltern.",
     "SecondaryCTA": "Vertrauliches Gespräch anfragen",
@@ -29,28 +29,14 @@
         "Value": "Schweiz",
         "Sub": "Daten in der Schweiz gehostet, Berufsgeheimnis, Antwort innerhalb eines Werktags."
       }
-    }
+    },
+    "FitLink": "Unser Ansatz und unsere Honorare"
   },
   "Services": {
     "Eyebrow": "Unsere Leistungen",
     "Title": "Was Ihre Familie braucht, unter einem Dach.",
     "Subtitle": "",
     "HubIntro": "Ridger ist ein Multi-Family-Office mit Sitz in Genf und arbeitet mit Familien in der ganzen Schweiz. Wir sind Ihr ausgelagertes Family Office: die Organisation eines Single Family Office, ohne eines aufbauen zu müssen. Familien, die ein eigenes Single Family Office gründen möchten, helfen wir, den Aufbau zu planen und mit ihren Anwälten und Beratern zu koordinieren, die sich um die rechtliche Struktur kümmern."
-  },
-  "Trust": {
-    "Eyebrow": "Unsere Verpflichtungen",
-    "DataResidency": {
-      "Title": "Daten in der Schweiz",
-      "Description": "Ihre Dokumente und Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
-    },
-    "Secrecy": {
-      "Title": "Berufsgeheimnis",
-      "Description": "Vertraulichkeit steht im Zentrum unserer Tätigkeit, bei jedem Austausch und in jedem Schritt."
-    },
-    "Response": {
-      "Title": "Antwort innerhalb eines Werktags",
-      "Description": "Ein einziger Ansprechpartner, der Ihre Dossiers kennt und Ihnen innerhalb eines Werktags antwortet."
-    }
   },
   "How": {
     "Eyebrow": "Unsere Arbeitsweise",
@@ -74,10 +60,9 @@
     "Eyebrow": "Warum Ridger",
     "Title": "Ein unabhängiger Blick auf Ihr Vermögen",
     "Content": [
-      "Als digitales Multi Family Office überwachen wir Ihr Vermögen, ohne die Aufgaben Ihrer Banken und Vermögensverwalter zu übernehmen.",
+      "Als digitales Multi-Family-Office überwachen wir Ihr Vermögen, ohne die Aufgaben Ihrer Banken und Vermögensverwalter zu übernehmen.",
       "Unsere Unabhängigkeit ist die Voraussetzung für einen objektiven Blick. Wir haben kein Produkt zu platzieren und keine Transaktion herbeizuführen; unsere einzige Aufgabe ist es, Ihnen eine klare Übersicht zu verschaffen und Ihre Berater zu koordinieren.",
-      "Wir bereiten Entscheidungen vor und verfolgen ihre Umsetzung. Sie entscheiden selbst.",
-      "Vertraulichkeit und Diskretion leiten jede unserer Handlungen. Ihre Daten werden in der Schweiz gehostet und ausschliesslich mit den von Ihnen benannten Personen geteilt."
+      "Wir bereiten Entscheidungen vor und verfolgen ihre Umsetzung. Sie entscheiden selbst."
     ],
     "Quality": {
       "Title": "Transparenz bei den Kosten",
@@ -98,7 +83,7 @@
   "Platform": {
     "Eyebrow": "Die Plattform",
     "Title": "Alle Ihre Angelegenheiten in einem einzigen Raum",
-    "Body": "Konsolidiertes Vermögen, Positionen nach Bank, Immobilien, Dokumente und Berichte: Ihre Familie verfolgt das Ganze über einen sicheren, in der Schweiz gehosteten und laufend aktualisierten Bereich.",
+    "Body": "Konsolidiertes Vermögen, Positionen nach Bank, Immobilien, Dokumente und Berichte: Ihre Familie verfolgt das Ganze über einen sicheren, laufend aktualisierten Bereich.",
     "CTA": "Die Plattform entdecken"
   }
 }

@@ -680,7 +680,7 @@ export default async function PrivacyPage(
               <p>
                 {r(
                   "Privacy.Contact.Address",
-                  "26 Boulevard Georges Favon, 1204 Geneva"
+                  "Boulevard Georges-Favon 26, 1204 Geneva"
                 )}
               </p>
               <p>{r("Privacy.Contact.Email", "Email: contact@ridger.ch")}</p>

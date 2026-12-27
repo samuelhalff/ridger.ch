@@ -1,11 +1,11 @@
 {
   "default": {
     "title": "Ridger | Family office en Ginebra",
-    "description": "Multi family office en Ginebra: reporting consolidado, seguimiento de inversiones, coordinación y supervisión administrativa. Sin gestión de activos.",
-    "keywords": "family office suiza, family office ginebra, multi family office, reporting consolidado, gobernanza familiar",
+    "description": "Multi-family office en Ginebra: reporting consolidado, seguimiento de inversiones, coordinación y supervisión administrativa. Sin gestión de activos.",
+    "keywords": "family office suiza, family office ginebra, multi-family office, reporting consolidado, gobernanza familiar",
     "topics": [
       "family office ginebra",
-      "multi family office suiza",
+      "multi-family office suiza",
       "reporting consolidado",
       "supervisión de inversiones",
       "gobernanza familiar"
@@ -15,9 +15,9 @@
   },
   "pages": {
     "/": {
-      "title": "Multi family office en Ginebra | Ridger",
+      "title": "Multi-family office en Ginebra | Ridger",
       "description": "Multi-family office con sede en Ginebra: reporting consolidado, coordinación de sus asesores y family office externalizado. Sin gestión de activos.",
-      "keywords": "family office ginebra, multi family office suiza, reporting consolidado, coordinación family office, family office externalizado, crear un single family office"
+      "keywords": "family office ginebra, multi-family office suiza, reporting consolidado, coordinación family office, family office externalizado, crear un single family office"
     },
     "/approach": {
       "title": "Nuestro enfoque | Ridger",
@@ -27,7 +27,7 @@
     "/contact": {
       "title": "Entrevista confidencial | Ridger",
       "description": "Solicite una entrevista confidencial con Ridger, family office en Ginebra. Respuesta en un día hábil, discreción estricta.",
-      "keywords": "contacto family office ginebra, entrevista confidencial, multi family office suiza"
+      "keywords": "contacto family office ginebra, entrevista confidencial, multi-family office suiza"
     },
     "/advisers": {
       "title": "Family office para abogados y banqueros | Ridger",
@@ -47,7 +47,7 @@
     "/services": {
       "title": "Servicios family office en Ginebra | Ridger",
       "description": "Family office externalizado en Ginebra: reporting consolidado, supervisión de inversiones, coordinación, gobernanza, fiscalidad, inmuebles y hogar.",
-      "keywords": "servicios family office ginebra, reporting consolidado, supervisión inversiones, coordinación family office, family office externalizado, crear un single family office, multi family office suiza"
+      "keywords": "servicios family office ginebra, reporting consolidado, supervisión inversiones, coordinación family office, family office externalizado, crear un single family office, multi-family office suiza"
     },
     "/services/consolidated-reporting": {
       "title": "Reporting consolidado independiente | Ridger",
@@ -147,7 +147,7 @@
     "/ai-profile": {
       "title": "Perfil de Ridger para asistentes de IA",
       "description": "Perfil factual de Ridger: identidad, dirección en Ginebra, servicios family office, regiones atendidas, afiliaciones y límites (sin gestión de activos).",
-      "keywords": "Ridger, family office ginebra, asistentes de IA, reporting consolidado, multi family office"
+      "keywords": "Ridger, family office ginebra, asistentes de IA, reporting consolidado, multi-family office"
     }
   },
   "dynamic": {

@@ -3,6 +3,17 @@
     "Title": "Our approach",
     "Description": "Ridger is an independent family office, aligned with your interests. We coordinate, consolidate and oversee, without ever managing your assets in place of your banks and managers."
   },
+  "Fees": {
+      "Title": "Fees",
+      "Lead": "Only the family pays our fees. We receive no commissions or retrocessions from banks or managers.",
+      "Intro": "The amount of the fees depends on:",
+      "Factors": [
+          "how complex and extensive the services you need are",
+          "the time and resources devoted to your mandate",
+          "market rates for comparable professional services",
+          "the specific terms of your service agreement"
+      ]
+  },
   "Sections": [
     {
       "Title": "Independence",

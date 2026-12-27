@@ -1,11 +1,11 @@
 {
   "default": {
     "title": "Ridger | Family office em Genebra",
-    "description": "Multi family office digital em Genebra: reporting consolidado, supervisão dos investimentos, coordenação e supervisão administrativa. Sem gestão de ativos.",
-    "keywords": "family office Genebra, family office Suíça, multi family office, gestão patrimonial consolidada, governação familiar",
+    "description": "Multi-family office digital em Genebra: reporting consolidado, supervisão dos investimentos, coordenação e supervisão administrativa. Sem gestão de ativos.",
+    "keywords": "family office Genebra, family office Suíça, multi-family office, gestão patrimonial consolidada, governação familiar",
     "topics": [
       "family office Genebra",
-      "multi family office Suíça",
+      "multi-family office Suíça",
       "reporting consolidado",
       "supervisão dos investimentos",
       "governação familiar"
@@ -15,9 +15,9 @@
   },
   "pages": {
     "/": {
-      "title": "Multi family office em Genebra | Ridger",
+      "title": "Multi-family office em Genebra | Ridger",
       "description": "Multi-family office sediado em Genebra: reporting consolidado, coordenação dos seus consultores e family office externalizado, sem gestão de ativos.",
-      "keywords": "family office Genebra, multi family office Suíça, gestão patrimonial consolidada, coordenação family office, family office externalizado, criar um single family office"
+      "keywords": "family office Genebra, multi-family office Suíça, gestão patrimonial consolidada, coordenação family office, family office externalizado, criar um single family office"
     },
     "/approach": {
       "title": "A nossa abordagem | Ridger",
@@ -27,7 +27,7 @@
     "/contact": {
       "title": "Entrevista confidencial | Ridger",
       "description": "Solicite uma entrevista confidencial com a Ridger, family office em Genebra. Resposta num dia útil, discrição estrita.",
-      "keywords": "contacto family office Genebra, entrevista confidencial, multi family office Suíça"
+      "keywords": "contacto family office Genebra, entrevista confidencial, multi-family office Suíça"
     },
     "/advisers": {
       "title": "Family office para advogados e banqueiros | Ridger",
@@ -47,7 +47,7 @@
     "/services": {
       "title": "Serviços family office em Genebra | Ridger",
       "description": "Family office externalizado em Genebra: reporting consolidado, supervisão dos investimentos, coordenação, governação, fiscalidade, imóveis e casa.",
-      "keywords": "serviços family office Genebra, gestão patrimonial consolidada, supervisão de investimentos, coordenação family office, family office externalizado, criar um single family office, multi family office Suíça"
+      "keywords": "serviços family office Genebra, gestão patrimonial consolidada, supervisão de investimentos, coordenação family office, family office externalizado, criar um single family office, multi-family office Suíça"
     },
     "/services/consolidated-reporting": {
       "title": "Reporting consolidado independente | Ridger",
@@ -147,7 +147,7 @@
     "/ai-profile": {
       "title": "Perfil Ridger para assistentes de IA",
       "description": "Perfil factual da Ridger: identidade, morada em Genebra, serviços family office, regiões servidas, afiliações e limites (sem gestão de ativos).",
-      "keywords": "Ridger, family office Genebra, assistentes de IA, reporting consolidado, multi family office"
+      "keywords": "Ridger, family office Genebra, assistentes de IA, reporting consolidado, multi-family office"
     }
   },
   "dynamic": {

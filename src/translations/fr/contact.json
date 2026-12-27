@@ -83,7 +83,7 @@
     "CompanyName": "Ridger",
     "Email": "Email: contact@ridger.ch",
     "Phone": "Téléphone: +41 22 512 50 50",
-    "Address": "Adresse à Genève, 26 boulevard Georges-Favon, 1204 Genève",
+    "Address": "Adresse à Genève, boulevard Georges-Favon 26, 1204 Genève",
     "Commitment": "Nous nous engageons à maintenir les normes les plus élevées de service professionnel et de satisfaction client."
   },
   "MapTitle": "Notre localisation à Genève",
@@ -108,7 +108,7 @@
       },
       {
         "Question": "Où se trouve le bureau de Ridger ?",
-        "Answer": "Notre bureau est au 26 boulevard Georges-Favon, 1204 Genève. Nous accompagnons aussi des familles ailleurs en Suisse, à distance, et organisons des rencontres en personne lorsque c'est utile."
+        "Answer": "Notre bureau est au boulevard Georges-Favon 26, 1204 Genève. Nous accompagnons aussi des familles ailleurs en Suisse, à distance, et organisons des rencontres en personne lorsque c'est utile."
       }
     ]
   }

@@ -33,7 +33,7 @@ Suitability depends on complexity, usually involving several million Swiss franc
 
 ## Where Ridger operates
 
-Office (the only office): 26 Boulevard Georges-Favon, 1204 Geneva, Switzerland.
+Office (the only office): Boulevard Georges-Favon 26, 1204 Geneva, Switzerland.
 
 Ridger works with families in Geneva and elsewhere in Switzerland (Lausanne and the canton of Vaud, Zurich, Zug, Lugano and Ticino) remotely, with in-person meetings arranged when useful, coordinating with their local advisers. Ridger has no offices outside Geneva.
 

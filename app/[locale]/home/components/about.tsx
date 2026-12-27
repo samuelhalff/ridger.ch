@@ -24,7 +24,7 @@ export default async function About() {
 
         <div className="w-full space-y-10 text-left">
           <Reveal>
-            <StructuredCopy paragraphs={content} locale={locale} />
+            <StructuredCopy paragraphs={content} locale={locale} leadCount={3} />
           </Reveal>
 
           <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">

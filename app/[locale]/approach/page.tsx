@@ -109,12 +109,13 @@ export default async function ApproachPage(props: {
       <section aria-labelledby="mandate-fees-title" className="mt-14 grid gap-8 border-y border-border py-8 sm:grid-cols-2 sm:gap-12 sm:py-10">
         <div className="space-y-3">
           <h2 id="mandate-fees-title" className="text-2xl font-semibold tracking-tight text-foreground">
-            {tLegal("Terms.Fees.Title")}
+            {t("Fees.Title")}
           </h2>
-          <p className="text-base leading-7 text-muted-foreground">{tLegal("Terms.Fees.Intro")}</p>
+          <p className="text-lg leading-8 text-foreground">{t("Fees.Lead")}</p>
+          <p className="text-base leading-7 text-muted-foreground">{t("Fees.Intro")}</p>
           <ul className="list-disc space-y-2 pl-5 text-base leading-7 text-muted-foreground">
             {[0, 1, 2, 3].map((factor) => (
-              <li key={factor}>{tLegal(`Terms.Fees.Factors.${factor}`)}</li>
+              <li key={factor}>{t(`Fees.Factors.${factor}`)}</li>
             ))}
           </ul>
           <Link href={`${localePrefix}/legal/terms/`} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
