@@ -184,6 +184,8 @@ interface ContactFormProps {
     serviceInterests?: Array<{ label: string; value: string }>;
   };
   locale?: string;
+  /** Optional, allowlisted service from a detail page. */
+  initialServiceInterest?: string;
   /** Additional classes merged into the inner Card element */
   cardClassName?: string;
   /** Hidden form type sent with the lead (e.g. "introducer" on /advisers/). */
@@ -196,6 +198,7 @@ const ContactForm: FC<ContactFormProps> = ({
   strings,
   locale,
   cardClassName,
+  initialServiceInterest = "",
   formType = "consultation",
 }) => {
   const hydrated = useHydrated();
@@ -250,7 +253,7 @@ const ContactForm: FC<ContactFormProps> = ({
 
   const form = useForm<FormValues>({
     resolver,
-    defaultValues,
+    defaultValues: { ...defaultValues, serviceInterest: initialServiceInterest },
     mode: "onTouched",
   });
   const { token: turnstileToken, containerRef: turnstileRef, renew } = useTurnstile();
@@ -469,7 +472,7 @@ const ContactForm: FC<ContactFormProps> = ({
                     </FormItem>
                   )}
                 />
-                <details className="min-w-0 border-y border-border">
+                <details open={initialServiceInterest ? true : undefined} className="min-w-0 border-y border-border">
                   <summary className="cursor-pointer py-3 text-sm font-medium">{strings.labels.optional}</summary>
                   <div className="grid gap-4 pb-4 sm:grid-cols-2">
                     <FormField

@@ -194,3 +194,19 @@ describe("lead paths", () => {
     }
   });
 });
+
+
+describe("service-to-contact continuity", () => {
+  it("uses the same canonical service slug in both service CTAs and validates it against the catalogue", () => {
+    const detail = read("src/components/site/service-detail.tsx");
+    const page = read("app/[locale]/contact/page.tsx");
+    const form = read("src/components/ui/contact-form.tsx");
+    assert.ok(detail.includes('encodeURIComponent(basePath.replace("/services/", ""))'));
+    assert.equal((detail.match(/href=\{contactHref\}/g) || []).length, 2);
+    assert.ok(page.includes('typeof requestedService === "string"'));
+    assert.ok(page.includes('services.some((service) => service.href === `/services/${requestedService}`)'));
+    assert.ok(page.includes('initialServiceInterest={initialServiceInterest}'));
+    assert.ok(form.includes('defaultValues: { ...defaultValues, serviceInterest: initialServiceInterest }'));
+    assert.ok(form.includes('open={initialServiceInterest ? true : undefined}'));
+  });
+});

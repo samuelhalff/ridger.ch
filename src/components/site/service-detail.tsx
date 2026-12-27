@@ -42,6 +42,7 @@ const ServiceDetail = async ({
   const tHome = await getTranslations(currentLocale, "home");
   const localePrefix = `/${currentLocale}`;
   const baseUrl = "https://ridger.ch";
+  const contactHref = `${localePrefix}/contact/?service=${encodeURIComponent(basePath.replace("/services/", ""))}`;
   const canonicalUrl = `${baseUrl}/${currentLocale}${localizePath(
     basePath,
     currentLocale,
@@ -183,7 +184,7 @@ const ServiceDetail = async ({
                 >
                 <TrackedLink
                 cta={`service_hero_contact:${namespace}`}
-                href={`${localePrefix}/contact/`}
+                href={contactHref}
                 locale={locale}
                 prefetch={false}
               >
@@ -342,7 +343,7 @@ const ServiceDetail = async ({
               >
               <TrackedLink
               cta={`service_bottom_contact:${namespace}`}
-              href={`${localePrefix}/contact/`}
+              href={contactHref}
               locale={locale}
               prefetch={false}
             >
