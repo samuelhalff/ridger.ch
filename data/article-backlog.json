@@ -3650,7 +3650,7 @@
       },
       "officialSources": [
         "https://www.ge.ch/organisation/office-cantonal-emploi",
-        "https://www.sem.admin.ch/sem/fr/home/themen/arbeit.html",
+        "https://www.sem.admin.ch/fr/travailler-en-suisse",
         "https://www.ge.ch/organisation/office-cantonal-population-migrations"
       ],
       "researchedKeywords": {
@@ -4438,8 +4438,8 @@
         ]
       },
       "officialSources": [
-        "https://www.sem.admin.ch/sem/fr/home/themen/arbeit.html",
-        "https://www.sem.admin.ch/sem/fr/home/themen/fza_schweiz-eu-efta.html",
+        "https://www.sem.admin.ch/fr/travailler-en-suisse",
+        "https://www.sem.admin.ch/fr/libre-circulation-des-personnes-suisse-ue-aele",
         "https://www.ge.ch/organisation/office-cantonal-emploi",
         "https://www.fedlex.admin.ch/eli/cc/2007/758_758_758/fr"
       ],
@@ -5990,7 +5990,7 @@
         ]
       },
       "officialSources": [
-        "https://www.sem.admin.ch/sem/fr/home/themen/aufenthalt.html",
+        "https://www.sem.admin.ch/fr/sejour",
         "https://www.fedlex.admin.ch/eli/cc/2007/758_758_758/fr",
         "https://www.ge.ch/organisation/office-cantonal-population-migrations"
       ],
@@ -6155,7 +6155,7 @@
         ]
       },
       "officialSources": [
-        "https://www.sem.admin.ch/sem/fr/home/integration-einbuergerung.html",
+        "https://www.sem.admin.ch/fr/acquerir-la-nationalite-suisse",
         "https://www.fedlex.admin.ch/eli/cc/2016/404/fr",
         "https://www.ge.ch/organisation/office-cantonal-population-migrations"
       ],
@@ -6318,9 +6318,9 @@
         ]
       },
       "officialSources": [
-        "https://www.sem.admin.ch/sem/fr/home/themen/aufenthalt.html",
+        "https://www.sem.admin.ch/fr/sejour",
         "https://www.fedlex.admin.ch/eli/cc/2007/758_758_758/fr",
-        "https://www.sem.admin.ch/sem/fr/home/themen/fza_schweiz-eu-efta.html"
+        "https://www.sem.admin.ch/fr/libre-circulation-des-personnes-suisse-ue-aele"
       ],
       "researchedKeywords": {
         "date": "2026-09-30",
@@ -6489,7 +6489,7 @@
         ]
       },
       "officialSources": [
-        "https://www.sem.admin.ch/sem/fr/home/themen/fza_schweiz-eu-efta.html",
+        "https://www.sem.admin.ch/fr/libre-circulation-des-personnes-suisse-ue-aele",
         "https://www.ge.ch/organisation/office-cantonal-population-migrations",
         "https://www.ge.ch/organisation/administration-fiscale-cantonale"
       ],
@@ -6661,8 +6661,8 @@
       },
       "officialSources": [
         "https://www.fedlex.admin.ch/eli/cc/2007/758_758_758/fr",
-        "https://www.sem.admin.ch/sem/fr/home/themen/aufenthalt.html",
-        "https://www.sem.admin.ch/sem/fr/home/themen/fza_schweiz-eu-efta.html"
+        "https://www.sem.admin.ch/fr/sejour",
+        "https://www.sem.admin.ch/fr/libre-circulation-des-personnes-suisse-ue-aele"
       ],
       "researchedKeywords": {
         "date": "2026-09-30",
@@ -11753,7 +11753,7 @@
         "https://www.zh.ch/de/migration-integration.html",
         "https://www.zh.ch/de/steuern-finanzen/steuern/steuern-natuerliche-personen.html",
         "https://zg.ch/de/finanzdirektion/steuerverwaltung",
-        "https://www.sem.admin.ch/sem/fr/home/themen/aufenthalt.html"
+        "https://www.sem.admin.ch/fr/sejour"
       ],
       "researchedKeywords": {
         "date": "2026-09-30",
@@ -11931,7 +11931,7 @@
       "officialSources": [
         "https://www4.ti.ch/index.php?id=117690",
         "https://www4.ti.ch/dfe/dc/",
-        "https://www.sem.admin.ch/sem/fr/home/themen/aufenthalt.html"
+        "https://www.sem.admin.ch/fr/sejour"
       ],
       "researchedKeywords": {
         "date": "2026-09-30",
