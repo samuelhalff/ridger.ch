@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { capturePosthogPageview, posthogNeedsChoice, setPosthogConsent, POSTHOG_ENABLED } from "@/src/lib/posthog";
+import { posthogCopy } from "@/src/lib/posthog-copy";
 import { CookieIcon } from "@/src/components/icons/CookieIcon";
 import { cn } from "@/src/lib/utils";
 import {
@@ -67,6 +69,11 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const manageBtnRef = useRef<HTMLButtonElement | null>(null);
   const pathname = usePathname();
+  useEffect(() => { capturePosthogPageview(); }, [pathname]);
+  useEffect(() => {
+    window.addEventListener("storage", capturePosthogPageview);
+    return () => window.removeEventListener("storage", capturePosthogPageview);
+  }, []);
   const hideManageButton = /(^|\/)agent(\/|$)/.test(pathname || "");
   // 44px hit area (button) around a 36px neutral disc (span), bottom-left so it
   // never sits on the WhatsApp/chat bubbles or the sticky CTA. Hidden below
@@ -103,7 +110,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       setConsent("minimal");
       setConsentState("minimal");
     } else {
-      setConsentState(stored);
+      setConsentState(stored === "accepted" && posthogNeedsChoice(true) ? null : stored);
     }
     const handler = () => setConsentState(null);
     // The bootstrap already updates Google. Sync the banner, GTM loader
@@ -164,6 +171,8 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
 
   const accept = () => {
     setConsent("accepted");
+    setPosthogConsent(true);
+    capturePosthogPageview();
     setConsentState("accepted");
     try {
       window.dispatchEvent(
@@ -176,6 +185,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   };
   const enableMinimal = () => {
     setConsent("minimal");
+    setPosthogConsent(false);
     updateConsentMode("refused");
     setConsentState("minimal");
     try {
@@ -234,7 +244,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
                 {labels.Title}
               </p>
               <p className="col-span-2 text-xs leading-[1.35] sm:text-[13px] sm:leading-normal md:col-span-1 md:col-start-1 md:row-start-2">
-                {labels.Text}{" "}
+                {labels.Text}{" "}{POSTHOG_ENABLED && posthogCopy(locale).banner}{" "}
                 <Link
                   href={legalCookiesHref}
                   className="underline"

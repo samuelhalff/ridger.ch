@@ -1,5 +1,6 @@
 "use client";
 
+import { capturePosthog } from "./posthog";
 import { gaClientIdFromCookies, readGoogleConsentChoice } from "./consent-mode";
 
 /**
@@ -14,6 +15,7 @@ import { gaClientIdFromCookies, readGoogleConsentChoice } from "./consent-mode";
 export type AnalyticsParams = Record<string, string | number | boolean>;
 
 export function trackEvent(name: string, params?: AnalyticsParams) {
+  capturePosthog(name);
   try {
     if (typeof window === "undefined") return;
     const choice = readGoogleConsentChoice();
