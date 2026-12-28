@@ -14,12 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
-      contents: write
+      contents: read # report only, nothing is committed
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-        with:
-          token: ${{ secrets.PAT_TOKEN }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -35,15 +33,6 @@ jobs:
         timeout-minutes: 5
         run: timeout -k 30s 5m node scripts/check-seo-suggest-drift.js
 
-      - name: Refresh SEO suggest baseline
-        run: |
-          if [ -f scripts/seo-suggest-latest.json ]; then
-            cp scripts/seo-suggest-latest.json scripts/seo-suggest-baseline.json
-            echo "✅ SEO baseline refreshed"
-          else
-            echo "⚠️ seo-suggest-latest.json not found"
-          fi
-
       - name: Validate article translations
         continue-on-error: true
         env:
@@ -53,10 +42,10 @@ jobs:
       - name: Validate latest article guardrails
         run: node scripts/validate-latest-article-guardrails.js
 
-      - name: Clean up bad article references
+      - name: Report bad article references
         continue-on-error: true
         timeout-minutes: 5
-        run: timeout -k 30s 5m node scripts/clean-bad-article-refs.js --all-locales --timeout-ms 1200 --max-refs 25 || echo "⚠️ Reference cleanup had issues"
+        run: timeout -k 30s 5m node scripts/clean-bad-article-refs.js --all-locales --dry-run --timeout-ms 1200 --max-refs 25 || echo "⚠️ Reference check had issues"
 
       - name: Validate curated reference source policy
         timeout-minutes: 5
@@ -66,20 +55,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: timeout -k 30s 8m node scripts/check-ressources-links.js --all-locales || echo "⚠️ Some references missing"
-
-      - name: Commit fixes (if any)
-        run: |
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add "src/translations/**/*.json" "scripts/seo-suggest-baseline.json" || true
-          if git diff --cached --quiet; then
-            echo "No fixes to commit"
-          else
-            git commit -m "chore(ressources): periodic validation cleanup" --author="samuelhalff <660062+samuelhalff@users.noreply.github.com>"
-            git fetch origin main
-            git rebase origin/main || { git rebase --abort || true; exit 1; }
-            git push
-          fi
 
       - name: Health check
         continue-on-error: true
