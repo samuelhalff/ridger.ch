@@ -1,3 +1,5 @@
+import { POSTHOG_ENABLED } from "@/src/lib/posthog";
+import { posthogCopy } from "@/src/lib/posthog-copy";
 import { type Metadata } from "next";
 import { Separator } from "@/src/components/ui/separator";
 import { generateMetadataForPage } from "@/src/lib/metadata";
@@ -50,13 +52,14 @@ export default async function PrivacyPage(
         </p>
         <p className="text-xs dark:text-white mb-2">
           {r("Privacy.LastUpdated", "Last updated")}:{" "}
-          {formatDate("2026-10-26", locale)}
+          {formatDate(POSTHOG_ENABLED ? "2026-12-28" : "2026-10-26", locale)}
         </p>
         <Separator className="mt-6" />
       </div>
 
       <div className="prose prose-gray dark:prose-invert max-w-none">
         {/* Introduction */}
+        {POSTHOG_ENABLED && <section className="mb-12"><h2 className="text-2xl font-semibold mb-4">PostHog</h2><p>{posthogCopy(locale).policy}</p></section>}
         <section className="mb-12">
           <h2 className="text-2xl font-semibold mb-4">
             {r("Privacy.Introduction.Title", "Introduction")}

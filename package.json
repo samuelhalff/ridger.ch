@@ -37,7 +37,7 @@
     "images:prepare": "npm run optimize:images && npm run images:hero-blur",
     "lint:hero-blur": "node scripts/check-hero-blur.js",
     "assets:pdfs": "node scripts/download-missing-pdfs.js --locale fr",
-    "test:unit": "node --import ./scripts/lib/register-ts.mjs --test src/lib/lead-session.test.ts src/lib/agent/request-validation.test.ts src/lib/consent-mode.test.ts src/lib/attribution.test.ts src/lib/attribution-schema.test.ts src/lib/defer-next-scripts.test.ts src/lib/use-hydrated.test.ts src/lib/bento.test.ts",
+    "test:unit": "node --import ./scripts/lib/register-ts.mjs --test src/lib/lead-session.test.ts src/lib/agent/request-validation.test.ts src/lib/consent-mode.test.ts src/lib/attribution.test.ts src/lib/attribution-schema.test.ts src/lib/defer-next-scripts.test.ts src/lib/use-hydrated.test.ts src/lib/bento.test.ts src/lib/posthog.test.ts",
     "test:consent-browser": "node --import ./scripts/lib/register-ts.mjs scripts/consent-browser.test.mjs",
     "test:ark-family": "node --import ./scripts/lib/register-ts.mjs --test scripts/ark-family-guards.test.js",
     "test:hygiene": "node --import ./scripts/lib/register-ts.mjs --test scripts/ridger-hygiene.test.js",
