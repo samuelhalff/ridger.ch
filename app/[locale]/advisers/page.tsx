@@ -168,18 +168,12 @@ export default async function AdvisersPage(props: {
           <h2 className="text-3xl font-semibold tracking-tight text-foreground">
             {tidyTitle(t("Steps.Title") as string)}
           </h2>
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li
                 key={index}
-                className="flex flex-col gap-3 rounded-2xl border border-border/60 p-6"
+                className="flex flex-col gap-3 border-t border-border pt-5"
               >
-                <span
-                  className="inline-flex size-9 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background"
-                  aria-hidden="true"
-                >
-                  {index + 1}
-                </span>
                 <h3 className="text-lg font-semibold tracking-tight text-foreground">
                   {step.Title}
                 </h3>
