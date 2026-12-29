@@ -4,7 +4,6 @@ import { buildInternalUrl } from "@/src/lib/paths";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { tidyTitle } from "@/src/lib/typography";
 import SectionHeading from "@/src/components/site/section-heading";
-import { ArrowUpRight as ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 interface ServicesProps {
   showSubtitle?: boolean;
@@ -42,15 +41,14 @@ const Services = async ({
           prefetch={false}
           locale={locale}
           data-service-card
-          className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 px-1 py-6 transition-colors hover:bg-[oklch(var(--surface-warm))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto] md:items-baseline md:px-3"
+          className="group grid min-w-0 grid-cols-1 gap-x-6 gap-y-2 px-1 py-6 transition-colors hover:bg-[oklch(var(--surface-warm))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline md:px-3"
         >
-          <CardHeading id={headingId} className="d-h3 text-foreground">
+          <CardHeading id={headingId} className="d-h3 text-foreground underline decoration-border underline-offset-4 group-hover:decoration-current group-focus-visible:decoration-current">
             {tItems(service.titleKey)}
           </CardHeading>
           <p className="col-span-1 row-start-2 max-w-[60ch] text-[15.5px] leading-[1.6] text-muted-foreground md:col-start-2 md:row-start-1">
             {description}
           </p>
-          <ArrowUpRightIcon aria-hidden="true" className="col-start-2 row-start-1 size-5 text-brand-hover transition-transform group-hover:translate-x-0.5 md:col-start-3" />
         </Link>
       </li>
     );
@@ -80,10 +78,9 @@ const Services = async ({
           <p className="mt-8">
             <Link
               href={buildInternalUrl("/services", currentLocale)}
-              className="d-link inline-flex items-center gap-1.5 text-[15px] font-medium text-foreground"
+              className="d-link inline-flex min-h-11 items-center text-[15px] font-medium text-foreground underline underline-offset-4"
             >
               {tNav("AllServices") as string}
-              <ArrowUpRightIcon aria-hidden="true" className="size-4" />
             </Link>
           </p>
         ) : null}
