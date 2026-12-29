@@ -2,7 +2,7 @@ import Link from "next/link";
 import { buildInternalUrl } from "@/src/lib/paths";
 import type { Locale } from "@/src/lib/i18n";
 
-const copy: Record<Locale, { title: string; lead: string; items: [string, string, string][]; register: string }> = {
+const copy: Record<Locale, { title: string; lead: string; items: [string, string, string][] }> = {
   fr: {
     title: "Comment lire votre reporting consolidé",
     lead: "Les positions, les montants, les frais et les économies présentés ci-dessus sont fictifs : ils illustrent la lecture d’un rapport, pas un portefeuille réel ni une promesse de résultat.",
@@ -11,7 +11,6 @@ const copy: Record<Locale, { title: string; lead: string; items: [string, string
       ["Maîtriser les accès", "Les documents et données sont hébergés en Suisse et partagés avec les personnes que vous désignez. Précisons les accès nécessaires à chaque conseiller.", "Coffre-fort numérique"],
       ["Conserver les décisions", "Les rapports permettent de préparer les échanges avec vos banques et conseillers. Ceux-ci restent responsables de la gestion et de l’exécution des placements.", "Coordination family office"],
     ],
-    register: "Vérifier l’opérateur au registre du commerce (Genève)",
   },
   en: {
     title: "How to read your consolidated report",
@@ -21,7 +20,6 @@ const copy: Record<Locale, { title: string; lead: string; items: [string, string
       ["Control access", "Documents and data are hosted in Switzerland and shared with people you designate. Agree the access each adviser needs.", "Digital vault"],
       ["Record decisions", "Reports help prepare discussions with your banks and advisers. They remain responsible for investment management and execution.", "Family office coordination"],
     ],
-    register: "Verify the operator in Geneva’s commercial register (FR)",
   },
   de: {
     title: "So lesen Sie Ihr konsolidiertes Reporting",
@@ -31,7 +29,6 @@ const copy: Record<Locale, { title: string; lead: string; items: [string, string
       ["Zugriffe kontrollieren", "Dokumente und Daten werden in der Schweiz gehostet und nur mit von Ihnen bestimmten Personen geteilt. Klären wir, welche Zugriffe jeder Berater benötigt.", "Digitaler Tresor"],
       ["Entscheidungen dokumentieren", "Die Berichte bereiten Gespräche mit Banken und Beratern vor. Diese bleiben für Anlageverwaltung und Ausführung verantwortlich.", "Family-Office-Koordination"],
     ],
-    register: "Betreiber im Genfer Handelsregister prüfen (FR)",
   },
   es: {
     title: "Cómo leer su informe consolidado",
@@ -41,7 +38,6 @@ const copy: Record<Locale, { title: string; lead: string; items: [string, string
       ["Controlar los accesos", "Los documentos y datos se alojan en Suiza y se comparten con las personas que usted designe. Acordemos los accesos necesarios para cada asesor.", "Caja fuerte digital"],
       ["Documentar las decisiones", "Los informes ayudan a preparar conversaciones con bancos y asesores. Estos siguen siendo responsables de la gestión y ejecución de las inversiones.", "Coordinación family office"],
     ],
-    register: "Verificar al operador en el registro mercantil de Ginebra (FR)",
   },
   pt: {
     title: "Como ler o seu relatório consolidado",
@@ -51,7 +47,6 @@ const copy: Record<Locale, { title: string; lead: string; items: [string, string
       ["Controlar os acessos", "Os documentos e dados são alojados na Suíça e partilhados com as pessoas que designar. Definamos os acessos necessários para cada consultor.", "Cofre digital"],
       ["Documentar as decisões", "Os relatórios ajudam a preparar conversas com bancos e consultores. Estes mantêm a responsabilidade pela gestão e execução dos investimentos.", "Coordenação family office"],
     ],
-    register: "Verificar o operador no registo comercial de Genebra (FR)",
   },
 };
 const paths = ["/services/consolidated-reporting", "/services/digital-vault", "/services/family-office-coordination"] as const;
@@ -75,10 +70,3 @@ export function ReportingGuide({ locale }: { locale: Locale }) {
   );
 }
 
-export function OperatorRegisterLink({ locale }: { locale: Locale }) {
-  return (
-    <a href="https://www.ge.ch/recherche-entreprises-dans-registre-du-commerce-geneve" className="flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
-      {copy[locale].register}
-    </a>
-  );
-}
