@@ -85,8 +85,8 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           translations={heroTranslations}
           preview={
             <ReportPreview locale={activeLocale}>
-              <a href={`${localePrefix}/platform/`} className="d-link mt-3 inline-flex min-h-12 items-center gap-2 font-medium">
-                {homeT("Platform.CTA") as string} <span aria-hidden="true">→</span>
+              <a href={`${localePrefix}/platform/`} className="d-link mt-3 inline-flex min-h-12 items-center font-medium underline underline-offset-4">
+                {homeT("Platform.CTA") as string}
               </a>
             </ReportPreview>
           }
