@@ -210,3 +210,19 @@ describe("service-to-contact continuity", () => {
     assert.ok(form.includes('open={initialServiceInterest ? true : undefined}'));
   });
 });
+
+describe("marketing design guardrails", () => {
+  it("does not attach diagonal arrows to internal service links", () => {
+    assert.doesNotMatch(read("app/[locale]/home/components/services.tsx"), /ArrowUpRight|↗/);
+  });
+  it("does not number the mandate or adviser marketing sections", () => {
+    assert.doesNotMatch(read("src/components/site/how-steps.tsx"), /index\s*\+\s*1|d-num/);
+    assert.doesNotMatch(read("app/[locale]/advisers/page.tsx"), /\{index\s*\+\s*1\}/);
+  });
+  it("leaves company identification but removes the register verification CTA", () => {
+    const approach = read("app/[locale]/approach/page.tsx");
+    assert.match(approach, /Ark Fiduciaire SA/);
+    assert.doesNotMatch(approach, /OperatorRegisterLink/);
+    assert.doesNotMatch(read("src/components/platform/reporting-guide.tsx"), /OperatorRegisterLink|recherche-entreprises-dans-registre-du-commerce-geneve/);
+  });
+});
