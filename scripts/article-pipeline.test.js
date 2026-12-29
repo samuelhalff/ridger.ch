@@ -242,6 +242,18 @@ test("forced topic resolves a backlog id or an ad-hoc topic", () => {
   assert.ok(adhoc.id.startsWith("adhoc-impot-a-la-source"));
 });
 
+test("Geneva au pair backlog includes official cantonal contracts and federal admission guidance", () => {
+  const backlog = backlogLib.loadBacklog(ROOT);
+  const item = backlog.items.find((i) => i.id === "au-pair-geneve-conditions-contrat");
+  assert.ok(item);
+  const { isOfficialReference } = require("./lib/referenceValidator");
+  for (const url of item.officialSources) assert.ok(isOfficialReference(url), url);
+  assert.ok(item.officialSources.some((url) => new URL(url).pathname.endsWith("/rsg_j1_50p12.htm")));
+  assert.ok(item.officialSources.some((url) => new URL(url).pathname.endsWith("/rsg_j1_50p15.htm")));
+  assert.ok(item.officialSources.some((url) => new URL(url).hostname === "www.sem.admin.ch" && new URL(url).pathname === "/fr/faq-travail"));
+  assert.ok(new Set(item.officialSources.map((url) => new URL(url).hostname)).size >= 3);
+});
+
 test("data/article-backlog.json is valid, broad and diverse", () => {
   const backlog = backlogLib.loadBacklog(ROOT);
   assert.deepEqual(backlogLib.validateBacklog(backlog), []);
