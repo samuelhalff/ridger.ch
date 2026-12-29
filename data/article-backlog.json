@@ -3649,9 +3649,12 @@
         ]
       },
       "officialSources": [
-        "https://www.ge.ch/organisation/office-cantonal-emploi",
-        "https://www.sem.admin.ch/fr/travailler-en-suisse",
-        "https://www.ge.ch/organisation/office-cantonal-population-migrations"
+        "https://www.ge.ch/employer-du-personnel-maison/engager-du-personnel-au-pair",
+        "https://www.ge.ch/respecter-contrats-type-travail-ctt/ctt-vigueur-geneve",
+        "https://silgeneve.ch/legis/data/rsg_j1_50p12.htm",
+        "https://silgeneve.ch/legis/data/rsg_j1_50p15.htm",
+        "https://www.sem.admin.ch/fr/faq-travail",
+        "https://www.sem.admin.ch/fr/travailler-en-suisse"
       ],
       "researchedKeywords": {
         "date": "2026-09-30",
